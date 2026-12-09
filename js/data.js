@@ -79,95 +79,116 @@ export const HERO_SCENES = [
   }
 ];
 
+export const STORE_URL = 'https://www.toptansolarmarket.com/';
+
+export const STORE_CATEGORIES = [
+  {
+    code: '01',
+    title: 'Güneş Panelleri',
+    meta: '550W–620W TOPCon & Half-Cut',
+    image: 'assets/3d/solar-panel-3d.png',
+    url: 'https://www.toptansolarmarket.com/'
+  },
+  {
+    code: '02',
+    title: 'LiFePO4 Lityum Aküler',
+    meta: '51.2V Powerwall & 12V/24V BMS',
+    image: 'assets/3d/battery-cell-3d.png',
+    url: 'https://www.toptansolarmarket.com/'
+  },
+  {
+    code: '03',
+    title: 'Hibrit & Off-Grid İnverterler',
+    meta: 'Deye, TommaTech, Exelon, Lexron',
+    image: 'assets/3d/breaker-switch-3d.png',
+    url: 'https://www.toptansolarmarket.com/'
+  },
+  {
+    code: '04',
+    title: 'Hazır Solar Paketler',
+    meta: 'Bağ Evi, Villa, Karavan, Tekne',
+    image: 'assets/3d/solar-home-3d.png',
+    url: 'https://www.toptansolarmarket.com/'
+  },
+  {
+    code: '05',
+    title: 'Rüzgar Türbini Setleri',
+    meta: '500W–3kW Hibrit Takviye',
+    image: 'assets/3d/wind-turbine-3d.png',
+    url: 'https://www.toptansolarmarket.com/'
+  },
+  {
+    code: '06',
+    title: 'EV Şarj & Solar Sulama',
+    meta: '22 kW Wallbox & MPPT Pompa',
+    image: 'assets/3d/ev-charger-3d.png',
+    url: 'https://www.toptansolarmarket.com/'
+  }
+];
+
 export const SIMULATION_PHASES = [
   {
     phase: 1,
-    code: '01 / GÜNEŞ HASADI',
-    timeLabel: '08:30 — KEŞİF & FOTOVOLTAİK ÜRETİM',
-    title: 'Mikron hassasiyetli çatı mühendisliği ve maksimum ışınım hasadı.',
-    description: 'Saha gölgeleme analizi ve statik yük hesabıyla konumlandırılan N-Type TOPCon paneller, düşük sabah açısında dahi yüksek DC enerji toplamaya başlar.',
-    object3d: 'assets/3d/solar-panel-3d.png',
-    objectAlt: '3D monokristal güneş paneli modülü',
-    secondary3d: 'assets/3d/solar-home-3d.png',
-    secondaryAlt: '3D güneş enerjili mimari yapı',
-    meterLabel: 'ANLIK SOLAR HASAT VERİMİ',
-    meterValue: 78,
+    code: '01 / VİLLA & BAĞ EVİ',
+    timeLabel: 'ÇATI GES KURULUM SİMÜLASYONU — RAY + 6 PANEL + LiFePO4',
+    title: 'Çatıya lazer hizalama, alüminyum ray kilitleme ve panel montajı.',
+    description: 'Lazer gölgeleme taraması sonrası eloksallı alüminyum raylar çatıya sabitlenir; 6 adet 580W TOPCon panel sırayla kilitlenir, DC hat hibrit invertere bağlanır ve LiFePO4 batarya %100 doluluğa ulaşır.',
+    object3d: 'assets/3d/solar-home-3d.png',
+    objectAlt: '3D güneş panelli modern villa mimarisi',
+    meterLabel: 'ÇATI KURULUM & BATARYA DOLULUK',
+    meterValue: 96,
     readouts: [
-      { label: 'PANEL GÜCÜ', value: '580W – 620W TOPCon' },
-      { label: 'ANLIK ÜRETİM', value: '14,2 kW DC' },
-      { label: 'STANDART', value: 'IEC 61215 / TS EN 1991' }
+      { label: 'MONTAJ DİZİSİ', value: '6x 580W TOPCon' },
+      { label: 'DEPOLAMA', value: '51.2V LiFePO4 %100' },
+      { label: 'KURULUM SÜRESİ', value: '2–3 İŞ GÜNÜ' }
     ]
   },
   {
     phase: 2,
-    code: '02 / AKILLI DEPOLAMA',
-    timeLabel: '13:15 — LiFePO4 HIZLI ŞARJ & BMS DENGELEME',
-    title: 'Gündüz fazlası 3 kat hızlı şarjla prizmatik LiFePO4 hücrelerde depolanır.',
-    description: 'Hibrit inverter ile CAN/RS485 üzerinden konuşan akıllı BMS, her hücreyi milisaniyeler içinde dengeler; depolanan enerjinin %95’i voltaj düşmeden kullanıma hazır tutulur.',
-    object3d: 'assets/3d/battery-cell-3d.png',
-    objectAlt: '3D LiFePO4 lityum batarya modülü',
-    secondary3d: 'assets/3d/breaker-switch-3d.png',
-    secondaryAlt: '3D akıllı koruma anahtarı',
-    meterLabel: 'LiFePO4 BATARYA DOLULUK DURUMU',
-    meterValue: 96,
+    code: '02 / KARAVAN & TEKNE',
+    timeLabel: 'TAVAN MONTAJ SİMÜLASYONU — 3 PANEL + HAFİF LİTYUM BMS',
+    title: 'Karavan tavanına aerodinamik panel montajı ve sessiz kabin gücü.',
+    description: 'Rüzgar direnci düşük bağlantı braketleri tavan eğimine sabitlenir; 3 adet yüksek verimli marin/karavan paneli tavana sıfır oturur ve 3 kat hafif LiFePO4 paket kabin klimasını jeneratörsüz besler.',
+    object3d: 'assets/3d/solar-caravan-3d.png',
+    objectAlt: '3D tavan güneş panelli modern karavan',
+    meterLabel: 'MOBİL OFF-GRID ÖZERKLİK',
+    meterValue: 94,
     readouts: [
-      { label: 'DÖNGÜ ÖMRÜ', value: '6.000+ (@%90 DoD)' },
-      { label: 'ŞARJ HIZI', value: '3X HIZLI ŞARJ' },
-      { label: 'TASARIM ÖMRÜ', value: '12 – 15 YIL' }
+      { label: 'TAVAN DİZİSİ', value: '3x 450W FLUSH' },
+      { label: 'LİTYUM AĞIRLIK', value: '22 KG (3X HAFİF)' },
+      { label: 'ÇALIŞMA SESİ', value: '0 dB SESSİZ' }
     ]
   },
   {
     phase: 3,
-    code: '03 / KESİNTİSİZ GECE & OFF-GRID',
-    timeLabel: '21:40 — 10 ms UPS & RÜZGAR TAKVİYESİ',
-    title: 'Güneş battığında sistem 10 milisaniyede devreye girer; rüzgar takviyesi geceyi besler.',
-    description: 'Villa, bağ evi, karavan ve teknelerde şebeke kesilse dahi cihazlarınız etkilenmez. Kış ve rüzgarlı gecelerde hibrit rüzgar türbini akü bankasını desteklemeye devam eder.',
-    object3d: 'assets/3d/wind-turbine-3d.png',
-    objectAlt: '3D hibrit rüzgar türbini',
-    secondary3d: 'assets/3d/solar-caravan-3d.png',
-    secondaryAlt: '3D off-grid solar karavan',
-    meterLabel: '7/24 ENERJİ BAĞIMSIZLIK ORANI',
-    meterValue: 94,
+    code: '03 / TARIMSAL SULAMA',
+    timeLabel: 'ÇOKLU ARAZİ DİZİSİ SİMÜLASYONU — 18 PANEL + MPPT POMPA',
+    title: 'Galvaniz arazi sehpaları yükselir, 18 panel art arda kurulur ve sulama başlar.',
+    description: 'Sıcak daldırma galvaniz konstrüksiyon üzerine 3 sıra 18 güneş paneli hızla konumlandırılır; aküsüz MPPT pompa sürücü derin kuyu pompasını devreye alarak mazot maliyeti olmadan basınçlı sulama sağlar.',
+    object3d: 'assets/3d/solar-pump-3d.png',
+    objectAlt: '3D endüstriyel solar tarımsal sulama pompası',
+    meterLabel: 'SOLAR POMPA DEBİ & MAZOT TASARRUFU',
+    meterValue: 98,
     readouts: [
-      { label: 'UPS GEÇİŞİ', value: '< 10 MİLİSANİYE' },
-      { label: 'RÜZGAR DESTEĞİ', value: '500W – 3.000W' },
-      { label: 'ÇALIŞMA SESİ', value: 'SESSİZ & YAKITSIZ' }
+      { label: 'ARAZİ DİZİSİ', value: '18 PANEL (3 SIRA)' },
+      { label: 'POMPA GÜCÜ', value: '15 HP AKÜSÜZ MPPT' },
+      { label: 'AMORTİSMAN', value: '1,8–2,5 SEZON' }
     ]
   },
   {
     phase: 4,
-    code: '04 / EV ŞARJ & TARIMSAL GÜÇ',
-    timeLabel: 'GÜNDÜZ FAZLASI — ARAÇ ŞARJI & SULAMA',
-    title: 'Ürettiğiniz temiz enerji doğrudan aracınızı şarj eder ve arazinizi sular.',
-    description: '7.4–22 kW akıllı EV Wallbox ile elektrikli aracınızı güneşten ücretsiz doldurun; 2–100 HP aküsüz MPPT solar pompa sistemleriyle tarımsal mazot maliyetini sıfırlayın.',
-    object3d: 'assets/3d/ev-charger-3d.png',
-    objectAlt: '3D akıllı EV elektrikli araç şarj istasyonu',
-    secondary3d: 'assets/3d/solar-pump-3d.png',
-    secondaryAlt: '3D endüstriyel solar tarımsal sulama pompası',
-    meterLabel: 'ŞEBEKE & MAZOT TASARRUFU',
+    code: '04 / RÜZGAR TÜRBİNİ',
+    timeLabel: 'HİBRİT TÜRBİN KURULUM & DÖNÜŞ SİMÜLASYONU — 4 MEVSİM GÜÇ',
+    title: 'Direk yükselir, gövde ve 3 kanat kilitlenir; türbin dönerek gece şarjı başlatır.',
+    description: 'Titreşim sönümlü direk kurulduktan sonra jeneratör gövdesi ve 3 aerodinamik kanat göbeğe sabitlenir. 2,5 m/s esintide dahi dönmeye başlayan türbin, kış ve gece saatlerinde LiFePO4 bataryayı besler.',
+    object3d: 'assets/3d/wind-turbine-3d.png',
+    objectAlt: '3D hibrit rüzgar türbini jeneratörü',
+    meterLabel: 'GECE & KIŞ HİBRİT ŞARJ VERİMİ',
     meterValue: 92,
     readouts: [
-      { label: 'EV WALLBOX', value: '7,4 kW / 22 kW Type-2' },
-      { label: 'POMPA GÜCÜ', value: '2 HP – 100 HP MPPT' },
-      { label: 'AMORTİSMAN', value: '1,8 – 3,8 YIL' }
-    ]
-  },
-  {
-    phase: 5,
-    code: '05 / ANAHTAR TESLİM GÜVENCE',
-    timeLabel: '81 İLDE MONTAJ, KORUMA & 7/24 SERVİS',
-    title: 'Termal test, parafudr koruması ve 81 ilde VeraTech mühendislik garantisi.',
-    description: 'DC/AC sigorta, tip 1+2 yıldırım parafudr, izolasyon testi ve mobil izleme entegrasyonu tamamlanarak sisteminiz çalışır vaziyette teslim edilir.',
-    object3d: 'assets/3d/shield-gold-3d.png',
-    objectAlt: '3D işlenmiş altın mühendislik garanti kalkanı',
-    secondary3d: 'assets/3d/breaker-switch-3d.png',
-    secondaryAlt: '3D endüstriyel DC/AC koruma şalteri',
-    meterLabel: 'MÜŞTERİ MEMNUNİYET SKORU',
-    meterValue: 98,
-    readouts: [
-      { label: 'PERFORMANS', value: '25 YIL GARANTİ' },
-      { label: 'REFERANS', value: '500+ TESLİM PROJE' },
-      { label: 'SERVİS AĞI', value: 'BURSA MERKEZ • 81 İL' }
+      { label: 'TÜRBİN GÜCÜ', value: '1,5 kW – 3 kW' },
+      { label: 'BAŞLANGIÇ RÜZGARI', value: '2,5 m/s SESSİZ' },
+      { label: 'ÜRETİM DÖNGÜSÜ', value: '7/24 GÜNEŞ + RÜZGAR' }
     ]
   }
 ];

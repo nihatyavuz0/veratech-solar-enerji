@@ -3,7 +3,7 @@
    Strict CSP Safe: Pure DOM APIs (createElement / textContent / classList)
    ========================================================================== */
 
-import { BLOG_ARTICLES } from './data.js';
+import { BLOG_ARTICLES } from './data.js?v=3';
 
 function createEl(tag, className, text) {
   const el = document.createElement(tag);

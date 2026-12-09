@@ -6,13 +6,14 @@
 import {
   PARTNER_BRANDS,
   HERO_SCENES,
+  STORE_CATEGORIES,
   SIMULATION_PHASES,
   SERVICES_CATALOG,
   PROJECTS_GALLERY,
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js';
+} from './data.js?v=3';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -269,7 +270,7 @@ function initHeroChoreography() {
   restartTimer();
 }
 
-/* ---------- 6. CENTERPIECE: Sticky Scroll-Driven 5-Phase Solar Simulation ---------- */
+/* ---------- 6. CENTERPIECE: Sticky Scroll-Driven 4-Scenario Real Installation Simulation ---------- */
 function initScrollSimulation() {
   const track = document.getElementById('sim-track');
   const stage = document.getElementById('sim-stage');
@@ -282,38 +283,16 @@ function initScrollSimulation() {
   const meterLabelEl = document.getElementById('sim-meter-label');
   const meterPctEl = document.getElementById('sim-meter-pct');
   const meterBarEl = document.getElementById('sim-meter-bar');
-  const layersHost = document.getElementById('sim-3d-layers');
+  const cadBadgeEl = document.getElementById('sim-cad-badge');
+  const mini3dEl = document.getElementById('sim-mini-3d-img');
+  const replayBtn = document.getElementById('sim-replay-btn');
+  const sceneSvgs = Array.from(document.querySelectorAll('.sim-cad-svg'));
 
-  if (!track || !stage || !phaseNav || !layersHost) return;
+  if (!track || !stage || !phaseNav || sceneSvgs.length === 0) return;
 
   let currentPhase = 0;
   let ticking = false;
 
-  // Pre-mount all 5 photorealistic 3D sculpture pairs for 60 FPS GPU transitions
-  const sculptureLayers = SIMULATION_PHASES.map((phase, idx) => {
-    const layer = createEl('div', idx === 0 ? 'sim-3d-primary-layer is-active' : 'sim-3d-primary-layer');
-    const primaryImg = createEl('img', 'sim-3d-primary-img');
-    primaryImg.src = phase.object3d;
-    primaryImg.alt = phase.objectAlt;
-    primaryImg.width = 520;
-    primaryImg.height = 520;
-    primaryImg.loading = 'lazy';
-    primaryImg.decoding = 'async';
-
-    const secImg = createEl('img', 'sim-3d-secondary-img');
-    secImg.src = phase.secondary3d;
-    secImg.alt = phase.secondaryAlt;
-    secImg.width = 240;
-    secImg.height = 240;
-    secImg.loading = 'lazy';
-    secImg.decoding = 'async';
-
-    layer.append(primaryImg, secImg);
-    return layer;
-  });
-  layersHost.replaceChildren(...sculptureLayers);
-
-  // Build interactive phase buttons
   const phaseBtns = SIMULATION_PHASES.map((phase, idx) => {
     const btn = createEl('button', idx === 0 ? 'sim-phase-tab is-active' : 'sim-phase-tab', phase.code);
     btn.type = 'button';
@@ -324,29 +303,39 @@ function initScrollSimulation() {
         const rect = track.getBoundingClientRect();
         const trackTop = window.scrollY + rect.top;
         const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-        const targetFraction = (idx + 0.15) / SIMULATION_PHASES.length;
+        const targetFraction = (idx + 0.14) / SIMULATION_PHASES.length;
         window.scrollTo({
           top: Math.round(trackTop + scrollable * targetFraction),
           behavior: REDUCED_MOTION ? 'auto' : 'smooth'
         });
       }
-      applyPhase(idx + 1);
+      applyPhase(idx + 1, true);
     });
     return btn;
   });
   phaseNav.replaceChildren(...phaseBtns);
 
-  function applyPhase(phaseNumber) {
+  function triggerSvgAnimation(svg) {
+    svg.classList.remove('is-active');
+    void svg.getBoundingClientRect();
+    svg.classList.add('is-active');
+  }
+
+  function applyPhase(phaseNumber, forceReplay = false) {
     const clamped = Math.min(SIMULATION_PHASES.length, Math.max(1, phaseNumber));
-    if (clamped === currentPhase) return;
+    if (clamped === currentPhase && !forceReplay) return;
     currentPhase = clamped;
     const data = SIMULATION_PHASES[clamped - 1];
 
-    stage.classList.remove('phase-1', 'phase-2', 'phase-3', 'phase-4', 'phase-5');
+    stage.classList.remove('phase-1', 'phase-2', 'phase-3', 'phase-4');
     stage.classList.add(`phase-${clamped}`);
 
-    sculptureLayers.forEach((layer, idx) => {
-      layer.classList.toggle('is-active', idx === clamped - 1);
+    sceneSvgs.forEach((svg, idx) => {
+      if (idx === clamped - 1) {
+        triggerSvgAnimation(svg);
+      } else {
+        svg.classList.remove('is-active');
+      }
     });
 
     phaseBtns.forEach((btn, idx) => {
@@ -361,6 +350,11 @@ function initScrollSimulation() {
     if (meterLabelEl) meterLabelEl.textContent = data.meterLabel;
     if (meterPctEl) meterPctEl.textContent = `%${data.meterValue}`;
     if (meterBarEl) meterBarEl.value = data.meterValue;
+    if (cadBadgeEl) cadBadgeEl.textContent = `SENARYO 0${clamped} / ${data.code.replace(/^0\d\s*\/\s*/, '')}`;
+    if (mini3dEl) {
+      mini3dEl.src = data.object3d;
+      mini3dEl.alt = data.objectAlt;
+    }
     if (scrollMeter && window.innerWidth <= 960) {
       scrollMeter.value = Math.round((clamped / SIMULATION_PHASES.length) * 100);
     }
@@ -378,18 +372,24 @@ function initScrollSimulation() {
     }
   }
 
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      applyPhase(currentPhase || 1, true);
+    });
+  }
+
   function syncFromScroll() {
     if (window.innerWidth > 960) {
       const rect = track.getBoundingClientRect();
       const totalScrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const rawProgress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
-      if (scrollMeter) scrollMeter.value = Math.max(10, Math.round(rawProgress * 100));
+      if (scrollMeter) scrollMeter.value = Math.max(12, Math.round(rawProgress * 100));
 
       const targetPhase = Math.min(
         SIMULATION_PHASES.length,
         Math.floor(rawProgress * SIMULATION_PHASES.length) + 1
       );
-      applyPhase(targetPhase);
+      applyPhase(targetPhase, false);
     }
     ticking = false;
   }
@@ -401,7 +401,43 @@ function initScrollSimulation() {
     }
   }, { passive: true });
 
-  applyPhase(1);
+  applyPhase(1, true);
+}
+
+/* ---------- 6B. Dominant Online Store Showcase Categories (#magaza) ---------- */
+function initStoreShowcase() {
+  const grid = document.getElementById('store-categories-grid');
+  if (!grid) return;
+
+  const cards = STORE_CATEGORIES.map((cat) => {
+    const link = createEl('a', 'store-cat-card');
+    link.href = cat.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    const top = createEl('div', 'store-cat-top');
+    top.append(createEl('span', '', cat.code), createEl('span', '', '↗'));
+
+    const thumb = createEl('div', 'store-cat-thumb');
+    const img = createEl('img');
+    img.src = cat.image;
+    img.alt = cat.title;
+    img.width = 86;
+    img.height = 86;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    thumb.appendChild(img);
+
+    link.append(
+      top,
+      thumb,
+      createEl('h3', 'store-cat-title', cat.title),
+      createEl('p', 'store-cat-meta', cat.meta)
+    );
+    return link;
+  });
+
+  grid.replaceChildren(...cards);
 }
 
 /* ---------- 7. Reveals & Animated Tabular Counters ---------- */
@@ -1213,6 +1249,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileDrawer();
   initHeroChoreography();
   initScrollSimulation();
+  initStoreShowcase();
   initObservers();
   initPartnerMarquee();
   initHardwareGrid();

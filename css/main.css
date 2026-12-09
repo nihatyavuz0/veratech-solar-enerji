@@ -523,15 +523,30 @@ a {
   color: var(--ink-1);
 }
 
+.nav-link-store {
+  color: var(--brass-400);
+  font-weight: 600;
+}
+
+.site-header.is-scrolled .nav-link-store,
+.site-header.is-solid .nav-link-store {
+  color: var(--brass-600);
+  font-weight: 700;
+}
+
+.drawer-store-link {
+  color: var(--brass-400) !important;
+}
+
 .nav-cta-header .vt-btn-label {
   white-space: nowrap;
 }
 
 .site-header.is-scrolled .nav-cta-header,
 .site-header.is-solid .nav-cta-header {
-  background: var(--obsidian-950);
-  color: var(--ground-stone);
-  border-color: var(--obsidian-950);
+  background: var(--brass-400);
+  color: var(--obsidian-950);
+  border-color: var(--brass-400);
 }
 
 .menu-toggle {
@@ -988,7 +1003,7 @@ a {
 
 .sim-track {
   position: relative;
-  min-height: 410vh;
+  min-height: 340vh;
 }
 
 .sim-sticky {
@@ -1159,8 +1174,17 @@ a {
   color: var(--ground-white);
 }
 
+.sim-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
 .sim-meter-block {
-  max-width: 460px;
+  flex: 1 1 240px;
+  max-width: 340px;
 }
 
 .sim-meter-head {
@@ -1193,103 +1217,476 @@ a {
 .vt-progress-muted::-webkit-progress-value { background: #646c7c; }
 .vt-progress-muted::-moz-progress-bar { background: #646c7c; }
 
-/* Right Kinetic 3D Studio Chamber */
-.sim-visual-chamber {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  max-height: 68vh;
-  margin-inline: auto;
-  width: 100%;
-  max-width: 560px;
+/* REALISTIC CAD + KINETIC INSTALLATION SIMULATION THEATER */
+.sim-cad-theater {
+  border: 1px solid var(--line-dark);
+  background: var(--obsidian-900);
+  min-width: 0;
+}
+
+.sim-cad-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--line-dark);
+  background: rgba(9, 11, 15, 0.75);
+}
+
+.sim-cad-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--brass-400);
+}
+
+.sim-cad-mini-3d {
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.sim-orbital-ring {
+.sim-cad-mini-3d img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.sim-cad-viewport {
+  position: relative;
+  aspect-ratio: 640 / 420;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 74% 18%, rgba(234, 184, 58, 0.08), transparent 46%),
+              linear-gradient(180deg, #0d1017 0%, #090b0f 100%);
+}
+
+.sim-cad-svg {
   position: absolute;
-  border-radius: 50%;
-  border: 1px solid var(--line-dark);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  transition: opacity 420ms var(--ease-architect), visibility 420ms ease;
 }
 
-.sim-ring-outer {
-  inset: 4%;
-  border-style: dashed;
-  animation: vt-orbit 48s linear infinite;
+.sim-cad-svg.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-.sim-ring-inner {
-  inset: 17%;
-  border-color: rgba(234, 184, 58, 0.24);
-  animation: vt-orbit-rev 32s linear infinite;
+/* --- SCENE 1: VİLLA & BAĞ EVİ ÇATI MONTAJ ANİMASYONU --- */
+.sim-scene-1.is-active .cad-laser-line {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: vt-draw-path 700ms var(--ease-architect) 80ms forwards;
 }
 
-.sim-crosshair-h,
-.sim-crosshair-v {
-  position: absolute;
-  background: rgba(245, 244, 240, 0.06);
-  pointer-events: none;
+.sim-scene-1.is-active .cad-v-rails {
+  opacity: 0;
+  transform: translateY(-28px);
+  animation: vt-drop-lock 580ms var(--ease-architect) 520ms forwards;
 }
 
-.sim-crosshair-h {
-  left: 0;
-  right: 0;
-  height: 1px;
-  top: 50%;
+.sim-scene-1.is-active .cad-vp {
+  opacity: 0;
+  transform: translateY(-76px) scale(0.92);
+  animation: vt-drop-lock 560ms var(--ease-architect) forwards;
+}
+.sim-scene-1.is-active .cad-vp-1 { animation-delay: 880ms; }
+.sim-scene-1.is-active .cad-vp-2 { animation-delay: 1060ms; }
+.sim-scene-1.is-active .cad-vp-3 { animation-delay: 1240ms; }
+.sim-scene-1.is-active .cad-vp-4 { animation-delay: 1420ms; }
+.sim-scene-1.is-active .cad-vp-5 { animation-delay: 1600ms; }
+.sim-scene-1.is-active .cad-vp-6 { animation-delay: 1780ms; }
+
+.sim-scene-1.is-active .cad-v-wire {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: vt-draw-path 650ms var(--ease-architect) 2150ms forwards;
 }
 
-.sim-crosshair-v {
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  left: 50%;
+.sim-scene-1.is-active .cad-v-pulse {
+  opacity: 0;
+  stroke-dasharray: 8 18;
+  animation: vt-pulse-show 250ms ease 2600ms forwards, vt-march 1.15s linear 2600ms infinite;
 }
 
-@keyframes vt-orbit {
+.sim-scene-1.is-active .cad-v-cell {
+  opacity: 0.14;
+  animation: vt-cell-on 340ms ease forwards;
+}
+.sim-scene-1.is-active .cad-v-cell-1 { animation-delay: 2450ms; }
+.sim-scene-1.is-active .cad-v-cell-2 { animation-delay: 2620ms; }
+.sim-scene-1.is-active .cad-v-cell-3 { animation-delay: 2790ms; }
+.sim-scene-1.is-active .cad-v-cell-4 { animation-delay: 2960ms; }
+
+.sim-scene-1.is-active .cad-v-win {
+  animation: vt-window-warm 700ms ease 2900ms forwards;
+}
+
+/* --- SCENE 2: KARAVAN TAVAN MONTAJ ANİMASYONU --- */
+.sim-scene-2.is-active .cad-c-rails {
+  opacity: 0;
+  transform: translateY(-28px);
+  animation: vt-drop-lock 560ms var(--ease-architect) 180ms forwards;
+}
+
+.sim-scene-2.is-active .cad-cp {
+  opacity: 0;
+  transform: translateY(-74px);
+  animation: vt-drop-lock 620ms var(--ease-architect) forwards;
+}
+.sim-scene-2.is-active .cad-cp-1 { animation-delay: 640ms; }
+.sim-scene-2.is-active .cad-cp-2 { animation-delay: 940ms; }
+.sim-scene-2.is-active .cad-cp-3 { animation-delay: 1240ms; }
+
+.sim-scene-2.is-active .cad-c-wire {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: vt-draw-path 700ms var(--ease-architect) 1680ms forwards;
+}
+
+.sim-scene-2.is-active .cad-c-pulse {
+  opacity: 0;
+  stroke-dasharray: 9 20;
+  animation: vt-pulse-show 250ms ease 2280ms forwards, vt-march 1.2s linear 2280ms infinite;
+}
+
+.sim-scene-2.is-active .cad-c-batt {
+  opacity: 0;
+  transform: translateX(36px);
+  animation: vt-slide-lock 620ms var(--ease-architect) 1920ms forwards;
+}
+
+.sim-scene-2.is-active .cad-c-win {
+  animation: vt-window-warm 680ms ease 2350ms forwards;
+}
+
+/* --- SCENE 3: TARIMSAL SULAMA (18 PANEL HIZLI KURULUM + SU AKIŞI) --- */
+.sim-scene-3.is-active .cad-a-racks {
+  transform-origin: 210px 286px;
+  transform: scaleY(0);
+  opacity: 0;
+  animation: vt-rise-y 540ms var(--ease-architect) 100ms forwards;
+}
+
+.sim-scene-3.is-active .cad-ap {
+  opacity: 0;
+  transform: translateY(-48px) scale(0.86);
+  animation: vt-drop-lock 420ms var(--ease-architect) forwards;
+}
+.sim-scene-3.is-active .cad-ap-1  { animation-delay: 540ms; }
+.sim-scene-3.is-active .cad-ap-2  { animation-delay: 600ms; }
+.sim-scene-3.is-active .cad-ap-3  { animation-delay: 660ms; }
+.sim-scene-3.is-active .cad-ap-4  { animation-delay: 720ms; }
+.sim-scene-3.is-active .cad-ap-5  { animation-delay: 780ms; }
+.sim-scene-3.is-active .cad-ap-6  { animation-delay: 840ms; }
+.sim-scene-3.is-active .cad-ap-7  { animation-delay: 920ms; }
+.sim-scene-3.is-active .cad-ap-8  { animation-delay: 980ms; }
+.sim-scene-3.is-active .cad-ap-9  { animation-delay: 1040ms; }
+.sim-scene-3.is-active .cad-ap-10 { animation-delay: 1100ms; }
+.sim-scene-3.is-active .cad-ap-11 { animation-delay: 1160ms; }
+.sim-scene-3.is-active .cad-ap-12 { animation-delay: 1220ms; }
+.sim-scene-3.is-active .cad-ap-13 { animation-delay: 1300ms; }
+.sim-scene-3.is-active .cad-ap-14 { animation-delay: 1360ms; }
+.sim-scene-3.is-active .cad-ap-15 { animation-delay: 1420ms; }
+.sim-scene-3.is-active .cad-ap-16 { animation-delay: 1480ms; }
+.sim-scene-3.is-active .cad-ap-17 { animation-delay: 1540ms; }
+.sim-scene-3.is-active .cad-ap-18 { animation-delay: 1600ms; }
+
+.sim-scene-3.is-active .cad-a-wire {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: vt-draw-path 620ms var(--ease-architect) 1880ms forwards;
+}
+
+.sim-scene-3.is-active .cad-a-pulse {
+  opacity: 0;
+  stroke-dasharray: 8 18;
+  animation: vt-pulse-show 220ms ease 2350ms forwards, vt-march 1s linear 2350ms infinite;
+}
+
+.sim-scene-3.is-active .cad-a-water-up {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: vt-draw-path 520ms var(--ease-architect) 2250ms forwards;
+}
+
+.sim-scene-3.is-active .cad-a-spray {
+  opacity: 0;
+  stroke-dasharray: 10 14;
+  animation: vt-pulse-show 260ms ease 2650ms forwards, vt-water-spray 780ms linear 2650ms infinite;
+}
+.sim-scene-3.is-active .cad-a-spray-2 { animation-delay: 2740ms, 2740ms; }
+.sim-scene-3.is-active .cad-a-spray-3 { animation-delay: 2800ms, 2800ms; }
+
+/* --- SCENE 4: RÜZGAR TÜRBİNİ KURULUM & SÜREKLİ DÖNÜŞ ANİMASYONU --- */
+.sim-scene-4.is-active .cad-wt-mast {
+  transform-origin: 306px 346px;
+  transform: scaleY(0);
+  opacity: 0;
+  animation: vt-rise-y 760ms var(--ease-architect) 120ms forwards;
+}
+
+.sim-scene-4.is-active .cad-wt-nacelle {
+  opacity: 0;
+  transform: translateX(46px);
+  animation: vt-slide-lock 520ms var(--ease-architect) 820ms forwards;
+}
+
+.sim-scene-4.is-active .cad-wt-blade {
+  opacity: 0;
+}
+.sim-scene-4.is-active .cad-wt-b1 {
+  transform: translateY(-54px);
+  animation: vt-drop-lock 480ms var(--ease-architect) 1260ms forwards;
+}
+.sim-scene-4.is-active .cad-wt-b2 {
+  transform: translate(48px, 28px);
+  animation: vt-drop-lock 480ms var(--ease-architect) 1440ms forwards;
+}
+.sim-scene-4.is-active .cad-wt-b3 {
+  transform: translate(-48px, 28px);
+  animation: vt-drop-lock 480ms var(--ease-architect) 1620ms forwards;
+}
+
+.sim-scene-4.is-active .cad-wt-rotor-spin {
+  transform-origin: 306px 156px;
+  animation: vt-turbine-spin 2.7s linear 2050ms infinite;
+}
+
+.sim-scene-4.is-active .cad-wind-line {
+  stroke-dasharray: 46 38;
+  opacity: 0;
+  animation: vt-pulse-show 450ms ease 1900ms forwards, vt-wind-flow 1.8s linear 1900ms infinite;
+}
+.sim-scene-4.is-active .cad-wind-line-2 { animation-delay: 2050ms, 2050ms; }
+.sim-scene-4.is-active .cad-wind-line-3 { animation-delay: 2200ms, 2200ms; }
+
+.sim-scene-4.is-active .cad-wt-wire {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: vt-draw-path 680ms var(--ease-architect) 2100ms forwards;
+}
+
+.sim-scene-4.is-active .cad-wt-pulse {
+  opacity: 0;
+  stroke-dasharray: 9 20;
+  animation: vt-pulse-show 240ms ease 2600ms forwards, vt-march 1.1s linear 2600ms infinite;
+}
+
+.sim-scene-4.is-active .cad-wt-batt-bar {
+  transform-origin: 482px 320px;
+  transform: scaleX(0.18);
+  animation: vt-batt-charge 1.6s var(--ease-architect) 2400ms forwards;
+}
+
+/* Shared CAD Keyframes */
+@keyframes vt-draw-path {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vt-drop-lock {
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes vt-slide-lock {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes vt-rise-y {
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes vt-pulse-show {
+  to { opacity: 1; }
+}
+@keyframes vt-march {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vt-water-spray {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vt-wind-flow {
+  from { stroke-dashoffset: 84; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vt-cell-on {
+  to { opacity: 1; }
+}
+@keyframes vt-window-warm {
+  to { fill: #eab83a; fill-opacity: 0.78; }
+}
+@keyframes vt-turbine-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-
-@keyframes vt-orbit-rev {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+@keyframes vt-batt-charge {
+  to { transform: scaleX(1); }
 }
 
-.sim-3d-primary-layer {
-  position: absolute;
-  inset: 0;
+/* ---------- DOMINANT ONLINE STORE SHOWCASE (#magaza) ---------- */
+.store-banner-section {
+  background: var(--ground-white);
+  border-bottom: 1px solid var(--line-light);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.store-hero-frame {
+  background: var(--obsidian-950);
+  color: var(--ink-inverse-1);
+  border: 1px solid var(--line-dark);
+  border-top: 3px solid var(--brass-400);
+  padding: clamp(1.75rem, 3.8vw, 3.25rem);
+}
+
+.store-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: 2rem;
+  align-items: end;
+  padding-bottom: 2.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.store-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-400);
+  margin-bottom: 0.75rem;
+}
+
+.store-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ground-white);
+  margin-bottom: 0.85rem;
+}
+
+.store-lead {
+  font-size: var(--fs-base);
+  color: var(--ink-inverse-2);
+  line-height: 1.68;
+  max-width: 660px;
+}
+
+.store-lead strong {
+  color: var(--brass-400);
+  font-weight: 600;
+}
+
+.store-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.store-main-cta .vt-btn-label {
+  padding: 1rem 1.7rem;
+  font-size: var(--fs-base);
+}
+
+.store-domain-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-inverse-3);
+  letter-spacing: 0.04em;
+}
+
+.store-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark);
+}
+
+.store-cat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.1rem;
+  background: var(--obsidian-900);
+  text-decoration: none;
+  color: var(--ink-inverse-1);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.store-cat-card:hover {
+  background: var(--obsidian-800);
+}
+
+.store-cat-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--brass-400);
+  margin-bottom: 0.85rem;
+}
+
+.store-cat-thumb {
+  height: 92px;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transform: translateY(34px) scale(0.86) rotate(-3deg);
-  transition: opacity 640ms var(--ease-architect), transform 780ms var(--ease-architect);
-  pointer-events: none;
+  margin-bottom: 1rem;
 }
 
-.sim-3d-primary-layer.is-active {
-  opacity: 1;
-  transform: translateY(0) scale(1) rotate(0deg);
-}
-
-.sim-3d-primary-img {
-  width: 68%;
-  height: 68%;
+.store-cat-thumb img {
+  max-width: 86px;
+  max-height: 86px;
   object-fit: contain;
-  filter: drop-shadow(0 36px 54px rgba(0, 0, 0, 0.72));
-  animation: vt-levitate 6.5s ease-in-out infinite;
+  transition: transform 420ms var(--ease-architect);
 }
 
-.sim-3d-secondary-img {
-  position: absolute;
-  right: 4%;
-  bottom: 8%;
-  width: 30%;
-  height: 30%;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
-  opacity: 0.92;
+.store-cat-card:hover .store-cat-thumb img {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.store-cat-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ground-white);
+  margin-bottom: 0.3rem;
+}
+
+.store-cat-meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-inverse-3);
+  line-height: 1.45;
+}
+
+.solutions-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line-light);
+  padding-bottom: 0.65rem;
+}
+
+.solutions-filter-bar .tabs-underline {
+  margin-bottom: 0;
+  border-bottom: none;
 }
 
 /* ---------- 3D HARDWARE SOLUTIONS ARCHITECTURAL GRID ---------- */
@@ -2521,31 +2918,41 @@ a {
   color: var(--ink-inverse-3);
 }
 
-/* ---------- REFINED FLOATING WHATSAPP & TOP ACTION ---------- */
+/* ---------- REFINED FLOATING ACTIONS (LEFT: BACK-TO-TOP, RIGHT: WHATSAPP) ---------- */
 .floating-stack {
   position: fixed;
   right: clamp(0.9rem, 2.2vw, 1.5rem);
   bottom: clamp(0.9rem, 2.2vw, 1.5rem);
   z-index: var(--z-floating);
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.55rem;
+  align-items: center;
 }
 
 .floating-top-btn {
-  width: 42px;
-  height: 42px;
+  position: fixed;
+  left: clamp(0.9rem, 2.2vw, 1.5rem);
+  bottom: clamp(0.9rem, 2.2vw, 1.5rem);
+  z-index: var(--z-floating);
+  width: 44px;
+  height: 44px;
   border-radius: var(--r-sharp);
   border: 1px solid var(--line-dark-strong);
   background: var(--obsidian-950);
-  color: var(--ground-stone);
+  color: var(--brass-400);
   font-family: var(--font-mono);
+  font-size: 1rem;
   cursor: pointer;
+  box-shadow: var(--shadow-object);
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
   transition: all var(--dur-med) var(--ease-architect);
+}
+
+.floating-top-btn:hover {
+  background: var(--brass-400);
+  border-color: var(--brass-400);
+  color: var(--obsidian-950);
 }
 
 .floating-top-btn.is-visible {
@@ -2609,6 +3016,16 @@ a {
   .hardware-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .store-cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .store-hero-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .store-cta-col {
+    align-items: flex-start;
+  }
   .workbench,
   .contact-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -2660,9 +3077,7 @@ a {
   .sim-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sim-visual-chamber {
-    max-width: 340px;
-    max-height: 340px;
+  .sim-cad-theater {
     order: -1;
   }
   .projects-grid,
@@ -2690,6 +3105,7 @@ a {
     width: 30px;
   }
   .hardware-grid,
+  .store-cat-grid,
   .projects-grid,
   .blog-grid,
   .wb-app-grid,
