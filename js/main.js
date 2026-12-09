@@ -1,0 +1,1225 @@
+/* ==========================================================================
+   VERATECH SOLAR ENERJİ — SCROLL-DRIVEN SIMULATION & INTERACTIVE ENGINE
+   Strict CSP Safe: Pure DOM APIs (createElement / textContent / classList)
+   ========================================================================== */
+
+import {
+  PARTNER_BRANDS,
+  HERO_SCENES,
+  SIMULATION_PHASES,
+  SERVICES_CATALOG,
+  PROJECTS_GALLERY,
+  BATTERY_COMPARE_TABS,
+  FAQ_ITEMS,
+  BLOG_ARTICLES
+} from './data.js';
+
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function createShutterButton({ variant, label, arrow = '→', tag = 'button', href = '', external = false }) {
+  const el = createEl(tag, `vt-btn ${variant}`);
+  if (tag === 'button') {
+    el.type = 'button';
+  } else if (tag === 'a') {
+    el.href = href;
+    if (external) {
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+    }
+  }
+  el.append(
+    createEl('span', 'vt-btn-label', label),
+    createEl('span', 'vt-btn-arrow', arrow)
+  );
+  return el;
+}
+
+function formatTR(num, decimals = 0) {
+  return new Intl.NumberFormat('tr-TR', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  }).format(num);
+}
+
+/* ---------- 1. Architectural Opening Curtain ---------- */
+function initCurtain() {
+  const curtain = document.getElementById('vt-curtain');
+  if (!curtain) return;
+  if (REDUCED_MOTION) {
+    curtain.classList.add('is-hidden');
+    return;
+  }
+  window.setTimeout(() => {
+    curtain.classList.add('is-hidden');
+  }, 680);
+}
+
+/* ---------- 2. Header State, Reading Hairline, Hero Depth, Back-to-Top ---------- */
+function initScrollChrome() {
+  const header = document.getElementById('site-header');
+  const progress = document.getElementById('scroll-progress');
+  const backToTop = document.getElementById('back-to-top');
+  const hero = document.getElementById('hero');
+  let ticking = false;
+
+  function update() {
+    const y = window.scrollY || window.pageYOffset;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progress) progress.value = Math.min(100, Math.max(0, Math.round((y / maxScroll) * 100)));
+    if (header) header.classList.toggle('is-scrolled', y > 44);
+    if (backToTop) backToTop.classList.toggle('is-visible', y > 540);
+    if (hero) {
+      hero.classList.toggle('is-scrolled-1', y > 80 && y <= 280);
+      hero.classList.toggle('is-scrolled-2', y > 280);
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  update();
+
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    });
+  }
+}
+
+/* ---------- 3. Mobile Drawer ---------- */
+function initMobileDrawer() {
+  const openBtn = document.getElementById('menu-open-btn');
+  const closeBtn = document.getElementById('menu-close-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (!openBtn || !closeBtn || !drawer || !backdrop) return;
+
+  function setOpen(open) {
+    drawer.classList.toggle('is-open', open);
+    backdrop.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('no-scroll', open);
+    if (open) closeBtn.focus();
+  }
+
+  openBtn.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => {
+    setOpen(false);
+    openBtn.focus();
+  });
+  backdrop.addEventListener('click', () => setOpen(false));
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      setOpen(false);
+      openBtn.focus();
+    }
+  });
+}
+
+/* ---------- 4. Accessible Architectural Modal ---------- */
+const modalCtrl = (() => {
+  const modal = document.getElementById('vt-modal');
+  const backdrop = document.getElementById('vt-modal-backdrop');
+  const closeBtn = document.getElementById('vt-modal-close');
+  const catEl = document.getElementById('vt-modal-category');
+  const titleEl = document.getElementById('vt-modal-title');
+  const bodyEl = document.getElementById('vt-modal-body');
+  let lastTrigger = null;
+
+  function close() {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  function open({ category, title, contentNodes, trigger }) {
+    if (!modal || !catEl || !titleEl || !bodyEl) return;
+    lastTrigger = trigger || document.activeElement;
+    catEl.textContent = category;
+    titleEl.textContent = title;
+    bodyEl.replaceChildren(...contentNodes);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  if (backdrop) backdrop.addEventListener('click', close);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+
+  return { open, close };
+})();
+
+function prefillQuoteAndScroll(serviceCode, noteText) {
+  const serviceSelect = document.getElementById('f-service');
+  const messageInput = document.getElementById('f-message');
+  const contactSection = document.getElementById('iletisim');
+
+  if (serviceSelect && serviceCode) {
+    const valid = Array.from(serviceSelect.options).some((opt) => opt.value === serviceCode);
+    if (valid) serviceSelect.value = serviceCode;
+  }
+  if (messageInput && noteText) {
+    messageInput.value = noteText;
+  }
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+  }
+  const nameInput = document.getElementById('f-fullName');
+  if (nameInput) window.setTimeout(() => nameInput.focus(), 460);
+}
+
+/* ---------- 5. Editorial Hero Kinetic Scene & 3D Sculpture Choreography ---------- */
+function initHeroChoreography() {
+  const chapterWrap = document.getElementById('hero-chapters');
+  const bgLayers = Array.from(document.querySelectorAll('[data-hero-bg]'));
+  const objLayers = Array.from(document.querySelectorAll('[data-hero-3d]'));
+  const kickerEl = document.getElementById('hero-kicker');
+  const t1El = document.getElementById('hero-t1');
+  const taEl = document.getElementById('hero-ta');
+  const t2El = document.getElementById('hero-t2');
+  const leadEl = document.getElementById('hero-lead');
+  const specEl = document.getElementById('hero-spec-caption');
+  const hero = document.getElementById('hero');
+
+  if (!chapterWrap || bgLayers.length === 0) return;
+
+  let activeIndex = 0;
+  let autoTimer = null;
+  let paused = false;
+
+  const buttons = HERO_SCENES.map((scene, idx) => {
+    const btn = createEl('button', idx === 0 ? 'hero-chapter-btn is-active' : 'hero-chapter-btn');
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === 0));
+    btn.append(
+      createEl('span', 'hero-chapter-num', scene.index),
+      createEl('span', 'hero-chapter-name', scene.shortLabel),
+      createEl('span', 'mono', '→')
+    );
+    btn.addEventListener('click', () => {
+      selectScene(idx);
+      restartTimer();
+    });
+    btn.addEventListener('mouseenter', () => {
+      if (window.innerWidth > 960) selectScene(idx);
+    });
+    return btn;
+  });
+
+  chapterWrap.replaceChildren(...buttons);
+
+  function selectScene(index) {
+    const next = (index + HERO_SCENES.length) % HERO_SCENES.length;
+    if (next === activeIndex && kickerEl?.textContent === HERO_SCENES[next].tag) return;
+    activeIndex = next;
+    const scene = HERO_SCENES[activeIndex];
+
+    bgLayers.forEach((layer, idx) => layer.classList.toggle('is-active', idx === activeIndex));
+    objLayers.forEach((obj, idx) => obj.classList.toggle('is-active', idx === activeIndex));
+    buttons.forEach((btn, idx) => {
+      const isAct = idx === activeIndex;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+
+    if (kickerEl) kickerEl.textContent = scene.tag;
+    if (t1El) t1El.textContent = scene.titleLine1;
+    if (taEl) taEl.textContent = scene.titleAccent;
+    if (t2El) t2El.textContent = scene.titleLine2;
+    if (leadEl) leadEl.textContent = scene.lead;
+    if (specEl) specEl.textContent = scene.specCode;
+  }
+
+  function restartTimer() {
+    if (autoTimer) window.clearInterval(autoTimer);
+    if (REDUCED_MOTION) return;
+    autoTimer = window.setInterval(() => {
+      if (!paused) selectScene(activeIndex + 1);
+    }, 7200);
+  }
+
+  if (hero) {
+    hero.addEventListener('mouseenter', () => { paused = true; });
+    hero.addEventListener('mouseleave', () => { paused = false; });
+  }
+
+  restartTimer();
+}
+
+/* ---------- 6. CENTERPIECE: Sticky Scroll-Driven 5-Phase Solar Simulation ---------- */
+function initScrollSimulation() {
+  const track = document.getElementById('sim-track');
+  const stage = document.getElementById('sim-stage');
+  const phaseNav = document.getElementById('sim-phase-nav');
+  const scrollMeter = document.getElementById('sim-scroll-meter');
+  const timeCodeEl = document.getElementById('sim-time-code');
+  const titleEl = document.getElementById('sim-title');
+  const descEl = document.getElementById('sim-desc');
+  const readoutsEl = document.getElementById('sim-readouts');
+  const meterLabelEl = document.getElementById('sim-meter-label');
+  const meterPctEl = document.getElementById('sim-meter-pct');
+  const meterBarEl = document.getElementById('sim-meter-bar');
+  const layersHost = document.getElementById('sim-3d-layers');
+
+  if (!track || !stage || !phaseNav || !layersHost) return;
+
+  let currentPhase = 0;
+  let ticking = false;
+
+  // Pre-mount all 5 photorealistic 3D sculpture pairs for 60 FPS GPU transitions
+  const sculptureLayers = SIMULATION_PHASES.map((phase, idx) => {
+    const layer = createEl('div', idx === 0 ? 'sim-3d-primary-layer is-active' : 'sim-3d-primary-layer');
+    const primaryImg = createEl('img', 'sim-3d-primary-img');
+    primaryImg.src = phase.object3d;
+    primaryImg.alt = phase.objectAlt;
+    primaryImg.width = 520;
+    primaryImg.height = 520;
+    primaryImg.loading = 'lazy';
+    primaryImg.decoding = 'async';
+
+    const secImg = createEl('img', 'sim-3d-secondary-img');
+    secImg.src = phase.secondary3d;
+    secImg.alt = phase.secondaryAlt;
+    secImg.width = 240;
+    secImg.height = 240;
+    secImg.loading = 'lazy';
+    secImg.decoding = 'async';
+
+    layer.append(primaryImg, secImg);
+    return layer;
+  });
+  layersHost.replaceChildren(...sculptureLayers);
+
+  // Build interactive phase buttons
+  const phaseBtns = SIMULATION_PHASES.map((phase, idx) => {
+    const btn = createEl('button', idx === 0 ? 'sim-phase-tab is-active' : 'sim-phase-tab', phase.code);
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === 0));
+    btn.addEventListener('click', () => {
+      if (window.innerWidth > 960) {
+        const rect = track.getBoundingClientRect();
+        const trackTop = window.scrollY + rect.top;
+        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        const targetFraction = (idx + 0.15) / SIMULATION_PHASES.length;
+        window.scrollTo({
+          top: Math.round(trackTop + scrollable * targetFraction),
+          behavior: REDUCED_MOTION ? 'auto' : 'smooth'
+        });
+      }
+      applyPhase(idx + 1);
+    });
+    return btn;
+  });
+  phaseNav.replaceChildren(...phaseBtns);
+
+  function applyPhase(phaseNumber) {
+    const clamped = Math.min(SIMULATION_PHASES.length, Math.max(1, phaseNumber));
+    if (clamped === currentPhase) return;
+    currentPhase = clamped;
+    const data = SIMULATION_PHASES[clamped - 1];
+
+    stage.classList.remove('phase-1', 'phase-2', 'phase-3', 'phase-4', 'phase-5');
+    stage.classList.add(`phase-${clamped}`);
+
+    sculptureLayers.forEach((layer, idx) => {
+      layer.classList.toggle('is-active', idx === clamped - 1);
+    });
+
+    phaseBtns.forEach((btn, idx) => {
+      const act = idx === clamped - 1;
+      btn.classList.toggle('is-active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+
+    if (timeCodeEl) timeCodeEl.textContent = data.timeLabel;
+    if (titleEl) titleEl.textContent = data.title;
+    if (descEl) descEl.textContent = data.description;
+    if (meterLabelEl) meterLabelEl.textContent = data.meterLabel;
+    if (meterPctEl) meterPctEl.textContent = `%${data.meterValue}`;
+    if (meterBarEl) meterBarEl.value = data.meterValue;
+    if (scrollMeter && window.innerWidth <= 960) {
+      scrollMeter.value = Math.round((clamped / SIMULATION_PHASES.length) * 100);
+    }
+
+    if (readoutsEl) {
+      const cells = data.readouts.map((r) => {
+        const cell = createEl('div', 'sim-readout-cell');
+        cell.append(
+          createEl('span', 'sim-readout-lbl', r.label),
+          createEl('span', 'sim-readout-val', r.value)
+        );
+        return cell;
+      });
+      readoutsEl.replaceChildren(...cells);
+    }
+  }
+
+  function syncFromScroll() {
+    if (window.innerWidth > 960) {
+      const rect = track.getBoundingClientRect();
+      const totalScrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const rawProgress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+      if (scrollMeter) scrollMeter.value = Math.max(10, Math.round(rawProgress * 100));
+
+      const targetPhase = Math.min(
+        SIMULATION_PHASES.length,
+        Math.floor(rawProgress * SIMULATION_PHASES.length) + 1
+      );
+      applyPhase(targetPhase);
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(syncFromScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  applyPhase(1);
+}
+
+/* ---------- 7. Reveals & Animated Tabular Counters ---------- */
+function initObservers() {
+  const reveals = document.querySelectorAll('.reveal');
+  const counters = document.querySelectorAll('.counter');
+
+  if (!('IntersectionObserver' in window) || REDUCED_MOTION) {
+    reveals.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+
+  const revealObs = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+
+  reveals.forEach((el) => revealObs.observe(el));
+
+  const countObs = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = Number.parseInt(el.dataset.target || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const start = performance.now();
+      const duration = 1150;
+
+      function step(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.max(1, Math.round(target * eased));
+        el.textContent = `${prefix}${val}${suffix}`;
+        if (p < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = `${prefix}${target}${suffix}`;
+        }
+      }
+
+      window.requestAnimationFrame(step);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+
+  counters.forEach((el) => countObs.observe(el));
+}
+
+/* ---------- 8. Partner Brands Strip ---------- */
+function initPartnerMarquee() {
+  const track = document.getElementById('partner-marquee-track');
+  if (!track) return;
+  const doubled = [...PARTNER_BRANDS, ...PARTNER_BRANDS];
+  track.replaceChildren(...doubled.map((name) => createEl('span', 'partner-word', name)));
+}
+
+/* ---------- 9. 3D Hardware Solutions Grid + Architectural Modal ---------- */
+function openServiceModal(item, trigger) {
+  const imgWrap = createEl('div', item.isProductCutout ? 'vt-modal-img-wrap is-product' : 'vt-modal-img-wrap');
+  const img = createEl('img', 'vt-modal-img');
+  img.src = item.image;
+  img.alt = item.title;
+  img.width = item.imageWidth;
+  img.height = item.imageHeight;
+  img.decoding = 'async';
+  imgWrap.appendChild(img);
+
+  const desc = createEl('p', 'hardware-summary', item.details);
+
+  const specs = createEl('div', 'vt-modal-specs');
+  item.specs.forEach((spec) => {
+    const row = createEl('div', 'vt-spec-row');
+    row.append(
+      createEl('span', 'vt-spec-key', spec.label),
+      createEl('span', 'vt-spec-val', spec.value)
+    );
+    specs.appendChild(row);
+  });
+
+  const brands = createEl('div', 'vt-modal-brands');
+  item.brands.forEach((b) => brands.appendChild(createEl('span', 'vt-brand-tag', b)));
+
+  const actions = createEl('div', 'vt-modal-actions');
+  const quoteBtn = createShutterButton({
+    variant: 'vt-btn-dark',
+    label: 'Bu Çözüm İçin Teklif Al',
+    arrow: '→'
+  });
+  quoteBtn.addEventListener('click', () => {
+    modalCtrl.close();
+    prefillQuoteAndScroll(item.serviceCode, `${item.title} için mühendislik keşfi ve fiyat teklifi talep ediyorum.`);
+  });
+
+  const waBtn = createShutterButton({
+    variant: 'vt-btn-ghost-light',
+    label: 'WhatsApp ile Danış',
+    arrow: '↗',
+    tag: 'a',
+    href: 'https://wa.me/905426114725',
+    external: true
+  });
+
+  actions.append(quoteBtn, waBtn);
+
+  modalCtrl.open({
+    category: `${item.code} • ${item.categoryLabel}`,
+    title: item.title,
+    contentNodes: [imgWrap, desc, specs, brands, actions],
+    trigger
+  });
+}
+
+function initHardwareGrid() {
+  const grid = document.getElementById('hardware-grid');
+  const filterWrap = document.getElementById('service-filters');
+  if (!grid) return;
+
+  const cells = SERVICES_CATALOG.map((item) => {
+    const cell = createEl('article', 'hardware-cell');
+    cell.dataset.category = item.category;
+
+    const top = createEl('div', 'hardware-cell-top');
+    top.append(
+      createEl('span', 'hardware-code', item.code),
+      createEl('span', 'hardware-cat', item.categoryLabel)
+    );
+
+    const stage = createEl('div', 'hardware-3d-stage');
+    const img3d = createEl('img', 'hardware-3d-img');
+    img3d.src = item.icon3d;
+    img3d.alt = item.title;
+    img3d.width = 158;
+    img3d.height = 158;
+    img3d.loading = 'lazy';
+    img3d.decoding = 'async';
+    stage.appendChild(img3d);
+
+    const detailBtn = createEl('button', 'vt-link-arrow');
+    detailBtn.type = 'button';
+    detailBtn.append(
+      createEl('span', '', 'Teknik Detaylar'),
+      createEl('span', 'vt-link-arrow-icon', '→')
+    );
+    detailBtn.addEventListener('click', () => openServiceModal(item, detailBtn));
+
+    cell.append(
+      top,
+      stage,
+      createEl('h3', 'hardware-title', item.title),
+      createEl('p', 'hardware-summary', item.summary),
+      createEl('div', 'hardware-spec-line', item.specShort),
+      detailBtn
+    );
+
+    return cell;
+  });
+
+  grid.replaceChildren(...cells);
+
+  if (filterWrap) {
+    const tabs = Array.from(filterWrap.querySelectorAll('.tab-underline-btn'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.filter || 'all';
+        tabs.forEach((t) => {
+          const act = t === tab;
+          t.classList.toggle('is-active', act);
+          t.setAttribute('aria-selected', String(act));
+        });
+        cells.forEach((cell) => {
+          cell.classList.toggle('is-filtered-out', selected !== 'all' && cell.dataset.category !== selected);
+        });
+      });
+    });
+  }
+}
+
+/* ---------- 10. Precision Solar Configurator ---------- */
+function initCalculator() {
+  const appWrap = document.getElementById('calc-app-buttons');
+  const rangeEl = document.getElementById('calc-demand-range');
+  const sliderLabel = document.getElementById('calc-slider-label');
+  const sliderDisplay = document.getElementById('calc-slider-display');
+  const markMin = document.getElementById('calc-range-min');
+  const markMid = document.getElementById('calc-range-mid');
+  const markMax = document.getElementById('calc-range-max');
+  const regionEl = document.getElementById('calc-region');
+  const storageEl = document.getElementById('calc-storage');
+
+  const outProfile = document.getElementById('calc-out-profile');
+  const outKwp = document.getElementById('calc-out-kwp');
+  const outPanels = document.getElementById('calc-out-panels');
+  const outStorage = document.getElementById('calc-out-storage');
+  const outKwh = document.getElementById('calc-out-kwh');
+  const outSavings = document.getElementById('calc-out-savings');
+  const outRoi = document.getElementById('calc-out-roi');
+  const meterIndep = document.getElementById('calc-meter-indep');
+  const meterIndepTxt = document.getElementById('calc-meter-indep-text');
+  const applyBtn = document.getElementById('calc-apply-quote');
+
+  if (!appWrap || !rangeEl || !regionEl || !storageEl) return;
+
+  const REGION_SUN = {
+    marmara: 4.5,
+    ege: 5.1,
+    akdeniz: 5.4,
+    icanadolu: 4.9,
+    karadeniz: 4.1,
+    guneydogu: 5.5
+  };
+
+  const APP_CONFIG = {
+    villa: {
+      label: 'Villa / Konut Hibrit Paketi',
+      serviceCode: 'villa-ges',
+      sliderTitle: '02 / Aylık Elektrik Faturanız',
+      min: 1500, max: 45000, step: 500, defaultVal: 6500,
+      unit: '₺ / Ay', marks: ['1.500 ₺', '22.500 ₺', '45.000 ₺+'],
+      tariff: 4.95
+    },
+    bagevi: {
+      label: 'Bağ Evi & Tiny House Off-Grid Paketi',
+      serviceCode: 'bag-evi-offgrid',
+      sliderTitle: '02 / Günlük Enerji İhtiyacınız',
+      min: 3, max: 30, step: 1, defaultVal: 10,
+      unit: 'kWh / Gün', marks: ['3 kWh', '15 kWh', '30 kWh'],
+      tariff: 6.2
+    },
+    karavan: {
+      label: 'Karavan & Marin LiFePO4 Güç Paketi',
+      serviceCode: 'karavan-marin',
+      sliderTitle: '02 / Günlük Mobil Enerji Tüketimi',
+      min: 1.5, max: 12, step: 0.5, defaultVal: 4,
+      unit: 'kWh / Gün', marks: ['1,5 kWh', '6 kWh', '12 kWh'],
+      tariff: 7.5
+    },
+    sulama: {
+      label: 'Tarımsal Solar Sulama Pompa Sistemi',
+      serviceCode: 'tarimsal-sulama',
+      sliderTitle: '02 / Dalgıç / Santrifüj Pompa Gücü',
+      min: 2, max: 75, step: 1, defaultVal: 15,
+      unit: 'HP Pompa', marks: ['2 HP', '35 HP', '75 HP+'],
+      tariff: 5.8
+    },
+    ticari: {
+      label: 'Ticari İşletme & Fabrika Çatı GES',
+      serviceCode: 'ticari-fabrika',
+      sliderTitle: '02 / Aylık İşletme Elektrik Faturası',
+      min: 15000, max: 350000, step: 5000, defaultVal: 65000,
+      unit: '₺ / Ay', marks: ['15.000 ₺', '180.000 ₺', '350.000 ₺+'],
+      tariff: 5.3
+    },
+    ev: {
+      label: 'Çatı GES + Akıllı EV Araç Şarj Paketi',
+      serviceCode: 'ev-sarj',
+      sliderTitle: '02 / Aylık Ev + Araç Şarj Faturası',
+      min: 3000, max: 35000, step: 500, defaultVal: 9500,
+      unit: '₺ / Ay', marks: ['3.000 ₺', '18.000 ₺', '35.000 ₺+'],
+      tariff: 5.1
+    }
+  };
+
+  let activeApp = 'villa';
+  let latestSummary = '';
+
+  function syncSlider(key) {
+    const cfg = APP_CONFIG[key];
+    rangeEl.min = String(cfg.min);
+    rangeEl.max = String(cfg.max);
+    rangeEl.step = String(cfg.step);
+    rangeEl.value = String(cfg.defaultVal);
+    if (sliderLabel) sliderLabel.textContent = cfg.sliderTitle;
+    if (markMin) markMin.textContent = cfg.marks[0];
+    if (markMid) markMid.textContent = cfg.marks[1];
+    if (markMax) markMax.textContent = cfg.marks[2];
+  }
+
+  function calculate() {
+    const cfg = APP_CONFIG[activeApp];
+    const demand = Number.parseFloat(rangeEl.value);
+    const sunHours = REGION_SUN[regionEl.value] || 4.5;
+    const storageMode = storageEl.value;
+    const pr = 0.81;
+
+    if (sliderDisplay) {
+      sliderDisplay.textContent = `${formatTR(demand, activeApp === 'karavan' ? 1 : 0)} ${cfg.unit}`;
+    }
+
+    let kwp = 0;
+    let panels = 0;
+    let annualKwh = 0;
+    let storageText = '';
+    let annualSavings = 0;
+    let payback = 4.0;
+    let indepPct = 88;
+
+    if (activeApp === 'sulama') {
+      const pumpKw = demand * 0.746;
+      kwp = Math.max(1.74, pumpKw * 1.45);
+      panels = Math.max(3, Math.ceil((kwp * 1000) / 580));
+      kwp = (panels * 580) / 1000;
+      annualKwh = Math.round(kwp * sunHours * 230 * pr);
+      storageText = `${Math.ceil(pumpKw * 1.15)} kW MPPT Sürücü`;
+      annualSavings = Math.round(annualKwh * 7.8);
+      payback = 2.1;
+      indepPct = 95;
+    } else if (activeApp === 'bagevi' || activeApp === 'karavan') {
+      kwp = Math.max(0.58, (demand / (sunHours * pr)) * 1.15);
+      const watt = activeApp === 'karavan' ? 450 : 580;
+      panels = Math.max(2, Math.ceil((kwp * 1000) / watt));
+      kwp = (panels * watt) / 1000;
+      const windBoost = storageMode === 'wind-hybrid' ? 1.18 : 1.0;
+      annualKwh = Math.round(kwp * sunHours * 340 * pr * windBoost);
+      const batt = Math.max(2.5, Math.ceil((demand * 1.45) / 2.5) * 2.5);
+      storageText = storageMode === 'wind-hybrid'
+        ? `${formatTR(batt, 1)} kWh LiFePO4 + Rüzgar`
+        : `${formatTR(batt, 1)} kWh LiFePO4 BMS`;
+      annualSavings = Math.round(annualKwh * cfg.tariff);
+      payback = activeApp === 'karavan' ? 3.2 : 3.6;
+      indepPct = storageMode === 'wind-hybrid' ? 99 : 94;
+    } else {
+      const dailyKwh = (demand / cfg.tariff) / 30;
+      kwp = Math.max(2.9, dailyKwh / (sunHours * pr));
+      panels = Math.max(5, Math.ceil((kwp * 1000) / 580));
+      kwp = (panels * 580) / 1000;
+      const windBoost = storageMode === 'wind-hybrid' ? 1.12 : 1.0;
+      annualKwh = Math.round(kwp * sunHours * 355 * pr * windBoost);
+
+      if (storageMode === 'ongrid') {
+        storageText = `${Math.ceil(kwp)} kW On-Grid İnverter`;
+        indepPct = 68;
+        payback = activeApp === 'ticari' ? 3.3 : 3.8;
+      } else {
+        const batt = Math.max(5.1, Math.round((dailyKwh * 0.6) / 5) * 5.12);
+        storageText = storageMode === 'wind-hybrid'
+          ? `${formatTR(batt, 1)} kWh LiFePO4 + Rüzgar`
+          : `${formatTR(batt, 1)} kWh LiFePO4`;
+        indepPct = storageMode === 'wind-hybrid' ? 95 : 88;
+        payback = activeApp === 'ticari' ? 4.1 : 4.4;
+      }
+      annualSavings = Math.round(Math.min(demand * 12 * 0.92, annualKwh * cfg.tariff));
+    }
+
+    const co2 = annualKwh * 0.00044;
+    if (outProfile) outProfile.textContent = cfg.label;
+    if (outKwp) outKwp.textContent = `${formatTR(kwp, 1)} kWp`;
+    if (outPanels) outPanels.textContent = activeApp === 'karavan' ? `${panels} Adet (450W)` : `${panels} Adet (580W)`;
+    if (outStorage) outStorage.textContent = storageText;
+    if (outKwh) outKwh.textContent = `${formatTR(annualKwh)} kWh`;
+    if (outSavings) outSavings.textContent = `${formatTR(annualSavings)} ₺ / Yıl`;
+    if (outRoi) outRoi.textContent = `~${formatTR(payback, 1)} Yıl • ${formatTR(co2, 1)} t`;
+    if (meterIndep) meterIndep.value = indepPct;
+    if (meterIndepTxt) meterIndepTxt.textContent = `%${indepPct}`;
+
+    latestSummary = `Sistem Hesaplayıcı — ${cfg.label} | ${formatTR(kwp, 1)} kWp (${panels} panel) | ${storageText} | Yıllık Üretim: ${formatTR(annualKwh)} kWh. Ücretsiz keşif ve teklif talep ediyorum.`;
+  }
+
+  const appBtns = Array.from(appWrap.querySelectorAll('.wb-app-btn'));
+  appBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.app;
+      if (!key || !APP_CONFIG[key]) return;
+      activeApp = key;
+      appBtns.forEach((b) => {
+        const act = b === btn;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-checked', String(act));
+      });
+      syncSlider(activeApp);
+      calculate();
+    });
+  });
+
+  rangeEl.addEventListener('input', calculate);
+  regionEl.addEventListener('change', calculate);
+  storageEl.addEventListener('change', calculate);
+
+  if (applyBtn) {
+    applyBtn.addEventListener('click', () => {
+      prefillQuoteAndScroll(APP_CONFIG[activeApp].serviceCode, latestSummary);
+    });
+  }
+
+  syncSlider(activeApp);
+  calculate();
+}
+
+/* ---------- 11. LiFePO4 vs Jel Engineering Matrix ---------- */
+function initBatteryCompare() {
+  const tabsWrap = document.getElementById('compare-tabs');
+  const headline = document.getElementById('compare-headline');
+  const summary = document.getElementById('compare-summary');
+  const lithMetric = document.getElementById('compare-lithium-metric');
+  const lithBar = document.getElementById('compare-lithium-bar');
+  const gelMetric = document.getElementById('compare-gel-metric');
+  const gelBar = document.getElementById('compare-gel-bar');
+
+  if (!tabsWrap) return;
+
+  function render(idx) {
+    const item = BATTERY_COMPARE_TABS[idx] || BATTERY_COMPARE_TABS[0];
+    if (headline) headline.textContent = item.headline;
+    if (summary) summary.textContent = item.summary;
+    if (lithMetric) lithMetric.textContent = item.lithiumMetric;
+    if (lithBar) lithBar.value = item.lithiumScore;
+    if (gelMetric) gelMetric.textContent = item.gelMetric;
+    if (gelBar) gelBar.value = item.gelScore;
+  }
+
+  const tabs = BATTERY_COMPARE_TABS.map((item, idx) => {
+    const btn = createEl('button', idx === 0 ? 'tab-underline-btn is-active' : 'tab-underline-btn', item.label);
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === 0));
+    btn.addEventListener('click', () => {
+      tabs.forEach((t, tIdx) => {
+        const act = tIdx === idx;
+        t.classList.toggle('is-active', act);
+        t.setAttribute('aria-selected', String(act));
+      });
+      render(idx);
+    });
+    return btn;
+  });
+
+  tabsWrap.replaceChildren(...tabs);
+  render(0);
+}
+
+/* ---------- 12. Editorial Reference Projects Gallery ---------- */
+function openProjectModal(project, trigger) {
+  const imgWrap = createEl('div', 'vt-modal-img-wrap');
+  const img = createEl('img', 'vt-modal-img');
+  img.src = project.image;
+  img.alt = project.title;
+  img.width = project.imageWidth;
+  img.height = project.imageHeight;
+  img.decoding = 'async';
+  imgWrap.appendChild(img);
+
+  const summary = createEl('p', 'hardware-summary', project.summary);
+
+  const specs = createEl('div', 'vt-modal-specs');
+  [
+    ['Konum', project.city],
+    ['Kurulu Sistem', project.capacity],
+    ['Yıllık Üretim', project.annualProduction],
+    ['Performans', project.savings]
+  ].forEach(([k, v]) => {
+    const row = createEl('div', 'vt-spec-row');
+    row.append(createEl('span', 'vt-spec-key', k), createEl('span', 'vt-spec-val', v));
+    specs.appendChild(row);
+  });
+
+  const tags = createEl('div', 'vt-modal-brands');
+  project.highlights.forEach((h) => tags.appendChild(createEl('span', 'vt-brand-tag', h)));
+
+  const actions = createEl('div', 'vt-modal-actions');
+  const cta = createShutterButton({
+    variant: 'vt-btn-dark',
+    label: 'Benzer Proje İçin Teklif İste',
+    arrow: '→'
+  });
+  cta.addEventListener('click', () => {
+    modalCtrl.close();
+    prefillQuoteAndScroll('villa-ges', `${project.title} (${project.capacity}) projesine benzer bir kurulum için keşif talep ediyorum.`);
+  });
+  actions.appendChild(cta);
+
+  modalCtrl.open({
+    category: `${project.city} • ${project.categoryLabel}`,
+    title: project.title,
+    contentNodes: [imgWrap, summary, specs, tags, actions],
+    trigger
+  });
+}
+
+function initProjectsGallery() {
+  const grid = document.getElementById('projects-grid');
+  const filterWrap = document.getElementById('project-filters');
+  if (!grid) return;
+
+  const items = PROJECTS_GALLERY.map((project) => {
+    const card = createEl('article', 'project-item');
+    card.dataset.category = project.category;
+
+    const photoBtn = createEl('button', 'project-photo-btn');
+    photoBtn.type = 'button';
+    photoBtn.setAttribute('aria-label', `${project.title} proje detayını aç`);
+    const img = createEl('img', 'project-photo');
+    img.src = project.image;
+    img.alt = project.title;
+    img.width = project.imageWidth;
+    img.height = project.imageHeight;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    photoBtn.appendChild(img);
+    photoBtn.addEventListener('click', () => openProjectModal(project, photoBtn));
+
+    const footerLine = createEl('div', 'project-footer-line');
+    const detailBtn = createEl('button', 'vt-link-arrow');
+    detailBtn.type = 'button';
+    detailBtn.append(
+      createEl('span', '', 'İncele'),
+      createEl('span', 'vt-link-arrow-icon', '→')
+    );
+    detailBtn.addEventListener('click', () => openProjectModal(project, detailBtn));
+
+    footerLine.append(
+      createEl('span', '', `${project.annualProduction} • ${project.savings}`),
+      detailBtn
+    );
+
+    card.append(
+      photoBtn,
+      createEl('div', 'project-meta-mono', `${project.city} — ${project.capacity}`),
+      createEl('h3', 'project-title', project.title),
+      createEl('p', 'project-summary', project.summary),
+      footerLine
+    );
+
+    return card;
+  });
+
+  grid.replaceChildren(...items);
+
+  if (filterWrap) {
+    const tabs = Array.from(filterWrap.querySelectorAll('.tab-underline-btn'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.projectFilter || 'all';
+        tabs.forEach((t) => {
+          const act = t === tab;
+          t.classList.toggle('is-active', act);
+          t.setAttribute('aria-selected', String(act));
+        });
+        items.forEach((item) => {
+          item.classList.toggle('is-filtered-out', selected !== 'all' && item.dataset.category !== selected);
+        });
+      });
+    });
+  }
+}
+
+/* ---------- 13. Minimal Hairline FAQ ---------- */
+function initFaq() {
+  const list = document.getElementById('faq-list');
+  if (!list) return;
+
+  const nodes = FAQ_ITEMS.map((faq, idx) => {
+    const item = createEl('div', idx === 0 ? 'faq-item is-open' : 'faq-item');
+    const trigger = createEl('button', 'faq-trigger');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-expanded', String(idx === 0));
+    trigger.append(
+      createEl('span', '', faq.q),
+      createEl('span', 'faq-plus', '+')
+    );
+
+    const panel = createEl('div', 'faq-panel');
+    const inner = createEl('div', 'faq-panel-inner');
+    inner.appendChild(createEl('p', 'faq-answer', faq.a));
+    panel.appendChild(inner);
+
+    trigger.addEventListener('click', () => {
+      const opening = !item.classList.contains('is-open');
+      nodes.forEach((other) => {
+        other.classList.remove('is-open');
+        const btn = other.querySelector('.faq-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+      if (opening) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    item.append(trigger, panel);
+    return item;
+  });
+
+  list.replaceChildren(...nodes);
+}
+
+/* ---------- 14. Blog Preview & Article Reader Modal ---------- */
+function openArticleModal(article, trigger) {
+  const imgWrap = createEl('div', 'vt-modal-img-wrap');
+  const img = createEl('img', 'vt-modal-img');
+  img.src = article.image;
+  img.alt = article.title;
+  img.width = article.imageWidth;
+  img.height = article.imageHeight;
+  img.decoding = 'async';
+  imgWrap.appendChild(img);
+
+  const nodes = [imgWrap];
+  article.sections.forEach((sec) => {
+    const block = createEl('div', 'vt-article-section');
+    block.append(createEl('h3', '', sec.heading), createEl('p', '', sec.body));
+    nodes.push(block);
+  });
+
+  const actions = createEl('div', 'vt-modal-actions');
+  const quoteBtn = createShutterButton({
+    variant: 'vt-btn-dark',
+    label: 'Bu Konuda Teklif Al',
+    arrow: '→'
+  });
+  quoteBtn.addEventListener('click', () => {
+    modalCtrl.close();
+    prefillQuoteAndScroll('villa-ges', `"${article.title}" rehberiniz hakkında bilgi ve teklif talep ediyorum.`);
+  });
+  const blogBtn = createShutterButton({
+    variant: 'vt-btn-ghost-light',
+    label: 'Tüm Bilgi Merkezi',
+    arrow: '↗',
+    tag: 'a',
+    href: 'blog.html'
+  });
+  actions.append(quoteBtn, blogBtn);
+  nodes.push(actions);
+
+  modalCtrl.open({
+    category: `${article.category} • ${article.date} • ${article.readTime}`,
+    title: article.title,
+    contentNodes: nodes,
+    trigger
+  });
+}
+
+function initBlogPreview() {
+  const grid = document.getElementById('blog-preview-grid');
+  if (!grid) return;
+
+  const cards = BLOG_ARTICLES.slice(0, 3).map((article) => {
+    const card = createEl('article', 'blog-card');
+
+    const media = createEl('div', 'blog-media');
+    const img = createEl('img');
+    img.src = article.image;
+    img.alt = article.title;
+    img.width = article.imageWidth;
+    img.height = article.imageHeight;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    media.appendChild(img);
+
+    const meta = createEl('div', 'blog-meta');
+    meta.append(
+      createEl('span', 'blog-cat', article.category),
+      createEl('span', '', `${article.date} • ${article.readTime}`)
+    );
+
+    const readBtn = createEl('button', 'vt-link-arrow');
+    readBtn.type = 'button';
+    readBtn.append(
+      createEl('span', '', 'Yazıyı Oku'),
+      createEl('span', 'vt-link-arrow-icon', '→')
+    );
+    readBtn.addEventListener('click', () => openArticleModal(article, readBtn));
+
+    card.append(
+      media,
+      meta,
+      createEl('h3', 'blog-card-title', article.title),
+      createEl('p', 'blog-excerpt', article.excerpt),
+      readBtn
+    );
+
+    return card;
+  });
+
+  grid.replaceChildren(...cards);
+}
+
+/* ---------- 15. Hardened Server-Backed Quote Form ---------- */
+function initQuoteForm() {
+  const form = document.getElementById('quote-form');
+  const statusBox = document.getElementById('form-status');
+  const submitBtn = document.getElementById('form-submit-btn');
+  const submitLabel = document.getElementById('form-submit-label');
+  if (!form || !statusBox || !submitBtn) return;
+
+  function showStatus(type, msg) {
+    statusBox.textContent = msg;
+    statusBox.classList.remove('is-success', 'is-error', 'is-visible');
+    statusBox.classList.add('is-visible', type === 'success' ? 'is-success' : 'is-error');
+  }
+
+  function clearErrors() {
+    form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+  }
+
+  function hasAngle(val) {
+    return val.includes('<') || val.includes('>');
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearErrors();
+
+    const fullNameEl = document.getElementById('f-fullName');
+    const phoneEl = document.getElementById('f-phone');
+    const emailEl = document.getElementById('f-email');
+    const cityEl = document.getElementById('f-city');
+    const serviceEl = document.getElementById('f-service');
+    const messageEl = document.getElementById('f-message');
+    const websiteEl = document.getElementById('f-website');
+    const consentEl = document.getElementById('f-consent');
+
+    const payload = {
+      fullName: (fullNameEl?.value || '').trim(),
+      phone: (phoneEl?.value || '').trim(),
+      email: (emailEl?.value || '').trim(),
+      city: (cityEl?.value || '').trim(),
+      service: (serviceEl?.value || '').trim(),
+      message: (messageEl?.value || '').trim(),
+      website: (websiteEl?.value || '').trim()
+    };
+
+    if (payload.fullName.length < 2 || hasAngle(payload.fullName)) {
+      fullNameEl?.classList.add('is-invalid');
+      showStatus('error', 'Lütfen geçerli bir ad ve soyad giriniz.');
+      fullNameEl?.focus();
+      return;
+    }
+
+    const digits = payload.phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 13) {
+      phoneEl?.classList.add('is-invalid');
+      showStatus('error', 'Lütfen geçerli bir Türkiye telefon numarası giriniz (Örn: 0542 611 47 25).');
+      phoneEl?.focus();
+      return;
+    }
+
+    if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(payload.email)) {
+      emailEl?.classList.add('is-invalid');
+      showStatus('error', 'Lütfen geçerli bir e-posta adresi giriniz.');
+      emailEl?.focus();
+      return;
+    }
+
+    if (payload.city.length < 2 || hasAngle(payload.city)) {
+      cityEl?.classList.add('is-invalid');
+      showStatus('error', 'Lütfen il ve ilçe bilgisini giriniz.');
+      cityEl?.focus();
+      return;
+    }
+
+    if (payload.message.length < 10 || hasAngle(payload.message)) {
+      messageEl?.classList.add('is-invalid');
+      showStatus('error', 'Lütfen proje detayınızı en az 10 karakter olarak giriniz (< ve > kullanılamaz).');
+      messageEl?.focus();
+      return;
+    }
+
+    if (!consentEl?.checked) {
+      showStatus('error', 'Devam etmek için iletişim onay kutusunu işaretlemeniz gerekmektedir.');
+      consentEl?.focus();
+      return;
+    }
+
+    submitBtn.classList.add('is-loading');
+    submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Güvenli Sunucuya İletiliyor...';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (response.ok && data?.ok) {
+        const ref = data.requestId ? ` (Talep No: ${data.requestId})` : '';
+        showStatus('success', `Talebiniz başarıyla alındı${ref}. Mühendislik ekibimiz en kısa sürede sizinle iletişime geçecektir.`);
+        form.reset();
+      } else if (response.status === 429) {
+        const retry = Number.parseInt(response.headers.get('Retry-After') || '60', 10);
+        showStatus('error', `Kısa sürede çok fazla talep gönderildi. Lütfen ${retry} saniye sonra tekrar deneyin veya 0542 611 47 25 hattından ulaşın.`);
+      } else {
+        showStatus('error', data?.error || 'Talebiniz doğrulanamadı. Lütfen bilgileri kontrol ederek tekrar deneyin.');
+      }
+    } catch {
+      showStatus('error', 'Sunucuya erişilirken bağlantı hatası oluştu. Doğrudan 0542 611 47 25 üzerinden ulaşabilirsiniz.');
+    } finally {
+      submitBtn.classList.remove('is-loading');
+      submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Ücretsiz Keşif & Teklif Talebi Gönder';
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initCurtain();
+  initScrollChrome();
+  initMobileDrawer();
+  initHeroChoreography();
+  initScrollSimulation();
+  initObservers();
+  initPartnerMarquee();
+  initHardwareGrid();
+  initCalculator();
+  initBatteryCompare();
+  initProjectsGallery();
+  initFaq();
+  initBlogPreview();
+  initQuoteForm();
+});

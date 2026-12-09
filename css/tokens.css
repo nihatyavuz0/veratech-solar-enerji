@@ -1,0 +1,89 @@
+/* ==========================================================================
+   VERATECH SOLAR ENERJİ — BESPOKE ARCHITECTURAL DESIGN SYSTEM TOKENS
+   Aesthetic: Warm Architectural Stone × Matte Obsidian × Brushed Solar Brass
+   Typography: Bricolage Grotesque + IBM Plex Sans + IBM Plex Mono
+   Strict CSP Compliant — Zero Data URIs — Zero Inline Styles
+   ========================================================================== */
+
+:root {
+  /* Architectural Light Grounds */
+  --ground-stone: #f4f3ef;
+  --ground-white: #ffffff;
+  --ground-soft: #eae8e1;
+
+  /* Matte Obsidian Dark Grounds (Neutral Carbon — Zero Generic Blue SaaS) */
+  --obsidian-950: #090b0f;
+  --obsidian-900: #11141b;
+  --obsidian-800: #191d27;
+  --obsidian-700: #232836;
+
+  /* Ink Hierarchy */
+  --ink-1: #101216;
+  --ink-2: #4b5260;
+  --ink-3: #737a88;
+  --ink-inverse-1: #f5f4f0;
+  --ink-inverse-2: #b4bac6;
+  --ink-inverse-3: #7c8496;
+
+  /* Brand & Material Accents (Honoring VeraTech VT Cobalt + Brushed Solar Brass) */
+  --brass-400: #eab83a;
+  --brass-500: #d19a1c;
+  --brass-600: #ad7c0e;
+  --cobalt-500: #0b5cad;
+  --cobalt-400: #2a85df;
+  --emerald-500: #12996a;
+  --danger-600: #c82333;
+
+  /* Architectural Hairline Dividers */
+  --line-light: rgba(16, 18, 22, 0.11);
+  --line-light-strong: rgba(16, 18, 22, 0.24);
+  --line-dark: rgba(245, 244, 240, 0.12);
+  --line-dark-strong: rgba(245, 244, 240, 0.28);
+
+  /* Editorial & Technical Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.35rem;
+  --fs-2xl: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem);
+  --fs-3xl: clamp(1.95rem, 1.35rem + 2.1vw, 3.1rem);
+  --fs-hero: clamp(2.45rem, 1.5rem + 3.6vw, 4.75rem);
+
+  /* Layout Geometry */
+  --container-max: 1320px;
+  --gutter: clamp(1.1rem, 3.2vw, 2.5rem);
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --header-h: 76px;
+  --header-h-scrolled: 64px;
+
+  /* Sharp Architectural Corners */
+  --r-none: 0px;
+  --r-sharp: 2px;
+  --r-subtle: 4px;
+
+  /* Subtle Architectural Elevation */
+  --shadow-object: 0 26px 46px rgba(9, 11, 15, 0.22);
+  --shadow-object-dark: 0 30px 64px rgba(0, 0, 0, 0.62);
+  --shadow-modal: 0 36px 80px rgba(9, 11, 15, 0.36);
+
+  /* Choreography Motion Curves (60 FPS GPU Only) */
+  --ease-architect: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 200ms;
+  --dur-med: 420ms;
+  --dur-slow: 720ms;
+
+  /* Layering */
+  --z-header: 100;
+  --z-progress: 110;
+  --z-floating: 120;
+  --z-drawer: 150;
+  --z-modal: 200;
+  --z-curtain: 300;
+}

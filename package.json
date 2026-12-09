@@ -1,0 +1,15 @@
+{
+  "name": "veratech-solar-enerji-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VeraTech Solar Enerji — Kurumsal Web Sitesi ve Sertleştirilmiş Teklif API'si",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "verify:security": "node tests/verify-security.mjs",
+    "verify:api": "node tests/verify-api.mjs",
+    "dev:local": "node tests/local-dev-server.mjs"
+  }
+}
