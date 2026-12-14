@@ -450,9 +450,10 @@ a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.68rem;
   font-size: var(--fs-sm);
   font-weight: 500;
+  white-space: nowrap;
   color: rgba(245, 244, 240, 0.86);
   text-decoration: none;
   transition: color var(--dur-fast) ease;
@@ -461,8 +462,8 @@ a {
 .nav-link::after {
   content: '';
   position: absolute;
-  left: 0.85rem;
-  right: 0.85rem;
+  left: 0.68rem;
+  right: 0.68rem;
   bottom: 0.15rem;
   height: 1px;
   background: var(--brass-400);
@@ -508,6 +509,7 @@ a {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 500;
+  white-space: nowrap;
   color: rgba(245, 244, 240, 0.86);
   text-decoration: none;
   letter-spacing: 0.02em;
@@ -2929,6 +2931,12 @@ a {
 }
 
 /* ---------- RESPONSIVE BREAKPOINTS (1440px down to 360px) ---------- */
+@media (max-width: 1180px) {
+  .nav-phone {
+    display: none;
+  }
+}
+
 @media (max-width: 1120px) {
   .hero-main {
     grid-template-columns: minmax(0, 1fr);
