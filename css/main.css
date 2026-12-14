@@ -838,7 +838,7 @@ a {
 
 .hero-3d-frame {
   position: relative;
-  width: min(100%, 340px);
+  width: min(100%, 380px);
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -850,8 +850,9 @@ a {
 
 .hero-3d-object {
   position: absolute;
-  width: 78%;
-  height: 78%;
+  top: 5%;
+  width: 90%;
+  height: 80%;
   object-fit: contain;
   opacity: 0;
   transform: translateY(20px) scale(0.92);
@@ -884,7 +885,7 @@ a {
 }
 
 .hero-chapter-list {
-  width: min(100%, 340px);
+  width: min(100%, 380px);
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--line-dark);
@@ -993,200 +994,7 @@ a {
   50% { transform: scaleX(1); opacity: 1; }
 }
 
-/* ---------- CENTERPIECE: STICKY SCROLL-DRIVEN 5-PHASE SIMULATION ---------- */
-.sim-section {
-  position: relative;
-  background: var(--obsidian-950);
-  color: var(--ink-inverse-1);
-  border-top: 1px solid var(--line-dark);
-}
-
-.sim-track {
-  position: relative;
-  min-height: 340vh;
-}
-
-.sim-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  padding-top: var(--header-h-scrolled);
-}
-
-.sim-ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 720ms var(--ease-architect);
-  background: radial-gradient(circle at 68% 50%, rgba(234, 184, 58, 0.13), transparent 52%);
-}
-
-.sim-stage.phase-2 .sim-ambient {
-  background: radial-gradient(circle at 68% 50%, rgba(18, 153, 106, 0.15), transparent 54%);
-}
-
-.sim-stage.phase-3 .sim-ambient {
-  background: radial-gradient(circle at 68% 50%, rgba(42, 133, 223, 0.16), transparent 54%);
-}
-
-.sim-stage.phase-4 .sim-ambient {
-  background: radial-gradient(circle at 68% 50%, rgba(209, 154, 28, 0.16), transparent 54%);
-}
-
-.sim-stage.phase-5 .sim-ambient {
-  background: radial-gradient(circle at 68% 50%, rgba(245, 244, 240, 0.11), transparent 54%);
-}
-
-.sim-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-}
-
-.sim-top-rail {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.sim-kicker {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brass-400);
-}
-
-.sim-rail-progress {
-  width: 140px;
-  height: 2px;
-  appearance: none;
-  -webkit-appearance: none;
-  border: none;
-  background: var(--line-dark);
-}
-
-.sim-rail-progress::-webkit-progress-bar { background: var(--line-dark); }
-.sim-rail-progress::-webkit-progress-value { background: var(--brass-400); }
-.sim-rail-progress::-moz-progress-bar { background: var(--brass-400); }
-
-.sim-phase-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 1.75rem;
-}
-
-.sim-phase-tab {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.42rem 0.78rem;
-  border: 1px solid var(--line-dark);
-  border-radius: var(--r-sharp);
-  background: transparent;
-  color: var(--ink-inverse-3);
-  cursor: pointer;
-  transition: all var(--dur-fast) ease;
-}
-
-.sim-phase-tab:hover {
-  border-color: var(--line-dark-strong);
-  color: var(--ink-inverse-1);
-}
-
-.sim-phase-tab.is-active {
-  background: var(--ground-stone);
-  border-color: var(--ground-stone);
-  color: var(--obsidian-950);
-  font-weight: 600;
-}
-
-.sim-time-code {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  color: var(--cobalt-400);
-  margin-bottom: 0.75rem;
-}
-
-.sim-title {
-  font-family: var(--font-display);
-  font-size: var(--fs-3xl);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--ground-white);
-  margin-bottom: 1.1rem;
-}
-
-.sim-desc {
-  font-size: var(--fs-base);
-  color: var(--ink-inverse-2);
-  line-height: 1.72;
-  margin-bottom: 1.75rem;
-  max-width: 540px;
-}
-
-.sim-readouts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line-dark);
-  border-bottom: 1px solid var(--line-dark);
-  margin-bottom: 1.5rem;
-}
-
-.sim-readout-cell {
-  padding: 1rem 0.9rem 1rem 0;
-  border-right: 1px solid var(--line-dark);
-}
-
-.sim-readout-cell:not(:first-child) {
-  padding-left: 0.9rem;
-}
-
-.sim-readout-cell:last-child {
-  border-right: none;
-}
-
-.sim-readout-lbl {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-inverse-3);
-  margin-bottom: 0.35rem;
-}
-
-.sim-readout-val {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--ground-white);
-}
-
-.sim-actions-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.sim-meter-block {
-  flex: 1 1 240px;
-  max-width: 340px;
-}
-
+/* Shared Progress Bar Utilities (Calculator & Battery Matrix) */
 .sim-meter-head {
   display: flex;
   justify-content: space-between;
@@ -1217,460 +1025,594 @@ a {
 .vt-progress-muted::-webkit-progress-value { background: #646c7c; }
 .vt-progress-muted::-moz-progress-bar { background: #646c7c; }
 
-/* REALISTIC CAD + KINETIC INSTALLATION SIMULATION THEATER */
-.sim-cad-theater {
+/* ---------- CENTERPIECE: KINETIC 16-CATEGORY SHOWCASE (#kategoriler) ---------- */
+.cat-showcase-section {
+  position: relative;
+  border-top: 1px solid var(--line-dark);
+}
+
+.cat-theater-band {
+  background: var(--obsidian-950);
+  color: var(--ink-inverse-1);
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.cat-theater-band .section-kicker {
+  color: var(--brass-400);
+}
+
+.cat-theater-band .section-title {
+  color: var(--ground-white);
+}
+
+.cat-head-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  justify-self: end;
+}
+
+.cat-head-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-inverse-3);
+}
+
+.cat-theater {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   border: 1px solid var(--line-dark);
+  border-top: 2px solid var(--brass-400);
   background: var(--obsidian-900);
+  overflow: hidden;
+}
+
+.cat-theater-left {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
   min-width: 0;
 }
 
-.sim-cad-topbar {
+.cat-control-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 1.1rem;
-  border-bottom: 1px solid var(--line-dark);
-  background: rgba(9, 11, 15, 0.75);
+  margin-bottom: 0.85rem;
 }
 
-.sim-cad-tag {
+.cat-counter {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--brass-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-control-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cat-ctrl-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.38rem 0.72rem;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: var(--r-sharp);
+  background: transparent;
+  color: var(--ink-inverse-2);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.cat-ctrl-btn:hover {
+  border-color: var(--brass-400);
+  color: var(--ground-white);
+  background: rgba(234, 184, 58, 0.1);
+}
+
+.cat-ctrl-btn[aria-pressed="false"] {
+  border-color: var(--brass-400);
   color: var(--brass-400);
 }
 
-.sim-cad-mini-3d {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.sim-cad-mini-3d img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-}
-
-.sim-cad-viewport {
+.cat-cycle-track {
   position: relative;
-  aspect-ratio: 640 / 420;
   width: 100%;
+  height: 2px;
+  background: var(--line-dark);
+  margin-bottom: 1.85rem;
   overflow: hidden;
-  background: radial-gradient(circle at 74% 18%, rgba(234, 184, 58, 0.08), transparent 46%),
-              linear-gradient(180deg, #0d1017 0%, #090b0f 100%);
 }
 
-.sim-cad-svg {
-  position: absolute;
-  inset: 0;
+.cat-cycle-fill {
+  display: block;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 420ms var(--ease-architect), visibility 420ms ease;
+  background: var(--brass-400);
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 
-.sim-cad-svg.is-active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+.cat-cycle-fill.is-running {
+  animation: vt-cat-cycle 5.2s linear forwards;
 }
 
-/* --- SCENE 1: VİLLA & BAĞ EVİ ÇATI MONTAJ ANİMASYONU --- */
-.sim-scene-1.is-active .cad-laser-line {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  animation: vt-draw-path 700ms var(--ease-architect) 80ms forwards;
+.cat-theater:hover .cat-cycle-fill.is-running,
+.cat-theater.is-paused .cat-cycle-fill.is-running {
+  animation-play-state: paused;
 }
 
-.sim-scene-1.is-active .cad-v-rails {
-  opacity: 0;
-  transform: translateY(-28px);
-  animation: vt-drop-lock 580ms var(--ease-architect) 520ms forwards;
-}
-
-.sim-scene-1.is-active .cad-vp {
-  opacity: 0;
-  transform: translateY(-76px) scale(0.92);
-  animation: vt-drop-lock 560ms var(--ease-architect) forwards;
-}
-.sim-scene-1.is-active .cad-vp-1 { animation-delay: 880ms; }
-.sim-scene-1.is-active .cad-vp-2 { animation-delay: 1060ms; }
-.sim-scene-1.is-active .cad-vp-3 { animation-delay: 1240ms; }
-.sim-scene-1.is-active .cad-vp-4 { animation-delay: 1420ms; }
-.sim-scene-1.is-active .cad-vp-5 { animation-delay: 1600ms; }
-.sim-scene-1.is-active .cad-vp-6 { animation-delay: 1780ms; }
-
-.sim-scene-1.is-active .cad-v-wire {
-  stroke-dasharray: 180;
-  stroke-dashoffset: 180;
-  animation: vt-draw-path 650ms var(--ease-architect) 2150ms forwards;
-}
-
-.sim-scene-1.is-active .cad-v-pulse {
-  opacity: 0;
-  stroke-dasharray: 8 18;
-  animation: vt-pulse-show 250ms ease 2600ms forwards, vt-march 1.15s linear 2600ms infinite;
-}
-
-.sim-scene-1.is-active .cad-v-cell {
-  opacity: 0.14;
-  animation: vt-cell-on 340ms ease forwards;
-}
-.sim-scene-1.is-active .cad-v-cell-1 { animation-delay: 2450ms; }
-.sim-scene-1.is-active .cad-v-cell-2 { animation-delay: 2620ms; }
-.sim-scene-1.is-active .cad-v-cell-3 { animation-delay: 2790ms; }
-.sim-scene-1.is-active .cad-v-cell-4 { animation-delay: 2960ms; }
-
-.sim-scene-1.is-active .cad-v-win {
-  animation: vt-window-warm 700ms ease 2900ms forwards;
-}
-
-/* --- SCENE 2: KARAVAN TAVAN MONTAJ ANİMASYONU --- */
-.sim-scene-2.is-active .cad-c-rails {
-  opacity: 0;
-  transform: translateY(-28px);
-  animation: vt-drop-lock 560ms var(--ease-architect) 180ms forwards;
-}
-
-.sim-scene-2.is-active .cad-cp {
-  opacity: 0;
-  transform: translateY(-74px);
-  animation: vt-drop-lock 620ms var(--ease-architect) forwards;
-}
-.sim-scene-2.is-active .cad-cp-1 { animation-delay: 640ms; }
-.sim-scene-2.is-active .cad-cp-2 { animation-delay: 940ms; }
-.sim-scene-2.is-active .cad-cp-3 { animation-delay: 1240ms; }
-
-.sim-scene-2.is-active .cad-c-wire {
-  stroke-dasharray: 360;
-  stroke-dashoffset: 360;
-  animation: vt-draw-path 700ms var(--ease-architect) 1680ms forwards;
-}
-
-.sim-scene-2.is-active .cad-c-pulse {
-  opacity: 0;
-  stroke-dasharray: 9 20;
-  animation: vt-pulse-show 250ms ease 2280ms forwards, vt-march 1.2s linear 2280ms infinite;
-}
-
-.sim-scene-2.is-active .cad-c-batt {
-  opacity: 0;
-  transform: translateX(36px);
-  animation: vt-slide-lock 620ms var(--ease-architect) 1920ms forwards;
-}
-
-.sim-scene-2.is-active .cad-c-win {
-  animation: vt-window-warm 680ms ease 2350ms forwards;
-}
-
-/* --- SCENE 3: TARIMSAL SULAMA (18 PANEL HIZLI KURULUM + SU AKIŞI) --- */
-.sim-scene-3.is-active .cad-a-racks {
-  transform-origin: 210px 286px;
-  transform: scaleY(0);
-  opacity: 0;
-  animation: vt-rise-y 540ms var(--ease-architect) 100ms forwards;
-}
-
-.sim-scene-3.is-active .cad-ap {
-  opacity: 0;
-  transform: translateY(-48px) scale(0.86);
-  animation: vt-drop-lock 420ms var(--ease-architect) forwards;
-}
-.sim-scene-3.is-active .cad-ap-1  { animation-delay: 540ms; }
-.sim-scene-3.is-active .cad-ap-2  { animation-delay: 600ms; }
-.sim-scene-3.is-active .cad-ap-3  { animation-delay: 660ms; }
-.sim-scene-3.is-active .cad-ap-4  { animation-delay: 720ms; }
-.sim-scene-3.is-active .cad-ap-5  { animation-delay: 780ms; }
-.sim-scene-3.is-active .cad-ap-6  { animation-delay: 840ms; }
-.sim-scene-3.is-active .cad-ap-7  { animation-delay: 920ms; }
-.sim-scene-3.is-active .cad-ap-8  { animation-delay: 980ms; }
-.sim-scene-3.is-active .cad-ap-9  { animation-delay: 1040ms; }
-.sim-scene-3.is-active .cad-ap-10 { animation-delay: 1100ms; }
-.sim-scene-3.is-active .cad-ap-11 { animation-delay: 1160ms; }
-.sim-scene-3.is-active .cad-ap-12 { animation-delay: 1220ms; }
-.sim-scene-3.is-active .cad-ap-13 { animation-delay: 1300ms; }
-.sim-scene-3.is-active .cad-ap-14 { animation-delay: 1360ms; }
-.sim-scene-3.is-active .cad-ap-15 { animation-delay: 1420ms; }
-.sim-scene-3.is-active .cad-ap-16 { animation-delay: 1480ms; }
-.sim-scene-3.is-active .cad-ap-17 { animation-delay: 1540ms; }
-.sim-scene-3.is-active .cad-ap-18 { animation-delay: 1600ms; }
-
-.sim-scene-3.is-active .cad-a-wire {
-  stroke-dasharray: 280;
-  stroke-dashoffset: 280;
-  animation: vt-draw-path 620ms var(--ease-architect) 1880ms forwards;
-}
-
-.sim-scene-3.is-active .cad-a-pulse {
-  opacity: 0;
-  stroke-dasharray: 8 18;
-  animation: vt-pulse-show 220ms ease 2350ms forwards, vt-march 1s linear 2350ms infinite;
-}
-
-.sim-scene-3.is-active .cad-a-water-up {
-  stroke-dasharray: 140;
-  stroke-dashoffset: 140;
-  animation: vt-draw-path 520ms var(--ease-architect) 2250ms forwards;
-}
-
-.sim-scene-3.is-active .cad-a-spray {
-  opacity: 0;
-  stroke-dasharray: 10 14;
-  animation: vt-pulse-show 260ms ease 2650ms forwards, vt-water-spray 780ms linear 2650ms infinite;
-}
-.sim-scene-3.is-active .cad-a-spray-2 { animation-delay: 2740ms, 2740ms; }
-.sim-scene-3.is-active .cad-a-spray-3 { animation-delay: 2800ms, 2800ms; }
-
-/* --- SCENE 4: RÜZGAR TÜRBİNİ KURULUM & SÜREKLİ DÖNÜŞ ANİMASYONU --- */
-.sim-scene-4.is-active .cad-wt-mast {
-  transform-origin: 306px 346px;
-  transform: scaleY(0);
-  opacity: 0;
-  animation: vt-rise-y 760ms var(--ease-architect) 120ms forwards;
-}
-
-.sim-scene-4.is-active .cad-wt-nacelle {
-  opacity: 0;
-  transform: translateX(46px);
-  animation: vt-slide-lock 520ms var(--ease-architect) 820ms forwards;
-}
-
-.sim-scene-4.is-active .cad-wt-blade {
-  opacity: 0;
-}
-.sim-scene-4.is-active .cad-wt-b1 {
-  transform: translateY(-54px);
-  animation: vt-drop-lock 480ms var(--ease-architect) 1260ms forwards;
-}
-.sim-scene-4.is-active .cad-wt-b2 {
-  transform: translate(48px, 28px);
-  animation: vt-drop-lock 480ms var(--ease-architect) 1440ms forwards;
-}
-.sim-scene-4.is-active .cad-wt-b3 {
-  transform: translate(-48px, 28px);
-  animation: vt-drop-lock 480ms var(--ease-architect) 1620ms forwards;
-}
-
-.sim-scene-4.is-active .cad-wt-rotor-spin {
-  transform-origin: 306px 156px;
-  animation: vt-turbine-spin 2.7s linear 2050ms infinite;
-}
-
-.sim-scene-4.is-active .cad-wind-line {
-  stroke-dasharray: 46 38;
-  opacity: 0;
-  animation: vt-pulse-show 450ms ease 1900ms forwards, vt-wind-flow 1.8s linear 1900ms infinite;
-}
-.sim-scene-4.is-active .cad-wind-line-2 { animation-delay: 2050ms, 2050ms; }
-.sim-scene-4.is-active .cad-wind-line-3 { animation-delay: 2200ms, 2200ms; }
-
-.sim-scene-4.is-active .cad-wt-wire {
-  stroke-dasharray: 360;
-  stroke-dashoffset: 360;
-  animation: vt-draw-path 680ms var(--ease-architect) 2100ms forwards;
-}
-
-.sim-scene-4.is-active .cad-wt-pulse {
-  opacity: 0;
-  stroke-dasharray: 9 20;
-  animation: vt-pulse-show 240ms ease 2600ms forwards, vt-march 1.1s linear 2600ms infinite;
-}
-
-.sim-scene-4.is-active .cad-wt-batt-bar {
-  transform-origin: 482px 320px;
-  transform: scaleX(0.18);
-  animation: vt-batt-charge 1.6s var(--ease-architect) 2400ms forwards;
-}
-
-/* Shared CAD Keyframes */
-@keyframes vt-draw-path {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes vt-drop-lock {
-  to { opacity: 1; transform: translate(0, 0) scale(1); }
-}
-@keyframes vt-slide-lock {
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes vt-rise-y {
-  to { opacity: 1; transform: scaleY(1); }
-}
-@keyframes vt-pulse-show {
-  to { opacity: 1; }
-}
-@keyframes vt-march {
-  from { stroke-dashoffset: 28; }
-  to { stroke-dashoffset: 0; }
-}
-@keyframes vt-water-spray {
-  from { stroke-dashoffset: 24; }
-  to { stroke-dashoffset: 0; }
-}
-@keyframes vt-wind-flow {
-  from { stroke-dashoffset: 84; }
-  to { stroke-dashoffset: 0; }
-}
-@keyframes vt-cell-on {
-  to { opacity: 1; }
-}
-@keyframes vt-window-warm {
-  to { fill: #eab83a; fill-opacity: 0.78; }
-}
-@keyframes vt-turbine-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes vt-batt-charge {
+@keyframes vt-cat-cycle {
+  from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 
-/* ---------- DOMINANT ONLINE STORE SHOWCASE (#magaza) ---------- */
-.store-banner-section {
-  background: var(--ground-white);
-  border-bottom: 1px solid var(--line-light);
-  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+.cat-info-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-.store-hero-frame {
-  background: var(--obsidian-950);
-  color: var(--ink-inverse-1);
-  border: 1px solid var(--line-dark);
-  border-top: 3px solid var(--brass-400);
-  padding: clamp(1.75rem, 3.8vw, 3.25rem);
+.cat-info-stage.is-entering {
+  animation: vt-cat-info-in 480ms var(--ease-architect) both;
 }
 
-.store-hero-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) auto;
-  gap: 2rem;
-  align-items: end;
-  padding-bottom: 2.25rem;
-  margin-bottom: 2.25rem;
-  border-bottom: 1px solid var(--line-dark);
+@keyframes vt-cat-info-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.store-kicker {
-  display: inline-block;
+.cat-group-tag {
+  align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--brass-400);
-  margin-bottom: 0.75rem;
+  border: 1px solid rgba(234, 184, 58, 0.32);
+  background: rgba(234, 184, 58, 0.06);
+  padding: 0.28rem 0.65rem;
+  margin-bottom: 1rem;
 }
 
-.store-title {
+.cat-stage-title {
   font-family: var(--font-display);
-  font-size: var(--fs-3xl);
+  font-size: clamp(1.75rem, 3.1vw, 2.65rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--ground-white);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
 }
 
-.store-lead {
+.cat-stage-summary {
   font-size: var(--fs-base);
   color: var(--ink-inverse-2);
   line-height: 1.68;
-  max-width: 660px;
+  max-width: 540px;
+  margin-bottom: 1.6rem;
 }
 
-.store-lead strong {
-  color: var(--brass-400);
-  font-weight: 600;
+.cat-sub-block {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line-dark);
+  margin-bottom: 1.75rem;
 }
 
-.store-cta-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.65rem;
-}
-
-.store-main-cta .vt-btn-label {
-  padding: 1rem 1.7rem;
-  font-size: var(--fs-base);
-}
-
-.store-domain-caption {
+.cat-sub-label {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
   color: var(--ink-inverse-3);
-  letter-spacing: 0.04em;
+  margin-bottom: 0.7rem;
 }
 
-.store-cat-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line-dark);
-  border: 1px solid var(--line-dark);
+.cat-sub-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-.store-cat-card {
+.cat-sub-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-inverse-1);
+  text-decoration: none;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid var(--line-dark-strong);
+  background: rgba(245, 244, 240, 0.03);
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.cat-sub-chip:hover {
+  border-color: var(--brass-400);
+  color: var(--brass-400);
+  background: rgba(234, 184, 58, 0.08);
+  transform: translateY(-1px);
+}
+
+.cat-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: auto;
+}
+
+/* Simulation-Style Aperture Wipe & Architectural Studio Podium */
+.cat-visual-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.1rem;
-  background: var(--obsidian-900);
-  text-decoration: none;
-  color: var(--ink-inverse-1);
-  transition: background-color var(--dur-fast) ease;
-}
-
-.store-cat-card:hover {
-  background: var(--obsidian-800);
-}
-
-.store-cat-top {
-  display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--brass-400);
-  margin-bottom: 0.85rem;
+  border-left: 1px solid var(--line-dark);
+  background: radial-gradient(circle at 50% 44%, rgba(234, 184, 58, 0.11), transparent 58%),
+              linear-gradient(180deg, #0f131b 0%, #090b0f 100%);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 420px;
 }
 
-.store-cat-thumb {
-  height: 92px;
+.cat-stage-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(245, 244, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 244, 240, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.cat-stage-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 390px;
+  height: 390px;
+  margin-top: -210px;
+  margin-left: -195px;
+  border-radius: 50%;
+  border: 1px dashed rgba(234, 184, 58, 0.22);
+  pointer-events: none;
+  animation: vt-cat-orbit 28s linear infinite;
+}
+
+@keyframes vt-cat-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cat-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(234, 184, 58, 0.85) 50%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cat-visual-stage.is-entering .cat-scanline {
+  animation: vt-cat-scan 760ms var(--ease-architect) both;
+}
+
+@keyframes vt-cat-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(380px);
+  }
+}
+
+.cat-podium-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 332px;
+  aspect-ratio: 1 / 1;
+  margin: auto;
+  padding: 1.35rem;
+  background: var(--ground-white);
+  border: 1px solid rgba(234, 184, 58, 0.42);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-med) var(--ease-architect);
 }
 
-.store-cat-thumb img {
-  max-width: 86px;
-  max-height: 86px;
+.cat-podium-frame:hover {
+  border-color: var(--brass-400);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.62);
+}
+
+.cat-visual-stage.is-entering .cat-podium-frame {
+  animation: vt-cat-aperture 560ms var(--ease-architect) both;
+}
+
+@keyframes vt-cat-aperture {
+  from {
+    opacity: 0.25;
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.cat-stage-img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  transition: transform 420ms var(--ease-architect);
+  transition: transform 520ms var(--ease-architect);
 }
 
-.store-cat-card:hover .store-cat-thumb img {
-  transform: translateY(-6px) scale(1.06);
+.cat-visual-stage.is-entering .cat-stage-img {
+  animation: vt-cat-img-settle 620ms var(--ease-architect) both;
 }
 
-.store-cat-title {
+@keyframes vt-cat-img-settle {
+  from {
+    transform: scale(1.1) translateY(10px);
+  }
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.cat-podium-frame:hover .cat-stage-img {
+  transform: scale(1.05);
+}
+
+.cat-stage-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 1.15rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.cat-stage-slug {
+  color: var(--ink-inverse-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.cat-stage-stock {
+  color: var(--brass-400);
+  letter-spacing: 0.06em;
+}
+
+/* PART B: Complete 16-Category Interactive Architectural Gallery */
+.cat-gallery-band {
+  background: var(--ground-white);
+  padding-block: clamp(2.75rem, 5.2vw, 4.5rem);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.cat-gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line-light);
+  padding-bottom: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.cat-gallery-toolbar .tabs-underline {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.cat-sync-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+  padding-bottom: 0.55rem;
+}
+
+.market-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-light);
+  border: 1px solid var(--line-light);
+}
+
+.market-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: var(--ground-white);
+  color: var(--ink-1);
+  text-decoration: none;
+  min-width: 0;
+  transition: background-color 240ms ease, box-shadow 240ms ease;
+}
+
+.market-cat-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--brass-400);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ease-architect);
+}
+
+.market-cat-card:hover,
+.market-cat-card:focus-visible {
+  background: var(--ground-stone);
+}
+
+.market-cat-card:hover::before,
+.market-cat-card:focus-visible::before,
+.market-cat-card.is-spotlight::before {
+  transform: scaleX(1);
+}
+
+.market-cat-card.is-spotlight {
+  background: var(--ground-stone);
+  box-shadow: inset 0 0 0 1px rgba(209, 154, 28, 0.55);
+}
+
+.market-cat-card.is-filtered-out {
+  display: none;
+}
+
+.market-cat-card.is-filter-enter {
+  animation: vt-card-enter 380ms var(--ease-architect) both;
+}
+
+@keyframes vt-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.market-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+  margin-bottom: 0.85rem;
+}
+
+.market-cat-idx {
+  color: var(--brass-600);
+  font-weight: 600;
+}
+
+.market-cat-arrow {
+  display: inline-block;
+  color: var(--ink-2);
+  transition: transform 240ms var(--ease-architect), color 240ms ease;
+}
+
+.market-cat-card:hover .market-cat-arrow,
+.market-cat-card.is-spotlight .market-cat-arrow {
+  transform: translate(2px, -2px);
+  color: var(--cobalt-600);
+}
+
+.market-cat-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: var(--ground-white);
+  border: 1px solid var(--line-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.market-cat-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 460ms var(--ease-architect);
+}
+
+.market-cat-card:hover .market-cat-media img,
+.market-cat-card.is-spotlight .market-cat-media img {
+  transform: scale(1.07);
+}
+
+.market-cat-title {
   font-family: var(--font-display);
-  font-size: 0.94rem;
+  font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--ground-white);
-  margin-bottom: 0.3rem;
+  letter-spacing: -0.015em;
+  color: var(--ink-1);
+  margin-bottom: 0.4rem;
 }
 
-.store-cat-meta {
+.market-cat-subs {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  line-height: 1.48;
+  margin-bottom: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.market-cat-foot {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--ink-inverse-3);
-  line-height: 1.45;
+  font-size: 0.67rem;
+  color: var(--cobalt-600);
+}
+
+.market-cat-count {
+  color: var(--ink-3);
 }
 
 .solutions-filter-bar {
@@ -3006,15 +2948,8 @@ a {
   .hardware-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .store-cat-grid {
+  .market-cat-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .store-hero-head {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
-  .store-cta-col {
-    align-items: flex-start;
   }
   .workbench,
   .contact-layout {
@@ -3048,27 +2983,30 @@ a {
   .section-lead {
     justify-self: start;
   }
+  .cat-head-cta {
+    align-items: flex-start;
+    justify-self: start;
+  }
+  .cat-theater {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cat-visual-stage {
+    order: -1;
+    border-left: none;
+    border-bottom: 1px solid var(--line-dark);
+    min-height: 320px;
+  }
+  .cat-podium-frame {
+    max-width: 268px;
+  }
+  .market-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .hero-footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero-scroll-cue {
     display: none;
-  }
-
-  /* Graceful Non-Blocking Mobile Simulation Mode */
-  .sim-track {
-    min-height: auto;
-  }
-  .sim-sticky {
-    position: relative;
-    height: auto;
-    padding-block: var(--section-py);
-  }
-  .sim-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .sim-cad-theater {
-    order: -1;
   }
   .projects-grid,
   .blog-grid {
@@ -3095,7 +3033,7 @@ a {
     width: 30px;
   }
   .hardware-grid,
-  .store-cat-grid,
+  .market-cat-grid,
   .projects-grid,
   .blog-grid,
   .wb-app-grid,
@@ -3103,24 +3041,23 @@ a {
   .wb-spec-table,
   .form-grid,
   .vt-modal-specs,
-  .sim-readouts,
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .cat-stage-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cat-stage-actions .vt-btn {
+    width: 100%;
+  }
+  .cat-podium-frame {
+    max-width: 224px;
+    padding: 1rem;
   }
   .wb-spec-cell:nth-child(even) {
     border-left: none;
     padding-left: 0;
-  }
-  .sim-readout-cell {
-    border-right: none;
-    border-bottom: 1px solid var(--line-dark);
-    padding: 0.75rem 0;
-  }
-  .sim-readout-cell:not(:first-child) {
-    padding-left: 0;
-  }
-  .sim-readout-cell:last-child {
-    border-bottom: none;
   }
   .hero-3d-frame {
     width: 100%;

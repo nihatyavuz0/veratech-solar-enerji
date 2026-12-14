@@ -6,14 +6,13 @@
 import {
   PARTNER_BRANDS,
   HERO_SCENES,
-  STORE_CATEGORIES,
-  SIMULATION_PHASES,
+  MARKET_CATEGORIES,
   SERVICES_CATALOG,
   PROJECTS_GALLERY,
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=3';
+} from './data.js?v=4';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -270,174 +269,263 @@ function initHeroChoreography() {
   restartTimer();
 }
 
-/* ---------- 6. CENTERPIECE: Sticky Scroll-Driven 4-Scenario Real Installation Simulation ---------- */
-function initScrollSimulation() {
-  const track = document.getElementById('sim-track');
-  const stage = document.getElementById('sim-stage');
-  const phaseNav = document.getElementById('sim-phase-nav');
-  const scrollMeter = document.getElementById('sim-scroll-meter');
-  const timeCodeEl = document.getElementById('sim-time-code');
-  const titleEl = document.getElementById('sim-title');
-  const descEl = document.getElementById('sim-desc');
-  const readoutsEl = document.getElementById('sim-readouts');
-  const meterLabelEl = document.getElementById('sim-meter-label');
-  const meterPctEl = document.getElementById('sim-meter-pct');
-  const meterBarEl = document.getElementById('sim-meter-bar');
-  const cadBadgeEl = document.getElementById('sim-cad-badge');
-  const mini3dEl = document.getElementById('sim-mini-3d-img');
-  const replayBtn = document.getElementById('sim-replay-btn');
-  const sceneSvgs = Array.from(document.querySelectorAll('.sim-cad-svg'));
+/* ---------- 6. CENTERPIECE: Kinetic 16-Category Toptan Solar Market Showcase (#kategoriler) ---------- */
+function initCategoryShowcase() {
+  const theater = document.getElementById('cat-theater');
+  const grid = document.getElementById('market-categories-grid');
+  const filtersWrap = document.getElementById('cat-group-filters');
+  const counterEl = document.getElementById('cat-counter');
+  const prevBtn = document.getElementById('cat-prev');
+  const nextBtn = document.getElementById('cat-next');
+  const playToggleBtn = document.getElementById('cat-play-toggle');
+  const cycleBar = document.getElementById('cat-cycle-bar');
+  const infoStage = document.getElementById('cat-info-stage');
+  const visualStage = document.getElementById('cat-visual-stage');
+  const groupTagEl = document.getElementById('cat-stage-group');
+  const titleEl = document.getElementById('cat-stage-title');
+  const summaryEl = document.getElementById('cat-stage-summary');
+  const subsWrap = document.getElementById('cat-stage-subs');
+  const ctaLink = document.getElementById('cat-stage-cta');
+  const imgLink = document.getElementById('cat-stage-img-link');
+  const imgEl = document.getElementById('cat-stage-img');
+  const slugEl = document.getElementById('cat-stage-slug');
 
-  if (!track || !stage || !phaseNav || sceneSvgs.length === 0) return;
+  if (!theater || !grid || !MARKET_CATEGORIES.length) return;
 
-  let currentPhase = 0;
-  let ticking = false;
+  let activeIdx = 0;
+  let activeGroup = 'all';
+  let isPlaying = !REDUCED_MOTION;
+  let isHoverPaused = false;
+  let autoTimer = null;
 
-  const phaseBtns = SIMULATION_PHASES.map((phase, idx) => {
-    const btn = createEl('button', idx === 0 ? 'sim-phase-tab is-active' : 'sim-phase-tab', phase.code);
-    btn.type = 'button';
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(idx === 0));
-    btn.addEventListener('click', () => {
-      if (window.innerWidth > 960) {
-        const rect = track.getBoundingClientRect();
-        const trackTop = window.scrollY + rect.top;
-        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-        const targetFraction = (idx + 0.14) / SIMULATION_PHASES.length;
-        window.scrollTo({
-          top: Math.round(trackTop + scrollable * targetFraction),
-          behavior: REDUCED_MOTION ? 'auto' : 'smooth'
-        });
-      }
-      applyPhase(idx + 1, true);
-    });
-    return btn;
-  });
-  phaseNav.replaceChildren(...phaseBtns);
-
-  function triggerSvgAnimation(svg) {
-    svg.classList.remove('is-active');
-    void svg.getBoundingClientRect();
-    svg.classList.add('is-active');
+  function replayClass(el, className) {
+    if (!el) return;
+    el.classList.remove(className);
+    void el.getBoundingClientRect();
+    el.classList.add(className);
   }
 
-  function applyPhase(phaseNumber, forceReplay = false) {
-    const clamped = Math.min(SIMULATION_PHASES.length, Math.max(1, phaseNumber));
-    if (clamped === currentPhase && !forceReplay) return;
-    currentPhase = clamped;
-    const data = SIMULATION_PHASES[clamped - 1];
-
-    stage.classList.remove('phase-1', 'phase-2', 'phase-3', 'phase-4');
-    stage.classList.add(`phase-${clamped}`);
-
-    sceneSvgs.forEach((svg, idx) => {
-      if (idx === clamped - 1) {
-        triggerSvgAnimation(svg);
-      } else {
-        svg.classList.remove('is-active');
-      }
-    });
-
-    phaseBtns.forEach((btn, idx) => {
-      const act = idx === clamped - 1;
-      btn.classList.toggle('is-active', act);
-      btn.setAttribute('aria-selected', String(act));
-    });
-
-    if (timeCodeEl) timeCodeEl.textContent = data.timeLabel;
-    if (titleEl) titleEl.textContent = data.title;
-    if (descEl) descEl.textContent = data.description;
-    if (meterLabelEl) meterLabelEl.textContent = data.meterLabel;
-    if (meterPctEl) meterPctEl.textContent = `%${data.meterValue}`;
-    if (meterBarEl) meterBarEl.value = data.meterValue;
-    if (cadBadgeEl) cadBadgeEl.textContent = `SENARYO 0${clamped} / ${data.code.replace(/^0\d\s*\/\s*/, '')}`;
-    if (mini3dEl) {
-      mini3dEl.src = data.object3d;
-      mini3dEl.alt = data.objectAlt;
+  function getVisibleIndices() {
+    if (activeGroup === 'all') {
+      return MARKET_CATEGORIES.map((_, idx) => idx);
     }
-    if (scrollMeter && window.innerWidth <= 960) {
-      scrollMeter.value = Math.round((clamped / SIMULATION_PHASES.length) * 100);
-    }
-
-    if (readoutsEl) {
-      const cells = data.readouts.map((r) => {
-        const cell = createEl('div', 'sim-readout-cell');
-        cell.append(
-          createEl('span', 'sim-readout-lbl', r.label),
-          createEl('span', 'sim-readout-val', r.value)
-        );
-        return cell;
-      });
-      readoutsEl.replaceChildren(...cells);
-    }
+    return MARKET_CATEGORIES.reduce((acc, cat, idx) => {
+      if (cat.group === activeGroup) acc.push(idx);
+      return acc;
+    }, []);
   }
 
-  if (replayBtn) {
-    replayBtn.addEventListener('click', () => {
-      applyPhase(currentPhase || 1, true);
-    });
-  }
+  const cardEls = MARKET_CATEGORIES.map((cat, idx) => {
+    const card = createEl('a', idx === 0 ? 'market-cat-card is-spotlight' : 'market-cat-card');
+    card.href = cat.url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    card.dataset.group = cat.group;
+    card.dataset.catIndex = String(idx);
 
-  function syncFromScroll() {
-    if (window.innerWidth > 960) {
-      const rect = track.getBoundingClientRect();
-      const totalScrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-      const rawProgress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
-      if (scrollMeter) scrollMeter.value = Math.max(12, Math.round(rawProgress * 100));
+    const top = createEl('div', 'market-cat-top');
+    const idxWrap = createEl('span', '');
+    idxWrap.append(
+      createEl('span', 'market-cat-idx', cat.index),
+      document.createTextNode(` • ${cat.groupLabel}`)
+    );
+    const arrow = createEl('span', 'market-cat-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    top.append(idxWrap, arrow);
 
-      const targetPhase = Math.min(
-        SIMULATION_PHASES.length,
-        Math.floor(rawProgress * SIMULATION_PHASES.length) + 1
-      );
-      applyPhase(targetPhase, false);
-    }
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(syncFromScroll);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  applyPhase(1, true);
-}
-
-/* ---------- 6B. Dominant Online Store Showcase Categories (#magaza) ---------- */
-function initStoreShowcase() {
-  const grid = document.getElementById('store-categories-grid');
-  if (!grid) return;
-
-  const cards = STORE_CATEGORIES.map((cat) => {
-    const link = createEl('a', 'store-cat-card');
-    link.href = cat.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-
-    const top = createEl('div', 'store-cat-top');
-    top.append(createEl('span', '', cat.code), createEl('span', '', '↗'));
-
-    const thumb = createEl('div', 'store-cat-thumb');
+    const media = createEl('div', 'market-cat-media');
     const img = createEl('img');
     img.src = cat.image;
     img.alt = cat.title;
-    img.width = 86;
-    img.height = 86;
+    img.width = 560;
+    img.height = 560;
     img.loading = 'lazy';
     img.decoding = 'async';
-    thumb.appendChild(img);
+    media.appendChild(img);
 
-    link.append(
-      top,
-      thumb,
-      createEl('h3', 'store-cat-title', cat.title),
-      createEl('p', 'store-cat-meta', cat.meta)
+    const subPreview = cat.subcategories.map((s) => s.name).join(' • ');
+    const foot = createEl('div', 'market-cat-foot');
+    foot.append(
+      createEl('span', '', 'Mağazada İncele'),
+      createEl('span', 'market-cat-count', `${cat.subcategories.length} Alt Grup`)
     );
-    return link;
+
+    card.append(
+      top,
+      media,
+      createEl('h3', 'market-cat-title', cat.title),
+      createEl('p', 'market-cat-subs', subPreview),
+      foot
+    );
+
+    card.addEventListener('mouseenter', () => {
+      if (window.innerWidth > 960 && activeIdx !== idx) {
+        selectCategory(idx, { animate: true, restartCycle: true });
+      }
+    });
+
+    card.addEventListener('focus', () => {
+      if (activeIdx !== idx) {
+        selectCategory(idx, { animate: true, restartCycle: true });
+      }
+    });
+
+    return card;
   });
 
-  grid.replaceChildren(...cards);
+  grid.replaceChildren(...cardEls);
+
+  function syncCycleBar() {
+    if (!cycleBar) return;
+    cycleBar.classList.remove('is-running');
+    if (isPlaying && !REDUCED_MOTION) {
+      void cycleBar.getBoundingClientRect();
+      cycleBar.classList.add('is-running');
+    }
+  }
+
+  function restartAutoTimer() {
+    if (autoTimer) {
+      window.clearInterval(autoTimer);
+      autoTimer = null;
+    }
+    if (!isPlaying || REDUCED_MOTION) return;
+    autoTimer = window.setInterval(() => {
+      if (!isHoverPaused) {
+        stepCategory(1);
+      }
+    }, 5200);
+  }
+
+  function selectCategory(idx, { animate = true, restartCycle = true } = {}) {
+    const safeIdx = (idx + MARKET_CATEGORIES.length) % MARKET_CATEGORIES.length;
+    activeIdx = safeIdx;
+    const cat = MARKET_CATEGORIES[safeIdx];
+    const totalStr = String(MARKET_CATEGORIES.length).padStart(2, '0');
+
+    if (counterEl) counterEl.textContent = `KATEGORİ ${cat.index} / ${totalStr}`;
+    if (groupTagEl) groupTagEl.textContent = cat.groupLabel.toLocaleUpperCase('tr-TR');
+    if (titleEl) titleEl.textContent = cat.title;
+    if (summaryEl) summaryEl.textContent = cat.summary;
+    if (ctaLink) ctaLink.href = cat.url;
+    if (imgLink) {
+      imgLink.href = cat.url;
+      imgLink.setAttribute('aria-label', `${cat.title} kategorisini Toptan Solar Market mağazasında aç`);
+    }
+    if (imgEl) {
+      imgEl.src = cat.image;
+      imgEl.alt = cat.title;
+    }
+    if (slugEl) slugEl.textContent = cat.slug;
+
+    if (subsWrap) {
+      const chips = cat.subcategories.map((sub) => {
+        const a = createEl('a', 'cat-sub-chip');
+        a.href = sub.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.append(
+          document.createTextNode(sub.name),
+          createEl('span', '', '↗')
+        );
+        return a;
+      });
+      subsWrap.replaceChildren(...chips);
+    }
+
+    cardEls.forEach((card, cardIdx) => {
+      card.classList.toggle('is-spotlight', cardIdx === safeIdx);
+    });
+
+    if (animate && !REDUCED_MOTION) {
+      replayClass(infoStage, 'is-entering');
+      replayClass(visualStage, 'is-entering');
+    }
+
+    if (restartCycle) {
+      syncCycleBar();
+      restartAutoTimer();
+    }
+  }
+
+  function stepCategory(delta) {
+    const visible = getVisibleIndices();
+    if (!visible.length) return;
+    const pos = visible.indexOf(activeIdx);
+    const nextPos = pos === -1 ? 0 : (pos + delta + visible.length) % visible.length;
+    selectCategory(visible[nextPos], { animate: true, restartCycle: true });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => stepCategory(-1));
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => stepCategory(1));
+  }
+
+  if (playToggleBtn) {
+    if (!isPlaying) {
+      playToggleBtn.setAttribute('aria-pressed', 'false');
+      playToggleBtn.textContent = 'Oynat';
+      theater.classList.add('is-paused');
+    }
+    playToggleBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playToggleBtn.setAttribute('aria-pressed', String(isPlaying));
+      playToggleBtn.textContent = isPlaying ? 'Duraklat' : 'Oynat';
+      theater.classList.toggle('is-paused', !isPlaying);
+      syncCycleBar();
+      restartAutoTimer();
+    });
+  }
+
+  theater.addEventListener('mouseenter', () => {
+    isHoverPaused = true;
+  });
+
+  theater.addEventListener('mouseleave', () => {
+    isHoverPaused = false;
+  });
+
+  theater.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepCategory(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepCategory(-1);
+    }
+  });
+
+  if (filtersWrap) {
+    const filterBtns = Array.from(filtersWrap.querySelectorAll('[data-cat-group]'));
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGroup = btn.dataset.catGroup || 'all';
+        filterBtns.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+
+        cardEls.forEach((card) => {
+          const match = activeGroup === 'all' || card.dataset.group === activeGroup;
+          card.classList.toggle('is-filtered-out', !match);
+          if (match && !REDUCED_MOTION) {
+            replayClass(card, 'is-filter-enter');
+          }
+        });
+
+        const visible = getVisibleIndices();
+        if (visible.length && !visible.includes(activeIdx)) {
+          selectCategory(visible[0], { animate: true, restartCycle: true });
+        }
+      });
+    });
+  }
+
+  selectCategory(0, { animate: false, restartCycle: true });
 }
 
 /* ---------- 7. Reveals & Animated Tabular Counters ---------- */
@@ -1248,8 +1336,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollChrome();
   initMobileDrawer();
   initHeroChoreography();
-  initScrollSimulation();
-  initStoreShowcase();
+  initCategoryShowcase();
   initObservers();
   initPartnerMarquee();
   initHardwareGrid();

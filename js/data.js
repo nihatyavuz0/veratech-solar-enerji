@@ -31,8 +31,8 @@ export const HERO_SCENES = [
     lead: 'Villa, ticari işletme ve fabrikalar için mimari uyumlu N-Type TOPCon çatı santralleri, LiFePO4 enerji depolama ve toptan solar tedarik.',
     bg: 'assets/images/hero-villa-ges.jpg',
     bgAlt: 'Modern villa çatısında kurulu güneş enerjisi santrali',
-    object3d: 'assets/3d/solar-home-3d.png',
-    objectAlt: '3D güneş panelli modern villa mimarisi',
+    object3d: 'assets/3d/hero-villa-fabrika-3d.png',
+    objectAlt: '3D güneş panelli modern villa ve fabrika GES modeli',
     specCode: '580W TOPCon • %22.8 VERİM • 25 YIL GARANTİ'
   },
   {
@@ -45,8 +45,8 @@ export const HERO_SCENES = [
     lead: 'Klasik jel aküleri geride bırakan 3 kat hızlı şarj, %95 kullanılabilir kapasite ve 10 ms kesintisiz UPS geçişli duvar tipi lityum sistemler.',
     bg: 'assets/images/hero-lithium-storage.jpg',
     bgAlt: 'Modern teknik odada kurulu LiFePO4 batarya ve hibrit inverter',
-    object3d: 'assets/3d/battery-cell-3d.png',
-    objectAlt: '3D işlenmiş alüminyum LiFePO4 prizmatik lityum batarya hücresi',
+    object3d: 'assets/3d/hero-lifepo4-3d.png',
+    objectAlt: '3D Exelon ve TommaTech LiFePO4 lityum batarya üniteleri',
     specCode: '51.2V LiFePO4 • 6.000+ DÖNGÜ • AKILLI BMS'
   },
   {
@@ -59,8 +59,8 @@ export const HERO_SCENES = [
     lead: 'Bağ evi, tiny house, karavan, tekne ve tarımsal sulama alanlarınız için jeneratörsüz, yakıtsız ve tam dengelenmiş off-grid solar paketler.',
     bg: 'assets/images/hero-offgrid-lifestyle.jpg',
     bgAlt: 'Doğada güneş enerjili bağ evi ve karavan sistemi',
-    object3d: 'assets/3d/solar-caravan-3d.png',
-    objectAlt: '3D tavan güneş panelli modern karavan',
+    object3d: 'assets/3d/hero-bagevi-karavan-3d.png',
+    objectAlt: '3D güneş panelli taş bağ evi ve off-grid karavan modeli',
     specCode: 'OFF-GRID 1–15 kW • 3X HAFİF LİTYUM • 0 dB'
   },
   {
@@ -73,122 +73,267 @@ export const HERO_SCENES = [
     lead: 'Kış ve gece saatlerinde rüzgar türbini takviyesiyle üretimi sürdürün; güneşten ürettiğiniz temiz enerjiyle elektrikli aracınızı şarj edin.',
     bg: 'assets/images/hero-hybrid-wind-ev.jpg',
     bgAlt: 'Güneş enerjili otopark, elektrikli araç şarjı ve rüzgar türbini',
-    object3d: 'assets/3d/wind-turbine-3d.png',
-    objectAlt: '3D hibrit rüzgar türbini jeneratörü',
+    object3d: 'assets/3d/hero-ruzgar-ev-3d.png',
+    objectAlt: '3D güneş panelli ev ve rüzgar türbini hibrit modeli',
     specCode: '500W–3kW RÜZGAR • 22 kW EV WALLBOX • 4 MEVSİM'
   }
 ];
 
 export const STORE_URL = 'https://www.toptansolarmarket.com/';
 
-export const STORE_CATEGORIES = [
+export const MARKET_CATEGORIES = [
   {
-    code: '01',
+    index: '01',
+    id: 'gunes-panelleri',
+    group: 'ana',
+    groupLabel: 'Ana Sistemler',
     title: 'Güneş Panelleri',
-    meta: '550W–620W TOPCon & Half-Cut',
-    image: 'assets/3d/solar-panel-3d.png',
-    url: 'https://www.toptansolarmarket.com/'
+    slug: 'toptansolarmarket.com/gunes-panelleri-1',
+    url: 'https://www.toptansolarmarket.com/gunes-panelleri-1',
+    image: 'assets/categories/gunes-panelleri.jpg',
+    summary: 'Yüksek verimli Half-Cut N-Type TOPCon, monokristal, polikristal, esnek karavan/marin ve katlanabilir güneş panelleri.',
+    subcategories: [
+      { name: 'TOPCon & Half-Cut Paneller', url: 'https://www.toptansolarmarket.com/half-cut-gunes-panelleri' },
+      { name: 'Mono Kristal Paneller', url: 'https://www.toptansolarmarket.com/mono-kristal-paneller' },
+      { name: 'Esnek & Taşınabilir Paneller', url: 'https://www.toptansolarmarket.com/esnek-ve-tasinabilir-paneller' },
+      { name: 'Poli Kristal Paneller', url: 'https://www.toptansolarmarket.com/poli-kristal-paneller' }
+    ]
   },
   {
-    code: '02',
-    title: 'LiFePO4 Lityum Aküler',
-    meta: '51.2V Powerwall & 12V/24V BMS',
-    image: 'assets/3d/battery-cell-3d.png',
-    url: 'https://www.toptansolarmarket.com/'
+    index: '02',
+    id: 'akuler',
+    group: 'depolama',
+    groupLabel: 'Depolama & Güç',
+    title: 'Aküler',
+    slug: 'toptansolarmarket.com/akuler-2',
+    url: 'https://www.toptansolarmarket.com/akuler-2',
+    image: 'assets/categories/akuler.jpg',
+    summary: '6.000+ döngülü akıllı BMS LiFePO4 lityum bataryalar, deep-cycle jel aküler, kuru tip aküler ve akü şarj cihazları.',
+    subcategories: [
+      { name: 'Lityum (LiFePO4) Aküler', url: 'https://www.toptansolarmarket.com/lityum-akuler-1' },
+      { name: 'Jel Aküler', url: 'https://www.toptansolarmarket.com/jel-akuler-1' },
+      { name: 'Kuru Tip Akü', url: 'https://www.toptansolarmarket.com/kuru-tip-bisiklet-akusu' },
+      { name: 'Akü Şarj Cihazı', url: 'https://www.toptansolarmarket.com/aku-ve-sarj-sistemleri' }
+    ]
   },
   {
-    code: '03',
-    title: 'Hibrit & Off-Grid İnverterler',
-    meta: 'Deye, TommaTech, Exelon, Lexron',
-    image: 'assets/3d/breaker-switch-3d.png',
-    url: 'https://www.toptansolarmarket.com/'
+    index: '03',
+    id: 'inverterler',
+    group: 'ana',
+    groupLabel: 'Ana Sistemler',
+    title: 'İnverterler',
+    slug: 'toptansolarmarket.com/inverterler',
+    url: 'https://www.toptansolarmarket.com/inverterler',
+    image: 'assets/categories/inverterler.jpg',
+    summary: 'Hibrit, akıllı off-grid, on-grid string, tam sinüs, UPS ve inverter/charger serileri ile her güçte kararlı AC dönüşüm.',
+    subcategories: [
+      { name: 'Hibrit İnverterler', url: 'https://www.toptansolarmarket.com/hibrit-inverterler-3' },
+      { name: 'Akıllı İnverterler', url: 'https://www.toptansolarmarket.com/akilli-inverterler-inverterler' },
+      { name: 'On-Grid İnverterler', url: 'https://www.toptansolarmarket.com/string-inverterler' },
+      { name: 'Tam Sinüs İnverterler', url: 'https://www.toptansolarmarket.com/tam-sinus-inverterler-2' }
+    ]
   },
   {
-    code: '04',
+    index: '04',
+    id: 'hazir-solar-paketler',
+    group: 'ana',
+    groupLabel: 'Ana Sistemler',
     title: 'Hazır Solar Paketler',
-    meta: 'Bağ Evi, Villa, Karavan, Tekne',
-    image: 'assets/3d/solar-home-3d.png',
-    url: 'https://www.toptansolarmarket.com/'
-  },
-  {
-    code: '05',
-    title: 'Rüzgar Türbini Setleri',
-    meta: '500W–3kW Hibrit Takviye',
-    image: 'assets/3d/wind-turbine-3d.png',
-    url: 'https://www.toptansolarmarket.com/'
-  },
-  {
-    code: '06',
-    title: 'EV Şarj & Solar Sulama',
-    meta: '22 kW Wallbox & MPPT Pompa',
-    image: 'assets/3d/ev-charger-3d.png',
-    url: 'https://www.toptansolarmarket.com/'
-  }
-];
-
-export const SIMULATION_PHASES = [
-  {
-    phase: 1,
-    code: '01 / VİLLA & BAĞ EVİ',
-    timeLabel: 'ÇATI GES KURULUM SİMÜLASYONU — RAY + 6 PANEL + LiFePO4',
-    title: 'Çatıya lazer hizalama, alüminyum ray kilitleme ve panel montajı.',
-    description: 'Lazer gölgeleme taraması sonrası eloksallı alüminyum raylar çatıya sabitlenir; 6 adet 580W TOPCon panel sırayla kilitlenir, DC hat hibrit invertere bağlanır ve LiFePO4 batarya %100 doluluğa ulaşır.',
-    object3d: 'assets/3d/solar-home-3d.png',
-    objectAlt: '3D güneş panelli modern villa mimarisi',
-    meterLabel: 'ÇATI KURULUM & BATARYA DOLULUK',
-    meterValue: 96,
-    readouts: [
-      { label: 'MONTAJ DİZİSİ', value: '6x 580W TOPCon' },
-      { label: 'DEPOLAMA', value: '51.2V LiFePO4 %100' },
-      { label: 'KURULUM SÜRESİ', value: '2–3 İŞ GÜNÜ' }
+    slug: 'toptansolarmarket.com/paket-sistemler',
+    url: 'https://www.toptansolarmarket.com/paket-sistemler',
+    image: 'assets/categories/hazir-solar-paketler.jpg',
+    summary: 'Villa, bağ evi, karavan, tekne ve sulama için mühendislerimizce tam uyumlu olarak hazırlanmış eksiksiz tak-çalıştır setler.',
+    subcategories: [
+      { name: 'Villa Hibrit Paketler', url: 'https://www.toptansolarmarket.com/villa-paketleri' },
+      { name: 'Bağ Evi Paketleri', url: 'https://www.toptansolarmarket.com/bag-evi-paketleri' },
+      { name: 'Karavan Paketleri', url: 'https://www.toptansolarmarket.com/karavan-paket-sistemler' },
+      { name: 'Tekne Paket Sistemler', url: 'https://www.toptansolarmarket.com/tekne-paket-sistemler' }
     ]
   },
   {
-    phase: 2,
-    code: '02 / KARAVAN & TEKNE',
-    timeLabel: 'TAVAN MONTAJ SİMÜLASYONU — 3 PANEL + HAFİF LİTYUM BMS',
-    title: 'Karavan tavanına aerodinamik panel montajı ve sessiz kabin gücü.',
-    description: 'Rüzgar direnci düşük bağlantı braketleri tavan eğimine sabitlenir; 3 adet yüksek verimli marin/karavan paneli tavana sıfır oturur ve 3 kat hafif LiFePO4 paket kabin klimasını jeneratörsüz besler.',
-    object3d: 'assets/3d/solar-caravan-3d.png',
-    objectAlt: '3D tavan güneş panelli modern karavan',
-    meterLabel: 'MOBİL OFF-GRID ÖZERKLİK',
-    meterValue: 94,
-    readouts: [
-      { label: 'TAVAN DİZİSİ', value: '3x 450W FLUSH' },
-      { label: 'LİTYUM AĞIRLIK', value: '22 KG (3X HAFİF)' },
-      { label: 'ÇALIŞMA SESİ', value: '0 dB SESSİZ' }
+    index: '05',
+    id: 'ruzgar-turbinleri',
+    group: 'hibrit',
+    groupLabel: 'Hibrit & Özel',
+    title: 'Rüzgar Türbinleri',
+    slug: 'toptansolarmarket.com/ruzgar-turbinleri',
+    url: 'https://www.toptansolarmarket.com/ruzgar-turbinleri',
+    image: 'assets/categories/ruzgar-turbinleri.jpg',
+    summary: 'Kış ve gece üretim desteği için 500W–3kW rüzgar türbinleri, komple direk setleri, hibrit şarj kontrol cihazları ve yedek kanatlar.',
+    subcategories: [
+      { name: 'Rüzgar Türbini Setleri', url: 'https://www.toptansolarmarket.com/ruzgar-turbini-setleri' },
+      { name: 'Şarj Kontrol Cihazı', url: 'https://www.toptansolarmarket.com/sarj-kontrol-cihazi' },
+      { name: 'Direk Setleri', url: 'https://www.toptansolarmarket.com/direk-setleri' },
+      { name: 'Alternatör & Kanatlar', url: 'https://www.toptansolarmarket.com/ruzgar-turbini-kanatlari' }
     ]
   },
   {
-    phase: 3,
-    code: '03 / TARIMSAL SULAMA',
-    timeLabel: 'ÇOKLU ARAZİ DİZİSİ SİMÜLASYONU — 18 PANEL + MPPT POMPA',
-    title: 'Galvaniz arazi sehpaları yükselir, 18 panel art arda kurulur ve sulama başlar.',
-    description: 'Sıcak daldırma galvaniz konstrüksiyon üzerine 3 sıra 18 güneş paneli hızla konumlandırılır; aküsüz MPPT pompa sürücü derin kuyu pompasını devreye alarak mazot maliyeti olmadan basınçlı sulama sağlar.',
-    object3d: 'assets/3d/solar-pump-3d.png',
-    objectAlt: '3D endüstriyel solar tarımsal sulama pompası',
-    meterLabel: 'SOLAR POMPA DEBİ & MAZOT TASARRUFU',
-    meterValue: 98,
-    readouts: [
-      { label: 'ARAZİ DİZİSİ', value: '18 PANEL (3 SIRA)' },
-      { label: 'POMPA GÜCÜ', value: '15 HP AKÜSÜZ MPPT' },
-      { label: 'AMORTİSMAN', value: '1,8–2,5 SEZON' }
+    index: '06',
+    id: 'arac-sarj-istasyonu',
+    group: 'hibrit',
+    groupLabel: 'Hibrit & Özel',
+    title: 'Araç Şarj İstasyonu',
+    slug: 'toptansolarmarket.com/arac-sarj-istasyonu',
+    url: 'https://www.toptansolarmarket.com/arac-sarj-istasyonu',
+    image: 'assets/categories/arac-sarj-istasyonu.jpg',
+    summary: 'Ev, villa ve iş yerleri için güneş enerjisiyle uyumlu 7.4 kW – 22 kW akıllı Type-2 elektrikli araç şarj istasyonları ve cihazları.',
+    subcategories: [
+      { name: 'Araç Şarj İstasyonları', url: 'https://www.toptansolarmarket.com/arac-sarj-istasyonu' },
+      { name: 'Taşınabilir Şarj Cihazları', url: 'https://www.toptansolarmarket.com/arac-sarj-cihazi' }
     ]
   },
   {
-    phase: 4,
-    code: '04 / RÜZGAR TÜRBİNİ',
-    timeLabel: 'HİBRİT TÜRBİN KURULUM & DÖNÜŞ SİMÜLASYONU — 4 MEVSİM GÜÇ',
-    title: 'Direk yükselir, gövde ve 3 kanat kilitlenir; türbin dönerek gece şarjı başlatır.',
-    description: 'Titreşim sönümlü direk kurulduktan sonra jeneratör gövdesi ve 3 aerodinamik kanat göbeğe sabitlenir. 2,5 m/s esintide dahi dönmeye başlayan türbin, kış ve gece saatlerinde LiFePO4 bataryayı besler.',
-    object3d: 'assets/3d/wind-turbine-3d.png',
-    objectAlt: '3D hibrit rüzgar türbini jeneratörü',
-    meterLabel: 'GECE & KIŞ HİBRİT ŞARJ VERİMİ',
-    meterValue: 92,
-    readouts: [
-      { label: 'TÜRBİN GÜCÜ', value: '1,5 kW – 3 kW' },
-      { label: 'BAŞLANGIÇ RÜZGARI', value: '2,5 m/s SESSİZ' },
-      { label: 'ÜRETİM DÖNGÜSÜ', value: '7/24 GÜNEŞ + RÜZGAR' }
+    index: '07',
+    id: 'isi-pompasi',
+    group: 'hibrit',
+    groupLabel: 'Hibrit & Özel',
+    title: 'Isı Pompası',
+    slug: 'toptansolarmarket.com/isi-pompasi',
+    url: 'https://www.toptansolarmarket.com/isi-pompasi',
+    image: 'assets/categories/isi-pompasi.webp',
+    summary: 'Güneş enerjisi sistemleriyle entegre çalışan yüksek COP verimli ev tipi ve havuz tipi ısı pompası çözümleri.',
+    subcategories: [
+      { name: 'Ev Tipi Isı Pompası', url: 'https://www.toptansolarmarket.com/isi-pompasi' },
+      { name: 'Havuz Isı Pompası', url: 'https://www.toptansolarmarket.com/havuz-isi-pompasi-1' }
+    ]
+  },
+  {
+    index: '08',
+    id: 'sarj-kontrol-cihazi',
+    group: 'depolama',
+    groupLabel: 'Depolama & Güç',
+    title: 'Şarj Kontrol Cihazı',
+    slug: 'toptansolarmarket.com/sarj-regulatorleri',
+    url: 'https://www.toptansolarmarket.com/sarj-regulatorleri',
+    image: 'assets/categories/sarj-kontrol-cihazi.webp',
+    summary: 'Panellerden gelen enerjiyi akülerinize maksimum verimle aktaran %99 takip hassasiyetli MPPT ve PWM şarj regülatörleri.',
+    subcategories: [
+      { name: 'MPPT Şarj Kontrol Cihazı', url: 'https://www.toptansolarmarket.com/mppt-sarj-regulatoru' },
+      { name: 'PWM Şarj Kontrol Cihazı', url: 'https://www.toptansolarmarket.com/pwm-sarj-regulatorleri-1' }
+    ]
+  },
+  {
+    index: '09',
+    id: 'solar-sulama-sistemleri',
+    group: 'ana',
+    groupLabel: 'Ana Sistemler',
+    title: 'Solar Sulama Sistemleri',
+    slug: 'toptansolarmarket.com/sulama-paketleri',
+    url: 'https://www.toptansolarmarket.com/sulama-paketleri',
+    image: 'assets/categories/solar-sulama.jpg',
+    summary: 'Aküsüz doğrudan güneşten çalışan 2 HP – 100 HP MPPT solar pompa sürücüleri, solar DC pompalar ve anahtar teslim sulama paketleri.',
+    subcategories: [
+      { name: 'Solar Sulama Sürücüleri', url: 'https://www.toptansolarmarket.com/solar-sulama-surucu' },
+      { name: 'Solar DC Pompalar', url: 'https://www.toptansolarmarket.com/pompa-suruculeri' },
+      { name: 'Hazır Sulama Paketleri', url: 'https://www.toptansolarmarket.com/sulama-paketleri' }
+    ]
+  },
+  {
+    index: '10',
+    id: 'tasinabilir-guc-kaynagi',
+    group: 'depolama',
+    groupLabel: 'Depolama & Güç',
+    title: 'Taşınabilir Güç Kaynağı',
+    slug: 'toptansolarmarket.com/tasinabilir-solar-kutu',
+    url: 'https://www.toptansolarmarket.com/tasinabilir-solar-kutu',
+    image: 'assets/categories/tasinabilir-guc-kaynagi.jpg',
+    summary: 'Kamp, karavan, saha çalışması ve acil elektrik kesintileri için tak-çalıştır LiFePO4 taşınabilir solar güç istasyonları.',
+    subcategories: [
+      { name: 'Taşınabilir Solar Güç İstasyonu', url: 'https://www.toptansolarmarket.com/tasinabilir-solar-kutu' }
+    ]
+  },
+  {
+    index: '11',
+    id: 'solar-hucreler',
+    group: 'depolama',
+    groupLabel: 'Depolama & Güç',
+    title: 'Solar Hücreler',
+    slug: 'toptansolarmarket.com/solar-hucreler',
+    url: 'https://www.toptansolarmarket.com/solar-hucreler',
+    image: 'assets/categories/solar-hucreler.jpg',
+    summary: 'Özel batarya paketleme ve yüksek kapasiteli enerji depolama projeleri için Grade-A prizmatik LiFePO4, NMC ve silindirik hücreler.',
+    subcategories: [
+      { name: 'Prizmatik Hücreler', url: 'https://www.toptansolarmarket.com/prizmatik-hucreler' },
+      { name: 'NMC Hücreler', url: 'https://www.toptansolarmarket.com/nmc-hucreler' },
+      { name: 'Silindirik Hücreler', url: 'https://www.toptansolarmarket.com/silindirik-hucre' }
+    ]
+  },
+  {
+    index: '12',
+    id: 'solar-kablolar',
+    group: 'altyapi',
+    groupLabel: 'Altyapı & Montaj',
+    title: 'Solar Kablolar',
+    slug: 'toptansolarmarket.com/solar-kablolari',
+    url: 'https://www.toptansolarmarket.com/solar-kablolari',
+    image: 'assets/categories/solar-kablolar.jpg',
+    summary: 'UV dayanımlı, çift izoleli kalaylı bakır 4 mm² / 6 mm² solar kablolar ve yüksek akım akü bağlantı kabloları.',
+    subcategories: [
+      { name: 'Solar Kablolar', url: 'https://www.toptansolarmarket.com/solar-kablolari' },
+      { name: 'Akü Bağlantı Kabloları', url: 'https://www.toptansolarmarket.com/aku-baglanti-kablolari' }
+    ]
+  },
+  {
+    index: '13',
+    id: 'montaj-ekipmanlari',
+    group: 'altyapi',
+    groupLabel: 'Altyapı & Montaj',
+    title: 'Montaj Ekipmanları',
+    slug: 'toptansolarmarket.com/montaj-ekipmanlari',
+    url: 'https://www.toptansolarmarket.com/montaj-ekipmanlari',
+    image: 'assets/categories/montaj-ekipmanlari.jpg',
+    summary: 'Eloksallı alüminyum çatı/arazi konstrüksiyon rayları, orta/son kelepçeler, IP68 MC4 konnektörler ve karavan montaj setleri.',
+    subcategories: [
+      { name: 'Konstrüksiyonlar', url: 'https://www.toptansolarmarket.com/konstruksiyonlar' },
+      { name: 'MC4 Konnektörler', url: 'https://www.toptansolarmarket.com/konnektorler' },
+      { name: 'Karavan Montaj Setleri', url: 'https://www.toptansolarmarket.com/karavan-montaj-setleri' }
+    ]
+  },
+  {
+    index: '14',
+    id: 'aydinlatma-urunleri',
+    group: 'altyapi',
+    groupLabel: 'Altyapı & Montaj',
+    title: 'Aydınlatma Ürünleri',
+    slug: 'toptansolarmarket.com/aydinlatma-urunleri',
+    url: 'https://www.toptansolarmarket.com/aydinlatma-urunleri',
+    image: 'assets/categories/aydinlatma-urunleri.jpg',
+    summary: 'Güneş enerjili sensörlü sokak & bahçe aydınlatmaları, yüksek lümenli solar projektörler ve 12V/24V LED ampuller.',
+    subcategories: [
+      { name: 'Sokak & Bahçe Aydınlatma', url: 'https://www.toptansolarmarket.com/sokak-ve-bahce-aydinlatma' },
+      { name: 'Solar Projektörler', url: 'https://www.toptansolarmarket.com/projektorler' },
+      { name: 'LED Ampuller', url: 'https://www.toptansolarmarket.com/led-ampuller' }
+    ]
+  },
+  {
+    index: '15',
+    id: 'aksesuarlar',
+    group: 'altyapi',
+    groupLabel: 'Altyapı & Montaj',
+    title: 'Aksesuarlar',
+    slug: 'toptansolarmarket.com/aksesuarlar',
+    url: 'https://www.toptansolarmarket.com/aksesuarlar',
+    image: 'assets/categories/aksesuarlar.jpg',
+    summary: 'DC sigortalar, otomatik transfer switch (ATS), uzaktan izleme cihazları, akü aksesuarları ve izolasyon transformatörleri.',
+    subcategories: [
+      { name: 'Sigortalar & Tutucular', url: 'https://www.toptansolarmarket.com/sigortalar-ve-sigorta-tutuculari' },
+      { name: 'Otomatik Transfer Switch', url: 'https://www.toptansolarmarket.com/otomatik-transfer-switch' },
+      { name: 'İzleme & Kontrol Cihazları', url: 'https://www.toptansolarmarket.com/izleme-ve-kontrol-cihazlari' },
+      { name: 'Akü Aksesuarları', url: 'https://www.toptansolarmarket.com/aku-aksesuarlari' }
+    ]
+  },
+  {
+    index: '16',
+    id: 'arici-setleri',
+    group: 'hibrit',
+    groupLabel: 'Hibrit & Özel',
+    title: 'Arıcı Setleri',
+    slug: 'toptansolarmarket.com/arici-setleri',
+    url: 'https://www.toptansolarmarket.com/arici-setleri',
+    image: 'assets/categories/arici-setleri.jpg',
+    summary: 'Arılık ve tarım arazilerini vahşi hayvanlara karşı güvenle koruyan güneş enerjili elektrikli çit cihazları ve komple arıcı setleri.',
+    subcategories: [
+      { name: 'Solar Arıcı & Çit Setleri', url: 'https://www.toptansolarmarket.com/arici-setleri' }
     ]
   }
 ];
