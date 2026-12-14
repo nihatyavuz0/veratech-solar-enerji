@@ -44,7 +44,7 @@
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",
-          "value": "https://veratech-solar-enerji.vercel.app"
+          "value": "https://veratech-solar-web.vercel.app"
         },
         {
           "key": "Vary",

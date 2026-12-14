@@ -8,7 +8,7 @@
 
 import { createHash, randomUUID } from 'node:crypto';
 
-const PRODUCTION_ORIGIN = 'https://veratech-solar-enerji.vercel.app';
+const PRODUCTION_ORIGIN = 'https://veratech-solar-web.vercel.app';
 const MAX_BODY_BYTES = 4096;
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://veratech-solar-enerji.vercel.app/sitemap.xml
+Sitemap: https://veratech-solar-web.vercel.app/sitemap.xml
