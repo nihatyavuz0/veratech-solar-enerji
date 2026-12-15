@@ -95,12 +95,28 @@ export const MARKET_CATEGORIES = [
     slug: 'toptansolarmarket.com/gunes-panelleri-1',
     url: 'https://www.toptansolarmarket.com/gunes-panelleri-1',
     image: 'assets/categories/gunes-panelleri.jpg',
-    summary: 'Yüksek verimli Half-Cut N-Type TOPCon, monokristal, polikristal, esnek karavan/marin ve katlanabilir güneş panelleri.',
+    summary: 'Yüksek verimli Half-Cut N-Type TOPCon, monokristal, polikristal ve esnek karavan/marin güneş panelleri.',
     subcategories: [
-      { name: 'TOPCon & Half-Cut Paneller', url: 'https://www.toptansolarmarket.com/half-cut-gunes-panelleri' },
-      { name: 'Mono Kristal Paneller', url: 'https://www.toptansolarmarket.com/mono-kristal-paneller' },
-      { name: 'Esnek & Taşınabilir Paneller', url: 'https://www.toptansolarmarket.com/esnek-ve-tasinabilir-paneller' },
-      { name: 'Poli Kristal Paneller', url: 'https://www.toptansolarmarket.com/poli-kristal-paneller' }
+      {
+        name: 'TOPCON ve Half Cut Güneş Panelleri',
+        url: 'https://www.toptansolarmarket.com/half-cut-gunes-panelleri',
+        image: 'assets/subcategories/half-cut-gunes-panelleri.jpg'
+      },
+      {
+        name: 'Mono Kristal Paneller',
+        url: 'https://www.toptansolarmarket.com/mono-kristal-paneller',
+        image: 'assets/subcategories/mono-kristal-paneller.jpg'
+      },
+      {
+        name: 'Esnek ve Taşınabilir Paneller',
+        url: 'https://www.toptansolarmarket.com/esnek-ve-tasinabilir-paneller',
+        image: 'assets/subcategories/esnek-ve-tasinabilir-paneller.jpg'
+      },
+      {
+        name: 'Poli Kristal Paneller',
+        url: 'https://www.toptansolarmarket.com/poli-kristal-paneller',
+        image: 'assets/subcategories/poli-kristal-paneller.jpg'
+      }
     ]
   },
   {
@@ -112,12 +128,28 @@ export const MARKET_CATEGORIES = [
     slug: 'toptansolarmarket.com/akuler-2',
     url: 'https://www.toptansolarmarket.com/akuler-2',
     image: 'assets/categories/akuler.jpg',
-    summary: '6.000+ döngülü akıllı BMS LiFePO4 lityum bataryalar, deep-cycle jel aküler, kuru tip aküler ve akü şarj cihazları.',
+    summary: '6.000+ döngülü akıllı BMS LiFePO4 lityum bataryalar, deep-cycle jel aküler, kuru tip aküler ve şarj cihazları.',
     subcategories: [
-      { name: 'Lityum (LiFePO4) Aküler', url: 'https://www.toptansolarmarket.com/lityum-akuler-1' },
-      { name: 'Jel Aküler', url: 'https://www.toptansolarmarket.com/jel-akuler-1' },
-      { name: 'Kuru Tip Akü', url: 'https://www.toptansolarmarket.com/kuru-tip-bisiklet-akusu' },
-      { name: 'Akü Şarj Cihazı', url: 'https://www.toptansolarmarket.com/aku-ve-sarj-sistemleri' }
+      {
+        name: 'Lityum Aküler',
+        url: 'https://www.toptansolarmarket.com/lityum-akuler-1',
+        image: 'assets/subcategories/lityum-akuler.jpg'
+      },
+      {
+        name: 'Jel Aküler',
+        url: 'https://www.toptansolarmarket.com/jel-akuler-1',
+        image: 'assets/subcategories/jel-akuler.jpg'
+      },
+      {
+        name: 'Kuru Tip Akü',
+        url: 'https://www.toptansolarmarket.com/kuru-tip-bisiklet-akusu',
+        image: 'assets/subcategories/kuru-tip-aku.jpg'
+      },
+      {
+        name: 'Akü Şarj Cihazı',
+        url: 'https://www.toptansolarmarket.com/aku-ve-sarj-sistemleri',
+        image: 'assets/subcategories/aku-sarj-cihazi.jpg'
+      }
     ]
   },
   {
@@ -131,10 +163,41 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/inverterler.jpg',
     summary: 'Hibrit, akıllı off-grid, on-grid string, tam sinüs, UPS ve inverter/charger serileri ile her güçte kararlı AC dönüşüm.',
     subcategories: [
-      { name: 'Hibrit İnverterler', url: 'https://www.toptansolarmarket.com/hibrit-inverterler-3' },
-      { name: 'Akıllı İnverterler', url: 'https://www.toptansolarmarket.com/akilli-inverterler-inverterler' },
-      { name: 'On-Grid İnverterler', url: 'https://www.toptansolarmarket.com/string-inverterler' },
-      { name: 'Tam Sinüs İnverterler', url: 'https://www.toptansolarmarket.com/tam-sinus-inverterler-2' }
+      {
+        name: 'Hibrit İnverterler',
+        url: 'https://www.toptansolarmarket.com/hibrit-inverterler-3',
+        image: 'assets/subcategories/hibrit-inverterler.jpg'
+      },
+      {
+        name: 'Akıllı İnverterler',
+        url: 'https://www.toptansolarmarket.com/akilli-inverterler-inverterler',
+        image: 'assets/subcategories/akilli-inverterler.jpg'
+      },
+      {
+        name: 'On Grid İnverterler',
+        url: 'https://www.toptansolarmarket.com/string-inverterler',
+        image: 'assets/subcategories/on-grid-inverterler.jpg'
+      },
+      {
+        name: 'Tam Sinüs İnverterler',
+        url: 'https://www.toptansolarmarket.com/tam-sinus-inverterler-2',
+        image: 'assets/subcategories/tam-sinus-inverterler.jpg'
+      },
+      {
+        name: 'Modifiye Sinüs İnverterler',
+        url: 'https://www.toptansolarmarket.com/modifiye-sinus-inverterler-2',
+        image: 'assets/subcategories/modifiye-sinus-inverterler.jpg'
+      },
+      {
+        name: 'Tam Sinüs UPS İnverter',
+        url: 'https://www.toptansolarmarket.com/tam-sinus-ups-inverter',
+        image: 'assets/subcategories/tam-sinus-ups-inverter.jpg'
+      },
+      {
+        name: 'Inverter / Charger',
+        url: 'https://www.toptansolarmarket.com/inverter-charger',
+        image: 'assets/subcategories/inverter-charger.jpg'
+      }
     ]
   },
   {
@@ -146,12 +209,33 @@ export const MARKET_CATEGORIES = [
     slug: 'toptansolarmarket.com/paket-sistemler',
     url: 'https://www.toptansolarmarket.com/paket-sistemler',
     image: 'assets/categories/hazir-solar-paketler.jpg',
-    summary: 'Villa, bağ evi, karavan, tekne ve sulama için mühendislerimizce tam uyumlu olarak hazırlanmış eksiksiz tak-çalıştır setler.',
+    summary: 'Villa, bağ evi, karavan, tekne ve sulama için mühendislerimizce tam uyumlu olarak hazırlanmış tak-çalıştır setler.',
     subcategories: [
-      { name: 'Villa Hibrit Paketler', url: 'https://www.toptansolarmarket.com/villa-paketleri' },
-      { name: 'Bağ Evi Paketleri', url: 'https://www.toptansolarmarket.com/bag-evi-paketleri' },
-      { name: 'Karavan Paketleri', url: 'https://www.toptansolarmarket.com/karavan-paket-sistemler' },
-      { name: 'Tekne Paket Sistemler', url: 'https://www.toptansolarmarket.com/tekne-paket-sistemler' }
+      {
+        name: 'Hibrit Paket Sistemler',
+        url: 'https://www.toptansolarmarket.com/villa-paketleri',
+        image: 'assets/subcategories/hibrit-paket-sistemler.jpg'
+      },
+      {
+        name: 'Bağ Evi Paketleri',
+        url: 'https://www.toptansolarmarket.com/bag-evi-paketleri',
+        image: 'assets/subcategories/bag-evi-paketleri.jpg'
+      },
+      {
+        name: 'Karavan Paketleri',
+        url: 'https://www.toptansolarmarket.com/karavan-paket-sistemler',
+        image: 'assets/subcategories/karavan-paketleri.jpg'
+      },
+      {
+        name: 'Tekne Paket Sistemler',
+        url: 'https://www.toptansolarmarket.com/tekne-paket-sistemler',
+        image: 'assets/subcategories/tekne-paket-sistemler.webp'
+      },
+      {
+        name: 'Sulama Paketleri',
+        url: 'https://www.toptansolarmarket.com/sulama-paketleri',
+        image: 'assets/subcategories/sulama-paketleri.jpg'
+      }
     ]
   },
   {
@@ -163,12 +247,43 @@ export const MARKET_CATEGORIES = [
     slug: 'toptansolarmarket.com/ruzgar-turbinleri',
     url: 'https://www.toptansolarmarket.com/ruzgar-turbinleri',
     image: 'assets/categories/ruzgar-turbinleri.jpg',
-    summary: 'Kış ve gece üretim desteği için 500W–3kW rüzgar türbinleri, komple direk setleri, hibrit şarj kontrol cihazları ve yedek kanatlar.',
+    summary: 'Kış ve gece üretim desteği için 500W–3kW rüzgar türbinleri, direk setleri, şarj kontrol cihazları, alternatör ve yedek kanatlar.',
     subcategories: [
-      { name: 'Rüzgar Türbini Setleri', url: 'https://www.toptansolarmarket.com/ruzgar-turbini-setleri' },
-      { name: 'Şarj Kontrol Cihazı', url: 'https://www.toptansolarmarket.com/sarj-kontrol-cihazi' },
-      { name: 'Direk Setleri', url: 'https://www.toptansolarmarket.com/direk-setleri' },
-      { name: 'Alternatör & Kanatlar', url: 'https://www.toptansolarmarket.com/ruzgar-turbini-kanatlari' }
+      {
+        name: 'Rüzgar Türbinleri',
+        url: 'https://www.toptansolarmarket.com/ruzgar-turbinleri',
+        image: 'assets/subcategories/ruzgar-turbinleri.jpg'
+      },
+      {
+        name: 'Rüzgar Türbini Setleri',
+        url: 'https://www.toptansolarmarket.com/ruzgar-turbini-setleri',
+        image: 'assets/subcategories/ruzgar-turbini-setleri.jpg'
+      },
+      {
+        name: 'Şarj Kontrol Cihazı',
+        url: 'https://www.toptansolarmarket.com/sarj-kontrol-cihazi',
+        image: 'assets/subcategories/ruzgar-sarj-kontrol-cihazi.jpg'
+      },
+      {
+        name: 'Direk Setleri',
+        url: 'https://www.toptansolarmarket.com/direk-setleri',
+        image: 'assets/subcategories/direk-setleri.jpg'
+      },
+      {
+        name: 'Alternatörler',
+        url: 'https://www.toptansolarmarket.com/alternatorler',
+        image: 'assets/subcategories/alternatorler.jpg'
+      },
+      {
+        name: 'Rüzgar Türbini Kanatları',
+        url: 'https://www.toptansolarmarket.com/ruzgar-turbini-kanatlari',
+        image: 'assets/subcategories/ruzgar-turbini-kanatlari.jpg'
+      },
+      {
+        name: 'Yedek Parçalar',
+        url: 'https://www.toptansolarmarket.com/yedek-parcalar',
+        image: 'assets/subcategories/yedek-parcalar.jpg'
+      }
     ]
   },
   {
@@ -182,8 +297,16 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/arac-sarj-istasyonu.jpg',
     summary: 'Ev, villa ve iş yerleri için güneş enerjisiyle uyumlu 7.4 kW – 22 kW akıllı Type-2 elektrikli araç şarj istasyonları ve cihazları.',
     subcategories: [
-      { name: 'Araç Şarj İstasyonları', url: 'https://www.toptansolarmarket.com/arac-sarj-istasyonu' },
-      { name: 'Taşınabilir Şarj Cihazları', url: 'https://www.toptansolarmarket.com/arac-sarj-cihazi' }
+      {
+        name: 'Araç Şarj İstasyonu',
+        url: 'https://www.toptansolarmarket.com/arac-sarj-istasyonu',
+        image: 'assets/subcategories/arac-sarj-istasyonu.jpg'
+      },
+      {
+        name: 'Araç Şarj Cihazları',
+        url: 'https://www.toptansolarmarket.com/arac-sarj-cihazi',
+        image: 'assets/subcategories/arac-sarj-cihazi.jpg'
+      }
     ]
   },
   {
@@ -197,8 +320,16 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/isi-pompasi.webp',
     summary: 'Güneş enerjisi sistemleriyle entegre çalışan yüksek COP verimli ev tipi ve havuz tipi ısı pompası çözümleri.',
     subcategories: [
-      { name: 'Ev Tipi Isı Pompası', url: 'https://www.toptansolarmarket.com/isi-pompasi' },
-      { name: 'Havuz Isı Pompası', url: 'https://www.toptansolarmarket.com/havuz-isi-pompasi-1' }
+      {
+        name: 'Ev Tipi Isı Pompası',
+        url: 'https://www.toptansolarmarket.com/isi-pompasi',
+        image: 'assets/subcategories/ev-tipi-isi-pompasi.webp'
+      },
+      {
+        name: 'Havuz Isı Pompası',
+        url: 'https://www.toptansolarmarket.com/havuz-isi-pompasi-1',
+        image: 'assets/subcategories/havuz-isi-pompasi.webp'
+      }
     ]
   },
   {
@@ -212,8 +343,16 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/sarj-kontrol-cihazi.webp',
     summary: 'Panellerden gelen enerjiyi akülerinize maksimum verimle aktaran %99 takip hassasiyetli MPPT ve PWM şarj regülatörleri.',
     subcategories: [
-      { name: 'MPPT Şarj Kontrol Cihazı', url: 'https://www.toptansolarmarket.com/mppt-sarj-regulatoru' },
-      { name: 'PWM Şarj Kontrol Cihazı', url: 'https://www.toptansolarmarket.com/pwm-sarj-regulatorleri-1' }
+      {
+        name: 'MPPT Şarj Kontrol Cihazı',
+        url: 'https://www.toptansolarmarket.com/mppt-sarj-regulatoru',
+        image: 'assets/subcategories/mppt-sarj-kontrol-cihazi.webp'
+      },
+      {
+        name: 'PWM Şarj Kontrol Cihazı',
+        url: 'https://www.toptansolarmarket.com/pwm-sarj-regulatorleri-1',
+        image: 'assets/subcategories/pwm-sarj-kontrol-cihazi.webp'
+      }
     ]
   },
   {
@@ -227,9 +366,21 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/solar-sulama.jpg',
     summary: 'Aküsüz doğrudan güneşten çalışan 2 HP – 100 HP MPPT solar pompa sürücüleri, solar DC pompalar ve anahtar teslim sulama paketleri.',
     subcategories: [
-      { name: 'Solar Sulama Sürücüleri', url: 'https://www.toptansolarmarket.com/solar-sulama-surucu' },
-      { name: 'Solar DC Pompalar', url: 'https://www.toptansolarmarket.com/pompa-suruculeri' },
-      { name: 'Hazır Sulama Paketleri', url: 'https://www.toptansolarmarket.com/sulama-paketleri' }
+      {
+        name: 'Solar Sulama Sürücüler',
+        url: 'https://www.toptansolarmarket.com/solar-sulama-surucu',
+        image: 'assets/subcategories/solar-sulama-suruculer.jpg'
+      },
+      {
+        name: 'Solar DC Pompalar',
+        url: 'https://www.toptansolarmarket.com/pompa-suruculeri',
+        image: 'assets/subcategories/solar-dc-pompalar.jpg'
+      },
+      {
+        name: 'Sulama Paketleri',
+        url: 'https://www.toptansolarmarket.com/sulama-paketleri',
+        image: 'assets/subcategories/sulama-paketleri.jpg'
+      }
     ]
   },
   {
@@ -242,9 +393,7 @@ export const MARKET_CATEGORIES = [
     url: 'https://www.toptansolarmarket.com/tasinabilir-solar-kutu',
     image: 'assets/categories/tasinabilir-guc-kaynagi.jpg',
     summary: 'Kamp, karavan, saha çalışması ve acil elektrik kesintileri için tak-çalıştır LiFePO4 taşınabilir solar güç istasyonları.',
-    subcategories: [
-      { name: 'Taşınabilir Solar Güç İstasyonu', url: 'https://www.toptansolarmarket.com/tasinabilir-solar-kutu' }
-    ]
+    subcategories: []
   },
   {
     index: '11',
@@ -257,9 +406,21 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/solar-hucreler.jpg',
     summary: 'Özel batarya paketleme ve yüksek kapasiteli enerji depolama projeleri için Grade-A prizmatik LiFePO4, NMC ve silindirik hücreler.',
     subcategories: [
-      { name: 'Prizmatik Hücreler', url: 'https://www.toptansolarmarket.com/prizmatik-hucreler' },
-      { name: 'NMC Hücreler', url: 'https://www.toptansolarmarket.com/nmc-hucreler' },
-      { name: 'Silindirik Hücreler', url: 'https://www.toptansolarmarket.com/silindirik-hucre' }
+      {
+        name: 'Prizmatik Hücreler',
+        url: 'https://www.toptansolarmarket.com/prizmatik-hucreler',
+        image: 'assets/subcategories/prizmatik-hucreler.jpg'
+      },
+      {
+        name: 'NMC Hücreler',
+        url: 'https://www.toptansolarmarket.com/nmc-hucreler',
+        image: 'assets/subcategories/nmc-hucreler.jpg'
+      },
+      {
+        name: 'Silindirik Hücre',
+        url: 'https://www.toptansolarmarket.com/silindirik-hucre',
+        image: 'assets/subcategories/silindirik-hucre.webp'
+      }
     ]
   },
   {
@@ -273,8 +434,16 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/solar-kablolar.jpg',
     summary: 'UV dayanımlı, çift izoleli kalaylı bakır 4 mm² / 6 mm² solar kablolar ve yüksek akım akü bağlantı kabloları.',
     subcategories: [
-      { name: 'Solar Kablolar', url: 'https://www.toptansolarmarket.com/solar-kablolari' },
-      { name: 'Akü Bağlantı Kabloları', url: 'https://www.toptansolarmarket.com/aku-baglanti-kablolari' }
+      {
+        name: 'Solar Kablolar',
+        url: 'https://www.toptansolarmarket.com/solar-kablolari',
+        image: 'assets/subcategories/solar-kablolar.jpg'
+      },
+      {
+        name: 'Akü Bağlantı Kabloları',
+        url: 'https://www.toptansolarmarket.com/aku-baglanti-kablolari',
+        image: 'assets/subcategories/aku-baglanti-kablolari.jpg'
+      }
     ]
   },
   {
@@ -288,9 +457,21 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/montaj-ekipmanlari.jpg',
     summary: 'Eloksallı alüminyum çatı/arazi konstrüksiyon rayları, orta/son kelepçeler, IP68 MC4 konnektörler ve karavan montaj setleri.',
     subcategories: [
-      { name: 'Konstrüksiyonlar', url: 'https://www.toptansolarmarket.com/konstruksiyonlar' },
-      { name: 'MC4 Konnektörler', url: 'https://www.toptansolarmarket.com/konnektorler' },
-      { name: 'Karavan Montaj Setleri', url: 'https://www.toptansolarmarket.com/karavan-montaj-setleri' }
+      {
+        name: 'Konnektörler',
+        url: 'https://www.toptansolarmarket.com/konnektorler',
+        image: 'assets/subcategories/konnektorler.jpg'
+      },
+      {
+        name: 'Konstrüksiyonlar',
+        url: 'https://www.toptansolarmarket.com/konstruksiyonlar',
+        image: 'assets/subcategories/konstruksiyonlar.jpg'
+      },
+      {
+        name: 'Karavan Montaj Setleri',
+        url: 'https://www.toptansolarmarket.com/karavan-montaj-setleri',
+        image: 'assets/subcategories/karavan-montaj-setleri.jpg'
+      }
     ]
   },
   {
@@ -304,9 +485,21 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/aydinlatma-urunleri.jpg',
     summary: 'Güneş enerjili sensörlü sokak & bahçe aydınlatmaları, yüksek lümenli solar projektörler ve 12V/24V LED ampuller.',
     subcategories: [
-      { name: 'Sokak & Bahçe Aydınlatma', url: 'https://www.toptansolarmarket.com/sokak-ve-bahce-aydinlatma' },
-      { name: 'Solar Projektörler', url: 'https://www.toptansolarmarket.com/projektorler' },
-      { name: 'LED Ampuller', url: 'https://www.toptansolarmarket.com/led-ampuller' }
+      {
+        name: 'LED Ampuller',
+        url: 'https://www.toptansolarmarket.com/led-ampuller',
+        image: 'assets/subcategories/led-ampuller.jpg'
+      },
+      {
+        name: 'Sokak ve Bahçe Aydınlatma',
+        url: 'https://www.toptansolarmarket.com/sokak-ve-bahce-aydinlatma',
+        image: 'assets/subcategories/sokak-ve-bahce-aydinlatma.jpg'
+      },
+      {
+        name: 'Projektörler',
+        url: 'https://www.toptansolarmarket.com/projektorler',
+        image: 'assets/subcategories/projektorler.jpg'
+      }
     ]
   },
   {
@@ -320,10 +513,31 @@ export const MARKET_CATEGORIES = [
     image: 'assets/categories/aksesuarlar.jpg',
     summary: 'DC sigortalar, otomatik transfer switch (ATS), uzaktan izleme cihazları, akü aksesuarları ve izolasyon transformatörleri.',
     subcategories: [
-      { name: 'Sigortalar & Tutucular', url: 'https://www.toptansolarmarket.com/sigortalar-ve-sigorta-tutuculari' },
-      { name: 'Otomatik Transfer Switch', url: 'https://www.toptansolarmarket.com/otomatik-transfer-switch' },
-      { name: 'İzleme & Kontrol Cihazları', url: 'https://www.toptansolarmarket.com/izleme-ve-kontrol-cihazlari' },
-      { name: 'Akü Aksesuarları', url: 'https://www.toptansolarmarket.com/aku-aksesuarlari' }
+      {
+        name: 'Akü Aksesuarları',
+        url: 'https://www.toptansolarmarket.com/aku-aksesuarlari',
+        image: 'assets/subcategories/aku-aksesuarlari.jpg'
+      },
+      {
+        name: 'Otomatik Transfer Switch',
+        url: 'https://www.toptansolarmarket.com/otomatik-transfer-switch',
+        image: 'assets/subcategories/otomatik-transfer-switch.jpg'
+      },
+      {
+        name: 'İzleme ve Kontrol Cihazları',
+        url: 'https://www.toptansolarmarket.com/izleme-ve-kontrol-cihazlari',
+        image: 'assets/subcategories/izleme-ve-kontrol-cihazlari.jpg'
+      },
+      {
+        name: 'Sigortalar ve Sigorta Tutucuları',
+        url: 'https://www.toptansolarmarket.com/sigortalar-ve-sigorta-tutuculari',
+        image: 'assets/subcategories/sigortalar-ve-sigorta-tutuculari.jpg'
+      },
+      {
+        name: 'İzolasyon Transformatörleri',
+        url: 'https://www.toptansolarmarket.com/izolasyon-transformatorleri',
+        image: 'assets/subcategories/izolasyon-transformatorleri.jpg'
+      }
     ]
   },
   {
@@ -336,9 +550,7 @@ export const MARKET_CATEGORIES = [
     url: 'https://www.toptansolarmarket.com/arici-setleri',
     image: 'assets/categories/arici-setleri.jpg',
     summary: 'Arılık ve tarım arazilerini vahşi hayvanlara karşı güvenle koruyan güneş enerjili elektrikli çit cihazları ve komple arıcı setleri.',
-    subcategories: [
-      { name: 'Solar Arıcı & Çit Setleri', url: 'https://www.toptansolarmarket.com/arici-setleri' }
-    ]
+    subcategories: []
   }
 ];
 

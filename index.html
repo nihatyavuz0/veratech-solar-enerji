@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=5">
-  <link rel="stylesheet" href="css/main.css?v=5">
+  <link rel="stylesheet" href="css/tokens.css?v=6">
+  <link rel="stylesheet" href="css/main.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
@@ -179,97 +179,35 @@
     </div>
 
     <!-- CENTERPIECE: ÜRÜNLERİMİZ & TÜM KATEGORİLER (TOPTAN SOLAR MARKET) -->
-    <section id="kategoriler" class="cat-showcase-section" aria-label="Ürünlerimiz ve Toptan Solar Market kategorileri">
-      <!-- PART A: Kinetic Simulation-Style Category Spotlight Theater -->
-      <div class="cat-theater-band">
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <span class="section-kicker">01 / ÜRÜNLERİMİZ &amp; RESMİ SATIŞ MAĞAZASI</span>
-              <h2 class="section-title">Toptan Solar Market’teki tüm ürün kategorileri.</h2>
-            </div>
-            <div class="cat-head-cta">
-              <a class="vt-btn vt-btn-brass" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">
-                <span class="vt-btn-label">Tüm Mağazayı Aç</span>
-                <span class="vt-btn-arrow" aria-hidden="true">↗</span>
-              </a>
-              <span class="cat-head-sub">toptansolarmarket.com • 16 Resmi Kategori • 81 İl Sevk</span>
-            </div>
+    <section id="kategoriler" class="cat-showcase-section section section-white" aria-label="Ürünlerimiz ve Toptan Solar Market kategorileri">
+      <div class="container">
+        <div class="cat-section-head reveal">
+          <div class="cat-head-copy">
+            <span class="section-kicker">01 / ÜRÜNLERİMİZ &amp; RESMİ SATIŞ MAĞAZASI</span>
+            <h2 class="section-title">Toptan Solar Market ürün kategorileri.</h2>
+            <p class="cat-head-lead">Alt kategorisi bulunan gruplara tıklayarak tüm ürün ailelerini görselleriyle keşfedin, dilediğiniz alt kategoriden doğrudan mağaza ürünlerine geçin.</p>
           </div>
-
-          <div id="cat-theater" class="cat-theater">
-            <div class="cat-theater-left">
-              <div class="cat-control-bar">
-                <span id="cat-counter" class="cat-counter">KATEGORİ 01 / 16</span>
-                <div class="cat-control-btns">
-                  <button id="cat-prev" class="cat-ctrl-btn" type="button" aria-label="Önceki kategori">←</button>
-                  <button id="cat-play-toggle" class="cat-ctrl-btn" type="button" aria-pressed="true">Duraklat</button>
-                  <button id="cat-next" class="cat-ctrl-btn" type="button" aria-label="Sonraki kategori">→</button>
-                </div>
-              </div>
-
-              <div class="cat-cycle-track" aria-hidden="true">
-                <span id="cat-cycle-bar" class="cat-cycle-fill is-running"></span>
-              </div>
-
-              <div id="cat-info-stage" class="cat-info-stage is-entering" aria-live="polite">
-                <span id="cat-stage-group" class="cat-group-tag">ANA SİSTEMLER</span>
-                <h3 id="cat-stage-title" class="cat-stage-title">Güneş Panelleri</h3>
-                <p id="cat-stage-summary" class="cat-stage-summary"></p>
-
-                <div class="cat-sub-block">
-                  <span class="cat-sub-label">ALT KATEGORİLER</span>
-                  <div id="cat-stage-subs" class="cat-sub-list"></div>
-                </div>
-
-                <div class="cat-stage-actions">
-                  <a id="cat-stage-cta" class="vt-btn vt-btn-brass" href="https://www.toptansolarmarket.com/gunes-panelleri-1" target="_blank" rel="noopener noreferrer">
-                    <span class="vt-btn-label">Kategoriyi Mağazada İncele</span>
-                    <span class="vt-btn-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="vt-btn vt-btn-ghost-dark" href="#iletisim">
-                    <span class="vt-btn-label">Proje Teklifi İste</span>
-                    <span class="vt-btn-arrow" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Simulation-Style Aperture Wipe & Architectural Podium Stage -->
-            <div id="cat-visual-stage" class="cat-visual-stage is-entering">
-              <div class="cat-stage-grid-bg" aria-hidden="true"></div>
-              <div class="cat-stage-ring" aria-hidden="true"></div>
-              <div class="cat-scanline" aria-hidden="true"></div>
-
-              <a id="cat-stage-img-link" class="cat-podium-frame" href="https://www.toptansolarmarket.com/gunes-panelleri-1" target="_blank" rel="noopener noreferrer" aria-label="Seçili kategoriyi Toptan Solar Market mağazasında aç">
-                <img id="cat-stage-img" class="cat-stage-img" src="assets/categories/gunes-panelleri.jpg" alt="Güneş Panelleri" width="560" height="560" decoding="async">
-              </a>
-
-              <div class="cat-stage-footer">
-                <span id="cat-stage-slug" class="cat-stage-slug">toptansolarmarket.com/gunes-panelleri-1</span>
-                <span class="cat-stage-stock">STOKTAN SEVK • 12 TAKSİT</span>
-              </div>
-            </div>
+          <div class="cat-head-cta">
+            <a class="vt-btn vt-btn-brass" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">
+              <span class="vt-btn-label">Tüm Mağazayı Aç</span>
+              <span class="vt-btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <span class="cat-head-sub">toptansolarmarket.com • 16 Ana Kategori • 50+ Alt Grup</span>
           </div>
         </div>
-      </div>
 
-      <!-- PART B: Complete 16-Category Interactive Architectural Gallery -->
-      <div class="cat-gallery-band">
-        <div class="container">
-          <div class="cat-gallery-toolbar">
-            <div id="cat-group-filters" class="tabs-underline" role="tablist" aria-label="Kategori grupları">
-              <button class="tab-underline-btn is-active" type="button" role="tab" aria-selected="true" data-cat-group="all">Tüm Kategoriler (16)</button>
-              <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="ana">Ana Sistemler (4)</button>
-              <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="depolama">Depolama &amp; Güç (4)</button>
-              <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="hibrit">Hibrit &amp; Özel (4)</button>
-              <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="altyapi">Altyapı &amp; Montaj (4)</button>
-            </div>
-            <span class="cat-sync-hint">Karta gelin: sahne canlansın • Tıklayın: mağazaya gidin</span>
+        <div class="cat-gallery-toolbar">
+          <div id="cat-group-filters" class="tabs-underline" role="tablist" aria-label="Kategori grupları">
+            <button class="tab-underline-btn is-active" type="button" role="tab" aria-selected="true" data-cat-group="all">Tüm Kategoriler (16)</button>
+            <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="ana">Ana Sistemler (4)</button>
+            <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="depolama">Depolama &amp; Güç (4)</button>
+            <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="hibrit">Hibrit &amp; Özel (4)</button>
+            <button class="tab-underline-btn" type="button" role="tab" aria-selected="false" data-cat-group="altyapi">Altyapı &amp; Montaj (4)</button>
           </div>
-
-          <div id="market-categories-grid" class="market-cat-grid" aria-live="polite"></div>
+          <span class="cat-sync-hint">Alt kategorileri açmak için kategoriye tıklayın</span>
         </div>
+
+        <div id="market-categories-grid" class="market-cat-grid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -768,6 +706,6 @@
     </a>
   </div>
 
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=6"></script>
 </body>
 </html>

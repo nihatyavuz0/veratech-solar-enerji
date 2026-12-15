@@ -12,7 +12,7 @@ import {
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=5';
+} from './data.js?v=6';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -276,34 +276,15 @@ function initHeroChoreography() {
   restartTimer();
 }
 
-/* ---------- 6. CENTERPIECE: Kinetic 16-Category Toptan Solar Market Showcase (#kategoriler) ---------- */
+/* ---------- 6. CENTERPIECE: Architectural 16-Category Showroom & Smooth Subcategory Reveal (#kategoriler) ---------- */
 function initCategoryShowcase() {
-  const theater = document.getElementById('cat-theater');
   const grid = document.getElementById('market-categories-grid');
   const filtersWrap = document.getElementById('cat-group-filters');
-  const counterEl = document.getElementById('cat-counter');
-  const prevBtn = document.getElementById('cat-prev');
-  const nextBtn = document.getElementById('cat-next');
-  const playToggleBtn = document.getElementById('cat-play-toggle');
-  const cycleBar = document.getElementById('cat-cycle-bar');
-  const infoStage = document.getElementById('cat-info-stage');
-  const visualStage = document.getElementById('cat-visual-stage');
-  const groupTagEl = document.getElementById('cat-stage-group');
-  const titleEl = document.getElementById('cat-stage-title');
-  const summaryEl = document.getElementById('cat-stage-summary');
-  const subsWrap = document.getElementById('cat-stage-subs');
-  const ctaLink = document.getElementById('cat-stage-cta');
-  const imgLink = document.getElementById('cat-stage-img-link');
-  const imgEl = document.getElementById('cat-stage-img');
-  const slugEl = document.getElementById('cat-stage-slug');
+  if (!grid || !MARKET_CATEGORIES.length) return;
 
-  if (!theater || !grid || !MARKET_CATEGORIES.length) return;
-
-  let activeIdx = 0;
   let activeGroup = 'all';
-  let isPlaying = !REDUCED_MOTION;
-  let isHoverPaused = false;
-  let autoTimer = null;
+  let expandedIdx = null;
+  let closeTimer = null;
 
   function replayClass(el, className) {
     if (!el) return;
@@ -312,33 +293,53 @@ function initCategoryShowcase() {
     el.classList.add(className);
   }
 
-  function getVisibleIndices() {
-    if (activeGroup === 'all') {
-      return MARKET_CATEGORIES.map((_, idx) => idx);
-    }
-    return MARKET_CATEGORIES.reduce((acc, cat, idx) => {
-      if (cat.group === activeGroup) acc.push(idx);
-      return acc;
-    }, []);
+  function getGridColumnCount() {
+    const cols = window.getComputedStyle(grid).gridTemplateColumns;
+    if (!cols) return 1;
+    const count = cols.trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(1, count);
   }
 
+  // Reusable full-width inline subcategory expansion drawer
+  const drawer = createEl('div', 'cat-sub-drawer');
+  drawer.id = 'cat-sub-drawer';
+  drawer.setAttribute('role', 'region');
+  drawer.setAttribute('aria-live', 'polite');
+  drawer.hidden = true;
+
+  const drawerClip = createEl('div', 'cat-sub-drawer-clip');
+  const drawerPanel = createEl('div', 'cat-sub-panel');
+  drawerClip.appendChild(drawerPanel);
+  drawer.appendChild(drawerClip);
+
   const cardEls = MARKET_CATEGORIES.map((cat, idx) => {
-    const card = createEl('a', idx === 0 ? 'market-cat-card is-spotlight' : 'market-cat-card');
-    card.href = cat.url;
-    card.target = '_blank';
-    card.rel = 'noopener noreferrer';
+    const hasSubs = Array.isArray(cat.subcategories) && cat.subcategories.length > 0;
+    const card = hasSubs
+      ? createEl('button', 'market-cat-card')
+      : createEl('a', 'market-cat-card is-direct-link');
+
+    if (hasSubs) {
+      card.type = 'button';
+      card.setAttribute('aria-expanded', 'false');
+      card.setAttribute('aria-controls', 'cat-sub-drawer');
+    } else {
+      card.href = cat.url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+    }
+
     card.dataset.group = cat.group;
     card.dataset.catIndex = String(idx);
 
     const top = createEl('div', 'market-cat-top');
-    const idxWrap = createEl('span', '');
+    const idxWrap = createEl('span', 'market-cat-idx-wrap');
     idxWrap.append(
       createEl('span', 'market-cat-idx', cat.index),
-      document.createTextNode(` • ${cat.groupLabel}`)
+      document.createTextNode(`• ${cat.groupLabel}`)
     );
-    const arrow = createEl('span', 'market-cat-arrow', '↗');
-    arrow.setAttribute('aria-hidden', 'true');
-    top.append(idxWrap, arrow);
+    const badgeText = hasSubs ? `${cat.subcategories.length} Alt Kategori` : 'Doğrudan Mağaza';
+    const badge = createEl('span', 'market-cat-badge', badgeText);
+    top.append(idxWrap, badge);
 
     const media = createEl('div', 'market-cat-media');
     const img = createEl('img');
@@ -350,160 +351,221 @@ function initCategoryShowcase() {
     img.decoding = 'async';
     media.appendChild(img);
 
-    const subPreview = cat.subcategories.map((s) => s.name).join(' • ');
+    const previewText = hasSubs
+      ? cat.subcategories.map((s) => s.name).join(' • ')
+      : cat.summary;
+
     const foot = createEl('div', 'market-cat-foot');
-    foot.append(
-      createEl('span', '', 'Mağazada İncele'),
-      createEl('span', 'market-cat-count', `${cat.subcategories.length} Alt Grup`)
+    const footLabel = createEl(
+      'span',
+      'market-cat-foot-label',
+      hasSubs ? 'Alt Kategorileri Gör' : 'Mağazada İncele'
     );
+    const footIcon = createEl('span', 'market-cat-action-icon', hasSubs ? '↓' : '↗');
+    footIcon.setAttribute('aria-hidden', 'true');
+    foot.append(footLabel, footIcon);
 
     card.append(
       top,
       media,
       createEl('h3', 'market-cat-title', cat.title),
-      createEl('p', 'market-cat-subs', subPreview),
+      createEl('p', 'market-cat-subs', previewText),
       foot
     );
 
-    card.addEventListener('mouseenter', () => {
-      if (window.innerWidth > 960 && activeIdx !== idx) {
-        selectCategory(idx, { animate: true, restartCycle: true });
-      }
-    });
-
-    card.addEventListener('focus', () => {
-      if (activeIdx !== idx) {
-        selectCategory(idx, { animate: true, restartCycle: true });
-      }
-    });
+    if (hasSubs) {
+      card.addEventListener('click', () => {
+        if (expandedIdx === idx) {
+          closeDrawer(true);
+        } else {
+          openDrawerFor(idx);
+        }
+      });
+    }
 
     return card;
   });
 
   grid.replaceChildren(...cardEls);
 
-  function syncCycleBar() {
-    if (!cycleBar) return;
-    cycleBar.classList.remove('is-running');
-    if (isPlaying && !REDUCED_MOTION) {
-      void cycleBar.getBoundingClientRect();
-      cycleBar.classList.add('is-running');
-    }
+  function getVisibleCards() {
+    return cardEls.filter((el) => !el.classList.contains('is-filtered-out'));
   }
 
-  function restartAutoTimer() {
-    if (autoTimer) {
-      window.clearInterval(autoTimer);
-      autoTimer = null;
+  function findRowAnchorForCard(card) {
+    const visible = getVisibleCards();
+    const pos = visible.indexOf(card);
+    if (pos === -1) return null;
+    const cols = getGridColumnCount();
+    const rowEndIdx = Math.min(visible.length - 1, Math.floor(pos / cols) * cols + cols - 1);
+    return visible[rowEndIdx] || card;
+  }
+
+  function setCardExpandedVisual(idx, expanded) {
+    const card = cardEls[idx];
+    if (!card || card.classList.contains('is-direct-link')) return;
+    card.classList.toggle('is-expanded', expanded);
+    card.setAttribute('aria-expanded', String(expanded));
+    const lbl = card.querySelector('.market-cat-foot-label');
+    if (lbl) lbl.textContent = expanded ? 'Alt Kategorileri Kapat' : 'Alt Kategorileri Gör';
+  }
+
+  function populateDrawer(cat) {
+    drawer.setAttribute('aria-label', `${cat.title} alt kategorileri`);
+
+    const head = createEl('div', 'cat-sub-head');
+    const headLeft = createEl('div', '');
+    headLeft.append(
+      createEl(
+        'span',
+        'cat-sub-kicker',
+        `${cat.index} / ${cat.groupLabel.toLocaleUpperCase('tr-TR')} • ${cat.subcategories.length} ALT KATEGORİ`
+      ),
+      createEl('h3', 'cat-sub-heading', cat.title),
+      createEl('p', 'cat-sub-desc', cat.summary)
+    );
+
+    const headActions = createEl('div', 'cat-sub-head-actions');
+    const allLink = createShutterButton({
+      variant: 'vt-btn-brass vt-btn-sm',
+      label: `Tüm ${cat.title}`,
+      arrow: '↗',
+      tag: 'a',
+      href: cat.url,
+      external: true
+    });
+
+    const closeBtn = createEl('button', 'cat-sub-close', '×');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', `${cat.title} alt kategori panelini kapat`);
+    closeBtn.addEventListener('click', () => closeDrawer(true));
+
+    headActions.append(allLink, closeBtn);
+    head.append(headLeft, headActions);
+
+    const subGrid = createEl('div', 'cat-sub-grid');
+    const subNodes = cat.subcategories.map((sub) => {
+      const a = createEl('a', 'subcat-card');
+      a.href = sub.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      const thumb = createEl('div', 'subcat-thumb');
+      const img = createEl('img');
+      img.src = sub.image || cat.image;
+      img.alt = sub.name;
+      img.width = 360;
+      img.height = 360;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      thumb.appendChild(img);
+
+      const cue = createEl('div', 'subcat-link-cue');
+      cue.append(
+        createEl('span', '', 'Ürünleri Gör'),
+        createEl('span', '', '↗')
+      );
+
+      a.append(
+        thumb,
+        createEl('span', 'subcat-name', sub.name),
+        cue
+      );
+      return a;
+    });
+
+    subGrid.replaceChildren(...subNodes);
+    drawerPanel.replaceChildren(head, subGrid);
+  }
+
+  function closeDrawer(restoreFocus = false) {
+    const prevIdx = expandedIdx;
+    if (prevIdx !== null) {
+      setCardExpandedVisual(prevIdx, false);
     }
-    if (!isPlaying || REDUCED_MOTION) return;
-    autoTimer = window.setInterval(() => {
-      if (!isHoverPaused) {
-        stepCategory(1);
+    expandedIdx = null;
+    drawer.classList.remove('is-open');
+
+    if (closeTimer) window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      if (expandedIdx === null) {
+        drawer.hidden = true;
       }
-    }, 5200);
-  }
+    }, REDUCED_MOTION ? 0 : 420);
 
-  function selectCategory(idx, { animate = true, restartCycle = true } = {}) {
-    const safeIdx = (idx + MARKET_CATEGORIES.length) % MARKET_CATEGORIES.length;
-    activeIdx = safeIdx;
-    const cat = MARKET_CATEGORIES[safeIdx];
-    const totalStr = String(MARKET_CATEGORIES.length).padStart(2, '0');
-
-    if (counterEl) counterEl.textContent = `KATEGORİ ${cat.index} / ${totalStr}`;
-    if (groupTagEl) groupTagEl.textContent = cat.groupLabel.toLocaleUpperCase('tr-TR');
-    if (titleEl) titleEl.textContent = cat.title;
-    if (summaryEl) summaryEl.textContent = cat.summary;
-    if (ctaLink) ctaLink.href = cat.url;
-    if (imgLink) {
-      imgLink.href = cat.url;
-      imgLink.setAttribute('aria-label', `${cat.title} kategorisini Toptan Solar Market mağazasında aç`);
-    }
-    if (imgEl) {
-      imgEl.src = cat.image;
-      imgEl.alt = cat.title;
-    }
-    if (slugEl) slugEl.textContent = cat.slug;
-
-    if (subsWrap) {
-      const chips = cat.subcategories.map((sub) => {
-        const a = createEl('a', 'cat-sub-chip');
-        a.href = sub.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.append(
-          document.createTextNode(sub.name),
-          createEl('span', '', '↗')
-        );
-        return a;
-      });
-      subsWrap.replaceChildren(...chips);
-    }
-
-    cardEls.forEach((card, cardIdx) => {
-      card.classList.toggle('is-spotlight', cardIdx === safeIdx);
-    });
-
-    if (animate && !REDUCED_MOTION) {
-      replayClass(infoStage, 'is-entering');
-      replayClass(visualStage, 'is-entering');
-    }
-
-    if (restartCycle) {
-      syncCycleBar();
-      restartAutoTimer();
+    if (restoreFocus && prevIdx !== null && cardEls[prevIdx]) {
+      cardEls[prevIdx].focus();
     }
   }
 
-  function stepCategory(delta) {
-    const visible = getVisibleIndices();
-    if (!visible.length) return;
-    const pos = visible.indexOf(activeIdx);
-    const nextPos = pos === -1 ? 0 : (pos + delta + visible.length) % visible.length;
-    selectCategory(visible[nextPos], { animate: true, restartCycle: true });
-  }
+  function openDrawerFor(idx) {
+    const cat = MARKET_CATEGORIES[idx];
+    const card = cardEls[idx];
+    if (!cat || !card || !cat.subcategories.length) return;
 
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => stepCategory(-1));
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => stepCategory(1));
-  }
-
-  if (playToggleBtn) {
-    if (!isPlaying) {
-      playToggleBtn.setAttribute('aria-pressed', 'false');
-      playToggleBtn.textContent = 'Oynat';
-      theater.classList.add('is-paused');
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
     }
-    playToggleBtn.addEventListener('click', () => {
-      isPlaying = !isPlaying;
-      playToggleBtn.setAttribute('aria-pressed', String(isPlaying));
-      playToggleBtn.textContent = isPlaying ? 'Duraklat' : 'Oynat';
-      theater.classList.toggle('is-paused', !isPlaying);
-      syncCycleBar();
-      restartAutoTimer();
-    });
+
+    const prevIdx = expandedIdx;
+    const prevAnchor = drawer.previousElementSibling;
+    const nextAnchor = findRowAnchorForCard(card);
+    if (!nextAnchor) return;
+
+    if (prevIdx !== null && prevIdx !== idx) {
+      setCardExpandedVisual(prevIdx, false);
+    }
+
+    expandedIdx = idx;
+    setCardExpandedVisual(idx, true);
+
+    const sameRowAndOpen = !drawer.hidden && drawer.classList.contains('is-open') && prevAnchor === nextAnchor;
+
+    populateDrawer(cat);
+
+    if (sameRowAndOpen) {
+      if (!REDUCED_MOTION) {
+        replayClass(drawerPanel, 'is-switching');
+      }
+    } else {
+      nextAnchor.after(drawer);
+      drawer.hidden = false;
+      drawer.classList.remove('is-open');
+      void drawer.offsetHeight;
+      drawer.classList.add('is-open');
+    }
+
+    window.setTimeout(() => {
+      if (expandedIdx !== idx) return;
+      const rect = drawer.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 24 || rect.top < 84) {
+        drawer.scrollIntoView({
+          behavior: REDUCED_MOTION ? 'auto' : 'smooth',
+          block: 'nearest'
+        });
+      }
+    }, REDUCED_MOTION ? 0 : 180);
   }
 
-  theater.addEventListener('mouseenter', () => {
-    isHoverPaused = true;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && expandedIdx !== null) {
+      closeDrawer(true);
+    }
   });
 
-  theater.addEventListener('mouseleave', () => {
-    isHoverPaused = false;
-  });
-
-  theater.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      stepCategory(1);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      stepCategory(-1);
-    }
-  });
+  let resizeTick = null;
+  window.addEventListener('resize', () => {
+    if (expandedIdx === null || drawer.hidden) return;
+    if (resizeTick) window.clearTimeout(resizeTick);
+    resizeTick = window.setTimeout(() => {
+      if (expandedIdx === null) return;
+      const anchor = findRowAnchorForCard(cardEls[expandedIdx]);
+      if (anchor && drawer.previousElementSibling !== anchor) {
+        anchor.after(drawer);
+      }
+    }, 120);
+  }, { passive: true });
 
   if (filtersWrap) {
     const filterBtns = Array.from(filtersWrap.querySelectorAll('[data-cat-group]'));
@@ -516,6 +578,10 @@ function initCategoryShowcase() {
           b.setAttribute('aria-selected', String(isAct));
         });
 
+        if (expandedIdx !== null) {
+          closeDrawer(false);
+        }
+
         cardEls.forEach((card) => {
           const match = activeGroup === 'all' || card.dataset.group === activeGroup;
           card.classList.toggle('is-filtered-out', !match);
@@ -523,16 +589,9 @@ function initCategoryShowcase() {
             replayClass(card, 'is-filter-enter');
           }
         });
-
-        const visible = getVisibleIndices();
-        if (visible.length && !visible.includes(activeIdx)) {
-          selectCategory(visible[0], { animate: true, restartCycle: true });
-        }
       });
     });
   }
-
-  selectCategory(0, { animate: false, restartCycle: true });
 }
 
 /* ---------- 7. Reveals & Animated Tabular Counters ---------- */
