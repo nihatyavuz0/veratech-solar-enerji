@@ -12,7 +12,7 @@ import {
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=6';
+} from './data.js?v=7';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -414,15 +414,10 @@ function initCategoryShowcase() {
     drawer.setAttribute('aria-label', `${cat.title} alt kategorileri`);
 
     const head = createEl('div', 'cat-sub-head');
-    const headLeft = createEl('div', '');
-    headLeft.append(
-      createEl(
-        'span',
-        'cat-sub-kicker',
-        `${cat.index} / ${cat.groupLabel.toLocaleUpperCase('tr-TR')} • ${cat.subcategories.length} ALT KATEGORİ`
-      ),
+    const titleRow = createEl('div', 'cat-sub-title-row');
+    titleRow.append(
       createEl('h3', 'cat-sub-heading', cat.title),
-      createEl('p', 'cat-sub-desc', cat.summary)
+      createEl('span', 'cat-sub-kicker', `${cat.subcategories.length} Alt Kategori`)
     );
 
     const headActions = createEl('div', 'cat-sub-head-actions');
@@ -441,7 +436,7 @@ function initCategoryShowcase() {
     closeBtn.addEventListener('click', () => closeDrawer(true));
 
     headActions.append(allLink, closeBtn);
-    head.append(headLeft, headActions);
+    head.append(titleRow, headActions);
 
     const subGrid = createEl('div', 'cat-sub-grid');
     const subNodes = cat.subcategories.map((sub) => {
@@ -454,23 +449,22 @@ function initCategoryShowcase() {
       const img = createEl('img');
       img.src = sub.image || cat.image;
       img.alt = sub.name;
-      img.width = 360;
-      img.height = 360;
+      img.width = 52;
+      img.height = 52;
       img.loading = 'lazy';
       img.decoding = 'async';
       thumb.appendChild(img);
 
-      const cue = createEl('div', 'subcat-link-cue');
-      cue.append(
-        createEl('span', '', 'Ürünleri Gör'),
-        createEl('span', '', '↗')
+      const meta = createEl('div', 'subcat-meta');
+      meta.append(
+        createEl('span', 'subcat-name', sub.name),
+        createEl('span', 'subcat-subcue', 'Mağazada gör')
       );
 
-      a.append(
-        thumb,
-        createEl('span', 'subcat-name', sub.name),
-        cue
-      );
+      const arrow = createEl('span', 'subcat-arrow', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+
+      a.append(thumb, meta, arrow);
       return a;
     });
 
