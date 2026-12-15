@@ -24,20 +24,22 @@ export const HERO_SCENES = [
   {
     index: '01',
     shortLabel: 'Villa & Fabrika GES',
-    tag: 'BURSA / NİLÜFER — 81 İLDE ANAHTAR TESLİM MÜHENDİSLİK',
+    shortDesc: 'Çatı Santrali & Anahtar Teslim',
+    tag: '81 İLDE ANAHTAR TESLİM GÜNEŞ ENERJİSİ',
     titleLine1: 'Güneşi mühendislikle',
     titleAccent: 'kesintisiz güce',
     titleLine2: 'dönüştürüyoruz.',
-    lead: 'Villa, ticari işletme ve fabrikalar için mimari uyumlu N-Type TOPCon çatı santralleri, LiFePO4 enerji depolama ve toptan solar tedarik.',
+    lead: 'Villa, ticari işletme ve fabrikalar için yüksek verimli N-Type TOPCon çatı santralleri, LiFePO4 enerji depolama ve toptan solar tedarik.',
     bg: 'assets/images/hero-villa-ges.jpg',
     bgAlt: 'Modern villa çatısında kurulu güneş enerjisi santrali',
     object3d: 'assets/3d/hero-villa-fabrika-3d.png',
     objectAlt: '3D güneş panelli modern villa ve fabrika GES modeli',
-    specCode: '580W TOPCon • %22.8 VERİM • 25 YIL GARANTİ'
+    specCode: '580W TOPCon · %22.8 Verim · 25 Yıl Garanti'
   },
   {
     index: '02',
     shortLabel: 'LiFePO4 Depolama',
+    shortDesc: '6.000+ Döngü Akıllı BMS',
     tag: 'YENİ NESİL AKILLI BMS BATARYA MİMARİSİ',
     titleLine1: '6.000 döngülük',
     titleAccent: 'LiFePO4 lityum',
@@ -47,11 +49,12 @@ export const HERO_SCENES = [
     bgAlt: 'Modern teknik odada kurulu LiFePO4 batarya ve hibrit inverter',
     object3d: 'assets/3d/hero-lifepo4-3d.png',
     objectAlt: '3D Exelon ve TommaTech LiFePO4 lityum batarya üniteleri',
-    specCode: '51.2V LiFePO4 • 6.000+ DÖNGÜ • AKILLI BMS'
+    specCode: '51.2V LiFePO4 · 6.000+ Döngü · Akıllı BMS'
   },
   {
     index: '03',
     shortLabel: 'Bağ Evi & Karavan',
+    shortDesc: 'Şebekeden Bağımsız Off-Grid',
     tag: 'ŞEBEKEDEN BAĞIMSIZ SESSİZ ENERJİ ÖZGÜRLÜĞÜ',
     titleLine1: 'Her coğrafyada',
     titleAccent: '7/24 bağımsız',
@@ -61,11 +64,12 @@ export const HERO_SCENES = [
     bgAlt: 'Doğada güneş enerjili bağ evi ve karavan sistemi',
     object3d: 'assets/3d/hero-bagevi-karavan-3d.png',
     objectAlt: '3D güneş panelli taş bağ evi ve off-grid karavan modeli',
-    specCode: 'OFF-GRID 1–15 kW • 3X HAFİF LİTYUM • 0 dB'
+    specCode: 'Off-Grid 1–15 kW · 3x Hafif Lityum · 0 dB'
   },
   {
     index: '04',
     shortLabel: 'Rüzgar Hibrit & EV',
+    shortDesc: '4 Mevsim Türbin & Araç Şarjı',
     tag: 'DÖRT MEVSİM KESİNTİSİZ HİBRİT ALTYAPI',
     titleLine1: 'Güneş, rüzgar ve',
     titleAccent: 'akıllı EV şarj',
@@ -75,7 +79,7 @@ export const HERO_SCENES = [
     bgAlt: 'Güneş enerjili otopark, elektrikli araç şarjı ve rüzgar türbini',
     object3d: 'assets/3d/hero-ruzgar-ev-3d.png',
     objectAlt: '3D güneş panelli ev ve rüzgar türbini hibrit modeli',
-    specCode: '500W–3kW RÜZGAR • 22 kW EV WALLBOX • 4 MEVSİM'
+    specCode: '500W–3kW Rüzgar · 22 kW EV Wallbox · 4 Mevsim'
   }
 ];
 

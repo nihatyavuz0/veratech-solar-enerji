@@ -12,7 +12,7 @@ import {
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=4';
+} from './data.js?v=5';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -214,17 +214,24 @@ function initHeroChoreography() {
     btn.type = 'button';
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', String(idx === 0));
-    btn.append(
+
+    const bar = createEl('span', 'hero-chapter-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const barFill = createEl('span', 'hero-chapter-bar-fill');
+    bar.append(barFill);
+
+    const head = createEl('span', 'hero-chapter-head');
+    head.append(
       createEl('span', 'hero-chapter-num', scene.index),
-      createEl('span', 'hero-chapter-name', scene.shortLabel),
-      createEl('span', 'mono', '→')
+      createEl('span', 'hero-chapter-name', scene.shortLabel)
     );
+
+    const desc = createEl('span', 'hero-chapter-desc', scene.shortDesc || '');
+
+    btn.append(bar, head, desc);
     btn.addEventListener('click', () => {
       selectScene(idx);
       restartTimer();
-    });
-    btn.addEventListener('mouseenter', () => {
-      if (window.innerWidth > 960) selectScene(idx);
     });
     return btn;
   });

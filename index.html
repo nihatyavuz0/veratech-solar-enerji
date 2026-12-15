@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=4">
-  <link rel="stylesheet" href="css/main.css?v=4">
+  <link rel="stylesheet" href="css/tokens.css?v=5">
+  <link rel="stylesheet" href="css/main.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
@@ -40,7 +40,6 @@
       <nav aria-label="Ana menü">
         <ul class="nav-links">
           <li><a class="nav-link" href="#kategoriler">Kategoriler</a></li>
-          <li><a class="nav-link nav-link-store" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">Satış Mağazası ↗</a></li>
           <li><a class="nav-link" href="#cozumler">Sistemler</a></li>
           <li><a class="nav-link" href="#hesaplayici">Hesaplayıcı</a></li>
           <li><a class="nav-link" href="#projeler">Projeler</a></li>
@@ -52,7 +51,7 @@
       <div class="nav-actions">
         <a class="nav-phone" href="tel:+905426114725">0542 611 47 25</a>
         <a class="vt-btn vt-btn-brass vt-btn-sm nav-cta-header" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">
-          <span class="vt-btn-label">Online Mağaza</span>
+          <span class="vt-btn-label">Satış Mağazası</span>
           <span class="vt-btn-arrow" aria-hidden="true">↗</span>
         </a>
         <button id="menu-open-btn" class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="mobile-drawer" aria-expanded="false">
@@ -113,25 +112,21 @@
       <div class="hero-vignette"></div>
 
       <div class="container hero-main">
-        <div>
-          <p id="hero-kicker" class="hero-kicker">BURSA / NİLÜFER — 81 İLDE ANAHTAR TESLİM MÜHENDİSLİK</p>
+        <div class="hero-copy">
+          <p id="hero-kicker" class="hero-kicker">81 İLDE ANAHTAR TESLİM GÜNEŞ ENERJİSİ</p>
           <h1 id="hero-title" class="hero-title">
             <span id="hero-t1">Güneşi mühendislikle</span><br>
             <span id="hero-ta" class="hero-title-brass">kesintisiz güce</span><br>
             <span id="hero-t2">dönüştürüyoruz.</span>
           </h1>
-          <p id="hero-lead" class="hero-lead">Villa, ticari işletme ve fabrikalar için mimari uyumlu N-Type TOPCon çatı santralleri, LiFePO4 enerji depolama ve toptan solar tedarik.</p>
+          <p id="hero-lead" class="hero-lead">Villa, ticari işletme ve fabrikalar için yüksek verimli N-Type TOPCon çatı santralleri, LiFePO4 enerji depolama ve toptan solar tedarik.</p>
           <div class="hero-actions">
-            <a class="vt-btn vt-btn-brass" href="#kategoriler">
-              <span class="vt-btn-label">Ürün Kategorilerini Keşfet</span>
-              <span class="vt-btn-arrow" aria-hidden="true">↓</span>
-            </a>
-            <a class="vt-btn vt-btn-light" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">
+            <a class="vt-btn vt-btn-brass" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">
               <span class="vt-btn-label">Satış Mağazasına Git</span>
               <span class="vt-btn-arrow" aria-hidden="true">↗</span>
             </a>
             <a class="vt-btn vt-btn-ghost-dark" href="#iletisim">
-              <span class="vt-btn-label">Ücretsiz Keşif</span>
+              <span class="vt-btn-label">Ücretsiz Keşif Al</span>
               <span class="vt-btn-arrow" aria-hidden="true">→</span>
             </a>
           </div>
@@ -139,42 +134,49 @@
 
         <div class="hero-sculpture-col">
           <div class="hero-3d-frame" aria-hidden="true">
+            <div class="hero-3d-halo"></div>
             <img class="hero-3d-object is-active" data-hero-3d="0" src="assets/3d/hero-villa-fabrika-3d.png" alt="3D güneş panelli modern villa ve fabrika GES modeli" width="640" height="640" decoding="async">
             <img class="hero-3d-object" data-hero-3d="1" src="assets/3d/hero-lifepo4-3d.png" alt="3D Exelon ve TommaTech LiFePO4 lityum batarya üniteleri" width="640" height="640" loading="lazy" decoding="async">
             <img class="hero-3d-object" data-hero-3d="2" src="assets/3d/hero-bagevi-karavan-3d.png" alt="3D güneş panelli taş bağ evi ve off-grid karavan modeli" width="640" height="640" loading="lazy" decoding="async">
             <img class="hero-3d-object" data-hero-3d="3" src="assets/3d/hero-ruzgar-ev-3d.png" alt="3D güneş panelli ev ve rüzgar türbini hibrit modeli" width="640" height="640" loading="lazy" decoding="async">
-            <span id="hero-spec-caption" class="hero-3d-caption">580W TOPCon • %22.8 VERİM • 25 YIL GARANTİ</span>
           </div>
-          <div id="hero-chapters" class="hero-chapter-list" role="tablist" aria-label="Çözüm sahneleri"></div>
+          <p id="hero-spec-caption" class="hero-3d-caption">580W TOPCon · %22.8 Verim · 25 Yıl Garanti</p>
         </div>
       </div>
 
-      <!-- Minimal Architectural Metric Hairline Bar -->
-      <div class="hero-footer-strip">
-        <div class="container hero-footer-inner">
-          <div class="hero-metric">
-            <span class="hero-metric-num counter" data-target="6" data-suffix="+">6+</span>
-            <span class="hero-metric-lbl">Yıl Deneyim</span>
-          </div>
-          <div class="hero-metric">
-            <span class="hero-metric-num counter" data-target="500" data-suffix="+">500+</span>
-            <span class="hero-metric-lbl">Teslim Proje</span>
-          </div>
-          <div class="hero-metric">
-            <span class="hero-metric-num counter" data-target="98" data-prefix="%">%98</span>
-            <span class="hero-metric-lbl">Memnuniyet</span>
-          </div>
-          <div class="hero-metric">
-            <span class="hero-metric-num counter" data-target="81" data-suffix=" İl">81 İl</span>
-            <span class="hero-metric-lbl">Türkiye Geneli</span>
-          </div>
-          <a class="hero-scroll-cue" href="#kategoriler">
-            <span class="scroll-cue-line" aria-hidden="true"></span>
-            <span>Kategorilere Kaydır</span>
-          </a>
+      <!-- Integrated Horizontal 4-Scene Architectural Dock (100% Above the Fold) -->
+      <div class="hero-dock">
+        <div class="container">
+          <div id="hero-chapters" class="hero-chapter-list" role="tablist" aria-label="Çözüm sahneleri"></div>
         </div>
       </div>
     </section>
+
+    <!-- Calm Architectural Trust Metrics Strip -->
+    <div class="hero-footer-strip" aria-label="VeraTech Solar Enerji referans metrikleri">
+      <div class="container hero-footer-inner">
+        <div class="hero-metric">
+          <span class="hero-metric-num counter" data-target="6" data-suffix="+">6+</span>
+          <span class="hero-metric-lbl">Yıl Deneyim</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-num counter" data-target="500" data-suffix="+">500+</span>
+          <span class="hero-metric-lbl">Teslim Proje</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-num counter" data-target="98" data-prefix="%">%98</span>
+          <span class="hero-metric-lbl">Memnuniyet</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-num counter" data-target="81" data-suffix=" İl">81 İl</span>
+          <span class="hero-metric-lbl">Türkiye Geneli</span>
+        </div>
+        <a class="hero-scroll-cue" href="#kategoriler">
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+          <span>16 Kategoriyi İncele</span>
+        </a>
+      </div>
+    </div>
 
     <!-- CENTERPIECE: ÜRÜNLERİMİZ & TÜM KATEGORİLER (TOPTAN SOLAR MARKET) -->
     <section id="kategoriler" class="cat-showcase-section" aria-label="Ürünlerimiz ve Toptan Solar Market kategorileri">
@@ -766,6 +768,6 @@
     </a>
   </div>
 
-  <script type="module" src="js/main.js?v=4"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>
