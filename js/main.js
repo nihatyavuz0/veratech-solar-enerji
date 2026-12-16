@@ -190,53 +190,41 @@ function prefillQuoteAndScroll(serviceCode, noteText) {
   if (nameInput) window.setTimeout(() => nameInput.focus(), 460);
 }
 
-/* ---------- 5. Editorial Hero Kinetic Scene & 3D Sculpture Choreography ---------- */
+/* ---------- 5. Full-Bleed Cinematic Hero Slider (Nef Composure × VeraTech Scenes) ---------- */
 function initHeroChoreography() {
-  const chapterWrap = document.getElementById('hero-chapters');
+  const dotsWrap = document.getElementById('hero-dots');
+  const prevBtn = document.getElementById('hero-prev');
+  const nextBtn = document.getElementById('hero-next');
   const bgLayers = Array.from(document.querySelectorAll('[data-hero-bg]'));
-  const objLayers = Array.from(document.querySelectorAll('[data-hero-3d]'));
+  const copyWrap = document.querySelector('.hero-copy');
   const kickerEl = document.getElementById('hero-kicker');
   const t1El = document.getElementById('hero-t1');
   const taEl = document.getElementById('hero-ta');
   const t2El = document.getElementById('hero-t2');
   const leadEl = document.getElementById('hero-lead');
-  const specEl = document.getElementById('hero-spec-caption');
   const hero = document.getElementById('hero');
 
-  if (!chapterWrap || bgLayers.length === 0) return;
+  if (bgLayers.length === 0) return;
 
   let activeIndex = 0;
   let autoTimer = null;
   let paused = false;
+  let touchStartX = 0;
 
-  const buttons = HERO_SCENES.map((scene, idx) => {
-    const btn = createEl('button', idx === 0 ? 'hero-chapter-btn is-active' : 'hero-chapter-btn');
-    btn.type = 'button';
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(idx === 0));
-
-    const bar = createEl('span', 'hero-chapter-bar');
-    bar.setAttribute('aria-hidden', 'true');
-    const barFill = createEl('span', 'hero-chapter-bar-fill');
-    bar.append(barFill);
-
-    const head = createEl('span', 'hero-chapter-head');
-    head.append(
-      createEl('span', 'hero-chapter-num', scene.index),
-      createEl('span', 'hero-chapter-name', scene.shortLabel)
-    );
-
-    const desc = createEl('span', 'hero-chapter-desc', scene.shortDesc || '');
-
-    btn.append(bar, head, desc);
-    btn.addEventListener('click', () => {
+  const dots = HERO_SCENES.map((scene, idx) => {
+    const dot = createEl('button', idx === 0 ? 'hero-dot is-active' : 'hero-dot');
+    dot.type = 'button';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-selected', String(idx === 0));
+    dot.setAttribute('aria-label', `${scene.index}: ${scene.shortLabel}`);
+    dot.addEventListener('click', () => {
       selectScene(idx);
       restartTimer();
     });
-    return btn;
+    return dot;
   });
 
-  chapterWrap.replaceChildren(...buttons);
+  if (dotsWrap) dotsWrap.replaceChildren(...dots);
 
   function selectScene(index) {
     const next = (index + HERO_SCENES.length) % HERO_SCENES.length;
@@ -245,19 +233,23 @@ function initHeroChoreography() {
     const scene = HERO_SCENES[activeIndex];
 
     bgLayers.forEach((layer, idx) => layer.classList.toggle('is-active', idx === activeIndex));
-    objLayers.forEach((obj, idx) => obj.classList.toggle('is-active', idx === activeIndex));
-    buttons.forEach((btn, idx) => {
+    dots.forEach((dot, idx) => {
       const isAct = idx === activeIndex;
-      btn.classList.toggle('is-active', isAct);
-      btn.setAttribute('aria-selected', String(isAct));
+      dot.classList.toggle('is-active', isAct);
+      dot.setAttribute('aria-selected', String(isAct));
     });
 
     if (kickerEl) kickerEl.textContent = scene.tag;
-    if (t1El) t1El.textContent = scene.titleLine1;
-    if (taEl) taEl.textContent = scene.titleAccent;
+    if (t1El) t1El.textContent = `${scene.titleLine1} `;
+    if (taEl) taEl.textContent = `${scene.titleAccent} `;
     if (t2El) t2El.textContent = scene.titleLine2;
     if (leadEl) leadEl.textContent = scene.lead;
-    if (specEl) specEl.textContent = scene.specCode;
+
+    if (copyWrap && !REDUCED_MOTION) {
+      copyWrap.classList.remove('is-entering');
+      void copyWrap.getBoundingClientRect();
+      copyWrap.classList.add('is-entering');
+    }
   }
 
   function restartTimer() {
@@ -265,12 +257,45 @@ function initHeroChoreography() {
     if (REDUCED_MOTION) return;
     autoTimer = window.setInterval(() => {
       if (!paused) selectScene(activeIndex + 1);
-    }, 7200);
+    }, 6400);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      selectScene(activeIndex - 1);
+      restartTimer();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      selectScene(activeIndex + 1);
+      restartTimer();
+    });
   }
 
   if (hero) {
     hero.addEventListener('mouseenter', () => { paused = true; });
     hero.addEventListener('mouseleave', () => { paused = false; });
+    hero.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        selectScene(activeIndex + 1);
+        restartTimer();
+      } else if (e.key === 'ArrowLeft') {
+        selectScene(activeIndex - 1);
+        restartTimer();
+      }
+    });
+    hero.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+      if (Math.abs(dx) > 48) {
+        selectScene(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+        restartTimer();
+      }
+    }, { passive: true });
   }
 
   restartTimer();

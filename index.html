@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=8">
-  <link rel="stylesheet" href="css/main.css?v=8">
+  <link rel="stylesheet" href="css/tokens.css?v=9">
+  <link rel="stylesheet" href="css/main.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
@@ -93,7 +93,7 @@
   </aside>
 
   <main id="ana-icerik">
-    <!-- EDITORIAL ARCHITECTURAL HERO -->
+    <!-- FULL-BLEED CINEMATIC HERO SLIDER (NEF EDITORIAL COMPOSURE × VERATECH PALETTE) -->
     <section id="hero" class="hero" aria-label="VeraTech Solar Enerji ana tanıtım">
       <div id="hero-bg-stack" class="hero-bg-stack">
         <div class="hero-bg-layer is-active" data-hero-bg="0">
@@ -109,46 +109,39 @@
           <img class="hero-bg-img" src="assets/images/hero-hybrid-wind-ev.jpg" alt="Güneş enerjili otopark, EV şarj istasyonu ve rüzgar türbini" width="1600" height="900" loading="lazy" decoding="async">
         </div>
       </div>
-      <div class="hero-vignette"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="container hero-main">
         <div class="hero-copy">
           <p id="hero-kicker" class="hero-kicker">81 İLDE ANAHTAR TESLİM GÜNEŞ ENERJİSİ</p>
           <h1 id="hero-title" class="hero-title">
-            <span id="hero-t1">Güneşi mühendislikle</span><br>
-            <span id="hero-ta" class="hero-title-brass">kesintisiz güce</span><br>
+            <span id="hero-t1">Güneşi mühendislikle</span>
+            <span id="hero-ta" class="hero-title-brass">kesintisiz güce</span>
             <span id="hero-t2">dönüştürüyoruz.</span>
           </h1>
           <p id="hero-lead" class="hero-lead">Villa, ticari işletme ve fabrikalar için yüksek verimli N-Type TOPCon çatı santralleri, LiFePO4 enerji depolama ve toptan solar tedarik.</p>
-          <div class="hero-actions">
-            <a class="vt-btn vt-btn-brass" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">
-              <span class="vt-btn-label">Satış Mağazasına Git</span>
-              <span class="vt-btn-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="vt-btn vt-btn-ghost-dark" href="#iletisim">
-              <span class="vt-btn-label">Ücretsiz Keşif Al</span>
-              <span class="vt-btn-arrow" aria-hidden="true">→</span>
-            </a>
+          <div class="hero-controls-row">
+            <div class="hero-actions">
+              <a class="vt-btn vt-btn-brass" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer">
+                <span class="vt-btn-label">Satış Mağazasına Git</span>
+                <span class="vt-btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="vt-btn vt-btn-ghost-dark" href="#iletisim">
+                <span class="vt-btn-label">Ücretsiz Keşif Al</span>
+                <span class="vt-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="hero-nav-arrows" aria-label="Slayt kontrolleri">
+              <button id="hero-prev" class="hero-circle-btn" type="button" aria-label="Önceki slayt">‹</button>
+              <button id="hero-next" class="hero-circle-btn" type="button" aria-label="Sonraki slayt">›</button>
+            </div>
           </div>
-        </div>
-
-        <div class="hero-sculpture-col">
-          <div class="hero-3d-frame" aria-hidden="true">
-            <div class="hero-3d-halo"></div>
-            <img class="hero-3d-object is-active" data-hero-3d="0" src="assets/3d/hero-villa-fabrika-3d.png" alt="3D güneş panelli modern villa ve fabrika GES modeli" width="640" height="640" decoding="async">
-            <img class="hero-3d-object" data-hero-3d="1" src="assets/3d/hero-lifepo4-3d.png" alt="3D Exelon ve TommaTech LiFePO4 lityum batarya üniteleri" width="640" height="640" loading="lazy" decoding="async">
-            <img class="hero-3d-object" data-hero-3d="2" src="assets/3d/hero-bagevi-karavan-3d.png" alt="3D güneş panelli taş bağ evi ve off-grid karavan modeli" width="640" height="640" loading="lazy" decoding="async">
-            <img class="hero-3d-object" data-hero-3d="3" src="assets/3d/hero-ruzgar-ev-3d.png" alt="3D güneş panelli ev ve rüzgar türbini hibrit modeli" width="640" height="640" loading="lazy" decoding="async">
-          </div>
-          <p id="hero-spec-caption" class="hero-3d-caption">580W TOPCon · %22.8 Verim · 25 Yıl Garanti</p>
         </div>
       </div>
 
-      <!-- Integrated Horizontal 4-Scene Architectural Dock (100% Above the Fold) -->
-      <div class="hero-dock">
-        <div class="container">
-          <div id="hero-chapters" class="hero-chapter-list" role="tablist" aria-label="Çözüm sahneleri"></div>
-        </div>
+      <!-- Minimal Centered Pagination Dots (Nef Slider Signature) -->
+      <div class="hero-pagination-bar">
+        <div id="hero-dots" class="hero-dots" role="tablist" aria-label="Çözüm sahneleri"></div>
       </div>
     </section>
 
@@ -706,6 +699,6 @@
     </a>
   </div>
 
-  <script type="module" src="js/main.js?v=7"></script>
+  <script type="module" src="js/main.js?v=9"></script>
 </body>
 </html>
