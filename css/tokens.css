@@ -1,7 +1,7 @@
 /* ==========================================================================
-   VERATECH SOLAR ENERJİ — BESPOKE ARCHITECTURAL DESIGN SYSTEM TOKENS
-   Aesthetic: Warm Architectural Stone × Matte Obsidian × Brushed Solar Brass
-   Typography: Bricolage Grotesque + IBM Plex Sans + IBM Plex Mono
+   VERATECH SOLAR ENERJİ — EDITORIAL ARCHITECTURAL DESIGN SYSTEM TOKENS
+   Brand Palette: Warm Stone × Matte Obsidian × Solar Brass × VeraTech Cobalt
+   Typography: Outfit (Geometric Architectural Display) + Poppins (Clean Body)
    Strict CSP Compliant — Zero Data URIs — Zero Inline Styles
    ========================================================================== */
 
@@ -11,7 +11,7 @@
   --ground-white: #ffffff;
   --ground-soft: #eae8e1;
 
-  /* Matte Obsidian Dark Grounds (Neutral Carbon — Zero Generic Blue SaaS) */
+  /* Matte Obsidian Dark Grounds */
   --obsidian-950: #090b0f;
   --obsidian-900: #11141b;
   --obsidian-800: #191d27;
@@ -23,61 +23,64 @@
   --ink-3: #737a88;
   --ink-inverse-1: #f5f4f0;
   --ink-inverse-2: #b4bac6;
-  --ink-inverse-3: #7c8496;
+  --ink-inverse-3: #838b9c;
 
-  /* Brand & Material Accents (Honoring VeraTech VT Cobalt + Brushed Solar Brass) */
+  /* Brand & Material Accents (Preserving VeraTech Cobalt + Brushed Solar Brass) */
   --brass-400: #eab83a;
   --brass-500: #d19a1c;
   --brass-600: #ad7c0e;
   --cobalt-500: #0b5cad;
+  --cobalt-600: #094c90;
   --cobalt-400: #2a85df;
   --emerald-500: #12996a;
   --danger-600: #c82333;
 
-  /* Architectural Hairline Dividers */
-  --line-light: rgba(16, 18, 22, 0.11);
-  --line-light-strong: rgba(16, 18, 22, 0.24);
-  --line-dark: rgba(245, 244, 240, 0.12);
-  --line-dark-strong: rgba(245, 244, 240, 0.28);
+  /* Restrained Hairline Dividers */
+  --line-light: rgba(16, 18, 22, 0.09);
+  --line-light-strong: rgba(16, 18, 22, 0.2);
+  --line-dark: rgba(245, 244, 240, 0.11);
+  --line-dark-strong: rgba(245, 244, 240, 0.26);
 
-  /* Editorial & Technical Typography */
-  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Geometric Modernist Editorial Typography (Outfit + Poppins) */
+  --font-display: 'Outfit', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Outfit', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Fluid Type Scale */
+  /* Fluid Editorial Type Scale */
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.125rem;
   --fs-xl: 1.35rem;
-  --fs-2xl: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem);
-  --fs-3xl: clamp(1.95rem, 1.35rem + 2.1vw, 3.1rem);
-  --fs-hero: clamp(2.45rem, 1.5rem + 3.6vw, 4.75rem);
+  --fs-2xl: clamp(1.5rem, 1.18rem + 1.15vw, 2.05rem);
+  --fs-3xl: clamp(1.95rem, 1.4rem + 2vw, 3.05rem);
+  --fs-hero: clamp(2.5rem, 1.7rem + 3.1vw, 4.65rem);
 
-  /* Layout Geometry */
-  --container-max: 1320px;
-  --gutter: clamp(1.1rem, 3.2vw, 2.5rem);
-  --section-py: clamp(4.5rem, 8vw, 7.5rem);
-  --header-h: 76px;
-  --header-h-scrolled: 64px;
+  /* Calm Architectural Layout Geometry */
+  --container-max: 1280px;
+  --gutter: clamp(1.2rem, 3.6vw, 2.75rem);
+  --section-py: clamp(4.75rem, 8.2vw, 7.5rem);
+  --header-h: 88px;
+  --header-h-scrolled: 68px;
 
-  /* Sharp Architectural Corners */
+  /* Refined Architectural Corners */
   --r-none: 0px;
-  --r-sharp: 2px;
-  --r-subtle: 4px;
+  --r-sharp: 4px;
+  --r-subtle: 6px;
+  --r-card: 8px;
+  --r-pill: 999px;
 
   /* Subtle Architectural Elevation */
-  --shadow-object: 0 26px 46px rgba(9, 11, 15, 0.22);
-  --shadow-object-dark: 0 30px 64px rgba(0, 0, 0, 0.62);
-  --shadow-modal: 0 36px 80px rgba(9, 11, 15, 0.36);
+  --shadow-object: 0 20px 42px rgba(9, 11, 15, 0.16);
+  --shadow-object-dark: 0 30px 64px rgba(0, 0, 0, 0.56);
+  --shadow-modal: 0 36px 80px rgba(9, 11, 15, 0.32);
 
   /* Choreography Motion Curves (60 FPS GPU Only) */
   --ease-architect: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur-fast: 200ms;
+  --dur-fast: 220ms;
   --dur-med: 420ms;
-  --dur-slow: 720ms;
+  --dur-slow: 700ms;
 
   /* Layering */
   --z-header: 100;
