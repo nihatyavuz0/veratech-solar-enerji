@@ -3,7 +3,7 @@
    Strict CSP Safe: Pure DOM APIs (createElement / textContent / classList)
    ========================================================================== */
 
-import { BLOG_ARTICLES } from './data.js?v=7';
+import { BLOG_ARTICLES } from './data.js?v=11';
 
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
@@ -12,7 +12,7 @@ function createEl(tag, className, text) {
   return el;
 }
 
-function createShutterLink(variant, label, arrow, href, external = false) {
+function createActionLink(variant, label, arrow, href, external = false) {
   const a = createEl('a', `vt-btn ${variant}`);
   a.href = href;
   if (external) {
@@ -48,19 +48,47 @@ function initDrawer() {
   const backdrop = document.getElementById('drawer-backdrop');
   if (!openBtn || !closeBtn || !drawer || !backdrop) return;
 
+  let closeTimer = null;
+
   function setOpen(open) {
-    drawer.classList.toggle('is-open', open);
-    backdrop.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    openBtn.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('no-scroll', open);
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    if (open) {
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      void drawer.offsetWidth;
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('no-scroll');
+      closeBtn.focus();
+    } else {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+      closeTimer = window.setTimeout(() => {
+        drawer.hidden = true;
+        backdrop.hidden = true;
+      }, 350);
+    }
   }
 
   openBtn.addEventListener('click', () => setOpen(true));
-  closeBtn.addEventListener('click', () => setOpen(false));
+  closeBtn.addEventListener('click', () => {
+    setOpen(false);
+    openBtn.focus();
+  });
   backdrop.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      setOpen(false);
+      openBtn.focus();
+    }
   });
 }
 
@@ -113,8 +141,8 @@ function initBlogPage() {
 
     const actions = createEl('div', 'vt-modal-actions');
     actions.append(
-      createShutterLink('vt-btn-dark', 'Ücretsiz Keşif Planla', '→', 'index.html#iletisim'),
-      createShutterLink('vt-btn-ghost-light', 'WhatsApp ile Danış', '↗', 'https://wa.me/905426114725', true)
+      createActionLink('vt-btn-primary', 'Ücretsiz Keşif Planla', '→', 'index.html#iletisim'),
+      createActionLink('vt-btn-ghost-light', 'WhatsApp ile Danış', '↗', 'https://wa.me/905426114725', true)
     );
     nodes.push(actions);
 
@@ -133,7 +161,7 @@ function initBlogPage() {
 
   const categories = ['Tümü', ...new Set(BLOG_ARTICLES.map((a) => a.category))];
   const filterBtns = categories.map((cat, idx) => {
-    const btn = createEl('button', idx === 0 ? 'tab-underline-btn is-active' : 'tab-underline-btn', cat);
+    const btn = createEl('button', idx === 0 ? 'pill-tab-btn is-active' : 'pill-tab-btn', cat);
     btn.type = 'button';
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', String(idx === 0));
@@ -182,6 +210,7 @@ function initBlogPage() {
       img.decoding = 'async';
       media.appendChild(img);
 
+      const body = createEl('div', 'blog-body');
       const meta = createEl('div', 'blog-meta');
       meta.append(
         createEl('span', 'blog-cat', article.category),
@@ -196,14 +225,14 @@ function initBlogPage() {
       );
       btn.addEventListener('click', () => openArticle(article, btn));
 
-      card.append(
-        media,
+      body.append(
         meta,
         createEl('h2', 'blog-card-title', article.title),
         createEl('p', 'blog-excerpt', article.excerpt),
         btn
       );
 
+      card.append(media, body);
       return card;
     });
 

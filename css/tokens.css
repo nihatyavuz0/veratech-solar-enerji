@@ -1,88 +1,106 @@
 /* ==========================================================================
-   VERATECH SOLAR ENERJİ — EDITORIAL ARCHITECTURAL DESIGN SYSTEM TOKENS
-   Brand Palette: Warm Stone × Matte Obsidian × Solar Brass × VeraTech Cobalt
-   Typography: Outfit (Geometric Architectural Display) + Poppins (Clean Body)
+   VERATECH SOLAR ENERJİ — DAYLIGHT SOLAR PRECISION DESIGN SYSTEM
+   Aesthetic: Pure Porcelain × Soft Mist × VeraTech Cobalt × Solar Amber
+   Typography: Plus Jakarta Sans (Display) + Inter (UI / Tabular Body)
    Strict CSP Compliant — Zero Data URIs — Zero Inline Styles
    ========================================================================== */
 
 :root {
-  /* Architectural Light Grounds */
-  --ground-stone: #f4f3ef;
-  --ground-white: #ffffff;
-  --ground-soft: #eae8e1;
+  /* Luminous Daylight Grounds */
+  --bg-white: #ffffff;
+  --bg-mist: #f6f8fb;
+  --bg-subtle: #eef2f7;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-glass-dark: rgba(11, 18, 32, 0.56);
 
-  /* Matte Obsidian Dark Grounds */
-  --obsidian-950: #090b0f;
-  --obsidian-900: #11141b;
-  --obsidian-800: #191d27;
-  --obsidian-700: #232836;
+  /* Deep Midnight Navy (Restrained High-Contrast Accents) */
+  --navy-950: #09111f;
+  --navy-900: #0f1b2e;
+  --navy-800: #172740;
+  --navy-700: #223656;
 
-  /* Ink Hierarchy */
-  --ink-1: #101216;
-  --ink-2: #4b5260;
-  --ink-3: #737a88;
-  --ink-inverse-1: #f5f4f0;
-  --ink-inverse-2: #b4bac6;
-  --ink-inverse-3: #838b9c;
+  /* Crisp Slate Ink Hierarchy */
+  --ink-1: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #64748b;
+  --ink-4: #94a3b8;
+  --ink-inv-1: #f8fafc;
+  --ink-inv-2: #cbd5e1;
+  --ink-inv-3: #94a3b8;
 
-  /* Brand & Material Accents (Preserving VeraTech Cobalt + Brushed Solar Brass) */
-  --brass-400: #eab83a;
-  --brass-500: #d19a1c;
-  --brass-600: #ad7c0e;
-  --cobalt-500: #0b5cad;
-  --cobalt-600: #094c90;
-  --cobalt-400: #2a85df;
-  --emerald-500: #12996a;
-  --danger-600: #c82333;
+  /* Brand Identity Accents (Derived Directly from Official VeraTech Logo) */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-400: #3b82f6;
+  --blue-500: #0b5cad;
+  --blue-600: #08488a;
+  --blue-700: #06386d;
 
-  /* Restrained Hairline Dividers */
-  --line-light: rgba(16, 18, 22, 0.09);
-  --line-light-strong: rgba(16, 18, 22, 0.2);
-  --line-dark: rgba(245, 244, 240, 0.11);
-  --line-dark-strong: rgba(245, 244, 240, 0.26);
+  --solar-50: #fefce8;
+  --solar-100: #fef3c7;
+  --solar-400: #f4be37;
+  --solar-500: #e5a419;
+  --solar-600: #c2850c;
 
-  /* Geometric Modernist Editorial Typography (Outfit + Poppins) */
-  --font-display: 'Outfit', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Outfit', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --danger-600: #dc2626;
+  --danger-50: #fef2f2;
+  --success-50: #ecfdf5;
 
-  /* Fluid Editorial Type Scale */
+  /* Subtle Structural Hairlines */
+  --border-light: rgba(15, 23, 42, 0.08);
+  --border-med: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-dark: rgba(248, 250, 252, 0.12);
+  --border-dark-strong: rgba(248, 250, 252, 0.24);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Modern Type Scale */
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.125rem;
-  --fs-xl: 1.35rem;
-  --fs-2xl: clamp(1.5rem, 1.18rem + 1.15vw, 2.05rem);
-  --fs-3xl: clamp(1.95rem, 1.4rem + 2vw, 3.05rem);
-  --fs-hero: clamp(2.5rem, 1.7rem + 3.1vw, 4.65rem);
+  --fs-xl: 1.25rem;
+  --fs-2xl: clamp(1.45rem, 1.15rem + 1vw, 1.85rem);
+  --fs-3xl: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+  --fs-hero: clamp(2.35rem, 1.65rem + 2.8vw, 4.15rem);
 
-  /* Wide Architectural Layout Geometry */
-  --container-max: 1380px;
-  --gutter: clamp(1rem, 2.4vw, 2rem);
-  --section-py: clamp(4.5rem, 7.5vw, 6.75rem);
-  --header-h: 88px;
+  /* Spacious Breathing Layout */
+  --container-max: 1280px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --section-py: clamp(4.5rem, 7vw, 6.75rem);
+  --header-h: 80px;
   --header-h-scrolled: 68px;
 
-  /* Refined Architectural Corners */
-  --r-none: 0px;
-  --r-sharp: 4px;
-  --r-subtle: 6px;
-  --r-card: 8px;
+  /* Soft Modern Radii */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
   --r-pill: 999px;
 
-  /* Subtle Architectural Elevation */
-  --shadow-object: 0 20px 42px rgba(9, 11, 15, 0.16);
-  --shadow-object-dark: 0 30px 64px rgba(0, 0, 0, 0.56);
-  --shadow-modal: 0 36px 80px rgba(9, 11, 15, 0.32);
+  /* Velvety Layered Elevations */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 24px 56px -16px rgba(15, 23, 42, 0.18), 0 8px 20px -8px rgba(15, 23, 42, 0.08);
+  --shadow-blue: 0 12px 28px -8px rgba(11, 92, 173, 0.36);
+  --shadow-solar: 0 12px 28px -8px rgba(244, 190, 55, 0.42);
+  --shadow-modal: 0 36px 80px -20px rgba(9, 17, 31, 0.38);
 
-  /* Choreography Motion Curves (60 FPS GPU Only) */
-  --ease-architect: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur-fast: 220ms;
-  --dur-med: 420ms;
-  --dur-slow: 700ms;
+  /* Silky GPU-Only Motion Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 200ms;
+  --dur-med: 380ms;
+  --dur-slow: 680ms;
 
-  /* Layering */
+  /* Z-Index Scale */
   --z-header: 100;
   --z-progress: 110;
   --z-floating: 120;

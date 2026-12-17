@@ -1,6 +1,7 @@
 /* ==========================================================================
-   VERATECH SOLAR ENERJİ — SCROLL-DRIVEN SIMULATION & INTERACTIVE ENGINE
+   VERATECH SOLAR ENERJİ — DAYLIGHT INTERACTIVE ENGINE
    Strict CSP Safe: Pure DOM APIs (createElement / textContent / classList)
+   60 FPS GPU CSS Choreography
    ========================================================================== */
 
 import {
@@ -12,7 +13,7 @@ import {
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=7';
+} from './data.js?v=11';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,7 +24,7 @@ function createEl(tag, className, text) {
   return el;
 }
 
-function createShutterButton({ variant, label, arrow = '→', tag = 'button', href = '', external = false }) {
+function createActionButton({ variant, label, arrow = '→', tag = 'button', href = '', external = false }) {
   const el = createEl(tag, `vt-btn ${variant}`);
   if (tag === 'button') {
     el.type = 'button';
@@ -48,7 +49,7 @@ function formatTR(num, decimals = 0) {
   }).format(num);
 }
 
-/* ---------- 1. Architectural Opening Curtain ---------- */
+/* ---------- 1. Clean Daylight Opening Veil ---------- */
 function initCurtain() {
   const curtain = document.getElementById('vt-curtain');
   if (!curtain) return;
@@ -58,27 +59,44 @@ function initCurtain() {
   }
   window.setTimeout(() => {
     curtain.classList.add('is-hidden');
-  }, 680);
+  }, 540);
 }
 
-/* ---------- 2. Header State, Reading Hairline, Hero Depth, Back-to-Top ---------- */
+/* ---------- 2. Sticky Glass Header, Scroll Progress, Scroll Spy, Back-to-Top ---------- */
 function initScrollChrome() {
   const header = document.getElementById('site-header');
   const progress = document.getElementById('scroll-progress');
   const backToTop = document.getElementById('back-to-top');
-  const hero = document.getElementById('hero');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+  const sections = navLinks
+    .map((link) => {
+      const id = link.getAttribute('href')?.slice(1);
+      const el = id ? document.getElementById(id) : null;
+      return el ? { link, el } : null;
+    })
+    .filter(Boolean);
+
   let ticking = false;
 
   function update() {
     const y = window.scrollY || window.pageYOffset;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     if (progress) progress.value = Math.min(100, Math.max(0, Math.round((y / maxScroll) * 100)));
-    if (header) header.classList.toggle('is-scrolled', y > 44);
-    if (backToTop) backToTop.classList.toggle('is-visible', y > 540);
-    if (hero) {
-      hero.classList.toggle('is-scrolled-1', y > 80 && y <= 280);
-      hero.classList.toggle('is-scrolled-2', y > 280);
+    if (header) header.classList.toggle('is-scrolled', y > 36);
+    if (backToTop) backToTop.classList.toggle('is-visible', y > 520);
+
+    // Subtle scroll-spy active link highlight
+    const probe = y + 160;
+    let activeEntry = null;
+    for (const entry of sections) {
+      if (entry.el.offsetTop <= probe) {
+        activeEntry = entry;
+      }
     }
+    sections.forEach(({ link }) => {
+      link.classList.toggle('is-active', activeEntry?.link === link);
+    });
+
     ticking = false;
   }
 
@@ -106,13 +124,35 @@ function initMobileDrawer() {
   const backdrop = document.getElementById('drawer-backdrop');
   if (!openBtn || !closeBtn || !drawer || !backdrop) return;
 
+  let closeTimer = null;
+
   function setOpen(open) {
-    drawer.classList.toggle('is-open', open);
-    backdrop.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    openBtn.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('no-scroll', open);
-    if (open) closeBtn.focus();
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+
+    if (open) {
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      void drawer.offsetWidth;
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('no-scroll');
+      closeBtn.focus();
+    } else {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+      closeTimer = window.setTimeout(() => {
+        drawer.hidden = true;
+        backdrop.hidden = true;
+      }, REDUCED_MOTION ? 0 : 350);
+    }
   }
 
   openBtn.addEventListener('click', () => setOpen(true));
@@ -132,7 +172,7 @@ function initMobileDrawer() {
   });
 }
 
-/* ---------- 4. Accessible Architectural Modal ---------- */
+/* ---------- 4. Accessible Rounded Modal ---------- */
 const modalCtrl = (() => {
   const modal = document.getElementById('vt-modal');
   const backdrop = document.getElementById('vt-modal-backdrop');
@@ -190,9 +230,9 @@ function prefillQuoteAndScroll(serviceCode, noteText) {
   if (nameInput) window.setTimeout(() => nameInput.focus(), 460);
 }
 
-/* ---------- 5. Full-Bleed Cinematic Hero Slider (Nef Composure × VeraTech Scenes) ---------- */
+/* ---------- 5. Full-Bleed Cinematic Hero with Progressive Slide Tabs ---------- */
 function initHeroChoreography() {
-  const dotsWrap = document.getElementById('hero-dots');
+  const tabsWrap = document.getElementById('hero-tabs');
   const prevBtn = document.getElementById('hero-prev');
   const nextBtn = document.getElementById('hero-next');
   const bgLayers = Array.from(document.querySelectorAll('[data-hero-bg]'));
@@ -211,32 +251,42 @@ function initHeroChoreography() {
   let paused = false;
   let touchStartX = 0;
 
-  const dots = HERO_SCENES.map((scene, idx) => {
-    const dot = createEl('button', idx === 0 ? 'hero-dot is-active' : 'hero-dot');
-    dot.type = 'button';
-    dot.setAttribute('role', 'tab');
-    dot.setAttribute('aria-selected', String(idx === 0));
-    dot.setAttribute('aria-label', `${scene.index}: ${scene.shortLabel}`);
-    dot.addEventListener('click', () => {
-      selectScene(idx);
+  const tabBtns = HERO_SCENES.map((scene, idx) => {
+    const btn = createEl('button', idx === 0 ? 'hero-tab-btn is-active' : 'hero-tab-btn');
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === 0));
+
+    const label = createEl('span', 'hero-tab-label', scene.shortLabel);
+    const track = createEl('span', 'hero-tab-track');
+    track.setAttribute('aria-hidden', 'true');
+    track.appendChild(createEl('span', 'hero-tab-fill'));
+
+    btn.append(label, track);
+    btn.addEventListener('click', () => {
+      selectScene(idx, true);
       restartTimer();
     });
-    return dot;
+    return btn;
   });
 
-  if (dotsWrap) dotsWrap.replaceChildren(...dots);
+  if (tabsWrap) tabsWrap.replaceChildren(...tabBtns);
 
-  function selectScene(index) {
+  function selectScene(index, forceRestart = false) {
     const next = (index + HERO_SCENES.length) % HERO_SCENES.length;
-    if (next === activeIndex && kickerEl?.textContent === HERO_SCENES[next].tag) return;
+    if (next === activeIndex && !forceRestart && kickerEl?.textContent === HERO_SCENES[next].tag) return;
     activeIndex = next;
     const scene = HERO_SCENES[activeIndex];
 
     bgLayers.forEach((layer, idx) => layer.classList.toggle('is-active', idx === activeIndex));
-    dots.forEach((dot, idx) => {
+    tabBtns.forEach((btn, idx) => {
       const isAct = idx === activeIndex;
-      dot.classList.toggle('is-active', isAct);
-      dot.setAttribute('aria-selected', String(isAct));
+      btn.classList.remove('is-active');
+      if (isAct) {
+        void btn.getBoundingClientRect();
+        btn.classList.add('is-active');
+      }
+      btn.setAttribute('aria-selected', String(isAct));
     });
 
     if (kickerEl) kickerEl.textContent = scene.tag;
@@ -262,27 +312,33 @@ function initHeroChoreography() {
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      selectScene(activeIndex - 1);
+      selectScene(activeIndex - 1, true);
       restartTimer();
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      selectScene(activeIndex + 1);
+      selectScene(activeIndex + 1, true);
       restartTimer();
     });
   }
 
   if (hero) {
-    hero.addEventListener('mouseenter', () => { paused = true; });
-    hero.addEventListener('mouseleave', () => { paused = false; });
+    hero.addEventListener('mouseenter', () => {
+      paused = true;
+      hero.classList.add('is-paused');
+    });
+    hero.addEventListener('mouseleave', () => {
+      paused = false;
+      hero.classList.remove('is-paused');
+    });
     hero.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
-        selectScene(activeIndex + 1);
+        selectScene(activeIndex + 1, true);
         restartTimer();
       } else if (e.key === 'ArrowLeft') {
-        selectScene(activeIndex - 1);
+        selectScene(activeIndex - 1, true);
         restartTimer();
       }
     });
@@ -292,7 +348,7 @@ function initHeroChoreography() {
     hero.addEventListener('touchend', (e) => {
       const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
       if (Math.abs(dx) > 48) {
-        selectScene(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+        selectScene(dx < 0 ? activeIndex + 1 : activeIndex - 1, true);
         restartTimer();
       }
     }, { passive: true });
@@ -301,7 +357,7 @@ function initHeroChoreography() {
   restartTimer();
 }
 
-/* ---------- 6. CENTERPIECE: Architectural 16-Category Showroom & Smooth Subcategory Reveal (#kategoriler) ---------- */
+/* ---------- 6. CLEAN 16-CATEGORY SHOWROOM & SILKY SUBCATEGORY DRAWER (#kategoriler) ---------- */
 function initCategoryShowcase() {
   const grid = document.getElementById('market-categories-grid');
   const filtersWrap = document.getElementById('cat-group-filters');
@@ -325,7 +381,6 @@ function initCategoryShowcase() {
     return Math.max(1, count);
   }
 
-  // Reusable full-width inline subcategory expansion drawer
   const drawer = createEl('div', 'cat-sub-drawer');
   drawer.id = 'cat-sub-drawer';
   drawer.setAttribute('role', 'region');
@@ -356,16 +411,6 @@ function initCategoryShowcase() {
     card.dataset.group = cat.group;
     card.dataset.catIndex = String(idx);
 
-    const top = createEl('div', 'market-cat-top');
-    const idxWrap = createEl('span', 'market-cat-idx-wrap');
-    idxWrap.append(
-      createEl('span', 'market-cat-idx', cat.index),
-      document.createTextNode(`• ${cat.groupLabel}`)
-    );
-    const badgeText = hasSubs ? `${cat.subcategories.length} Alt Kategori` : 'Doğrudan Mağaza';
-    const badge = createEl('span', 'market-cat-badge', badgeText);
-    top.append(idxWrap, badge);
-
     const media = createEl('div', 'market-cat-media');
     const img = createEl('img');
     img.src = cat.image;
@@ -376,25 +421,19 @@ function initCategoryShowcase() {
     img.decoding = 'async';
     media.appendChild(img);
 
-    const previewText = hasSubs
-      ? cat.subcategories.map((s) => s.name).join(' • ')
-      : cat.summary;
-
     const foot = createEl('div', 'market-cat-foot');
     const footLabel = createEl(
       'span',
       'market-cat-foot-label',
-      hasSubs ? 'Alt Kategorileri Gör' : 'Mağazada İncele'
+      hasSubs ? `${cat.subcategories.length} alt kategori` : 'Mağazada gör'
     );
     const footIcon = createEl('span', 'market-cat-action-icon', hasSubs ? '↓' : '↗');
     footIcon.setAttribute('aria-hidden', 'true');
     foot.append(footLabel, footIcon);
 
     card.append(
-      top,
       media,
       createEl('h3', 'market-cat-title', cat.title),
-      createEl('p', 'market-cat-subs', previewText),
       foot
     );
 
@@ -428,11 +467,12 @@ function initCategoryShowcase() {
 
   function setCardExpandedVisual(idx, expanded) {
     const card = cardEls[idx];
-    if (!card || card.classList.contains('is-direct-link')) return;
+    const cat = MARKET_CATEGORIES[idx];
+    if (!card || !cat || card.classList.contains('is-direct-link')) return;
     card.classList.toggle('is-expanded', expanded);
     card.setAttribute('aria-expanded', String(expanded));
     const lbl = card.querySelector('.market-cat-foot-label');
-    if (lbl) lbl.textContent = expanded ? 'Alt Kategorileri Kapat' : 'Alt Kategorileri Gör';
+    if (lbl) lbl.textContent = expanded ? 'Kapat' : `${cat.subcategories.length} alt kategori`;
   }
 
   function populateDrawer(cat) {
@@ -446,7 +486,7 @@ function initCategoryShowcase() {
     );
 
     const headActions = createEl('div', 'cat-sub-head-actions');
-    const allLink = createShutterButton({
+    const allLink = createActionButton({
       variant: 'vt-btn-brass vt-btn-sm',
       label: `Tüm ${cat.title}`,
       arrow: '↗',
@@ -483,7 +523,7 @@ function initCategoryShowcase() {
       const meta = createEl('div', 'subcat-meta');
       meta.append(
         createEl('span', 'subcat-name', sub.name),
-        createEl('span', 'subcat-subcue', 'Mağazada gör')
+        createEl('span', 'subcat-subcue', 'Mağazada incele')
       );
 
       const arrow = createEl('span', 'subcat-arrow', '↗');
@@ -497,7 +537,7 @@ function initCategoryShowcase() {
     drawerPanel.replaceChildren(head, subGrid);
   }
 
-  function closeDrawer(restoreFocus = false) {
+  function closeDrawer(restoreFocus = false, immediate = false) {
     const prevIdx = expandedIdx;
     if (prevIdx !== null) {
       setCardExpandedVisual(prevIdx, false);
@@ -505,12 +545,22 @@ function initCategoryShowcase() {
     expandedIdx = null;
     drawer.classList.remove('is-open');
 
-    if (closeTimer) window.clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(() => {
-      if (expandedIdx === null) {
-        drawer.hidden = true;
-      }
-    }, REDUCED_MOTION ? 0 : 420);
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+
+    if (immediate || REDUCED_MOTION) {
+      drawer.hidden = true;
+      if (drawer.parentNode) drawer.remove();
+    } else {
+      closeTimer = window.setTimeout(() => {
+        if (expandedIdx === null) {
+          drawer.hidden = true;
+          if (drawer.parentNode) drawer.remove();
+        }
+      }, 400);
+    }
 
     if (restoreFocus && prevIdx !== null && cardEls[prevIdx]) {
       cardEls[prevIdx].focus();
@@ -597,8 +647,8 @@ function initCategoryShowcase() {
           b.setAttribute('aria-selected', String(isAct));
         });
 
-        if (expandedIdx !== null) {
-          closeDrawer(false);
+        if (expandedIdx !== null || drawer.parentNode) {
+          closeDrawer(false, true);
         }
 
         cardEls.forEach((card) => {
@@ -613,9 +663,9 @@ function initCategoryShowcase() {
   }
 }
 
-/* ---------- 7. Reveals & Animated Tabular Counters ---------- */
+/* ---------- 7. Scroll Reveals, Stagger Grids & Tabular Counters ---------- */
 function initObservers() {
-  const reveals = document.querySelectorAll('.reveal');
+  const reveals = document.querySelectorAll('.reveal, .stagger-grid');
   const counters = document.querySelectorAll('.counter');
 
   if (!('IntersectionObserver' in window) || REDUCED_MOTION) {
@@ -630,7 +680,7 @@ function initObservers() {
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.1 });
 
   reveals.forEach((el) => revealObs.observe(el));
 
@@ -642,7 +692,7 @@ function initObservers() {
       const prefix = el.dataset.prefix || '';
       const suffix = el.dataset.suffix || '';
       const start = performance.now();
-      const duration = 1150;
+      const duration = 1100;
 
       function step(now) {
         const p = Math.min(1, (now - start) / duration);
@@ -659,7 +709,7 @@ function initObservers() {
       window.requestAnimationFrame(step);
       obs.unobserve(el);
     });
-  }, { threshold: 0.4 });
+  }, { threshold: 0.35 });
 
   counters.forEach((el) => countObs.observe(el));
 }
@@ -672,7 +722,7 @@ function initPartnerMarquee() {
   track.replaceChildren(...doubled.map((name) => createEl('span', 'partner-word', name)));
 }
 
-/* ---------- 9. 3D Hardware Solutions Grid + Architectural Modal ---------- */
+/* ---------- 9. 3D Hardware Solutions Bento Grid + Modal ---------- */
 function openServiceModal(item, trigger) {
   const imgWrap = createEl('div', item.isProductCutout ? 'vt-modal-img-wrap is-product' : 'vt-modal-img-wrap');
   const img = createEl('img', 'vt-modal-img');
@@ -699,8 +749,8 @@ function openServiceModal(item, trigger) {
   item.brands.forEach((b) => brands.appendChild(createEl('span', 'vt-brand-tag', b)));
 
   const actions = createEl('div', 'vt-modal-actions');
-  const quoteBtn = createShutterButton({
-    variant: 'vt-btn-dark',
+  const quoteBtn = createActionButton({
+    variant: 'vt-btn-primary',
     label: 'Bu Çözüm İçin Teklif Al',
     arrow: '→'
   });
@@ -709,7 +759,7 @@ function openServiceModal(item, trigger) {
     prefillQuoteAndScroll(item.serviceCode, `${item.title} için mühendislik keşfi ve fiyat teklifi talep ediyorum.`);
   });
 
-  const waBtn = createShutterButton({
+  const waBtn = createActionButton({
     variant: 'vt-btn-ghost-light',
     label: 'WhatsApp ile Danış',
     arrow: '↗',
@@ -721,7 +771,7 @@ function openServiceModal(item, trigger) {
   actions.append(quoteBtn, waBtn);
 
   modalCtrl.open({
-    category: `${item.code} • ${item.categoryLabel}`,
+    category: item.categoryLabel,
     title: item.title,
     contentNodes: [imgWrap, desc, specs, brands, actions],
     trigger
@@ -738,17 +788,14 @@ function initHardwareGrid() {
     cell.dataset.category = item.category;
 
     const top = createEl('div', 'hardware-cell-top');
-    top.append(
-      createEl('span', 'hardware-code', item.code),
-      createEl('span', 'hardware-cat', item.categoryLabel)
-    );
+    top.appendChild(createEl('span', 'hardware-cat', item.categoryLabel));
 
     const stage = createEl('div', 'hardware-3d-stage');
     const img3d = createEl('img', 'hardware-3d-img');
     img3d.src = item.icon3d;
     img3d.alt = item.title;
-    img3d.width = 158;
-    img3d.height = 158;
+    img3d.width = 146;
+    img3d.height = 146;
     img3d.loading = 'lazy';
     img3d.decoding = 'async';
     stage.appendChild(img3d);
@@ -776,7 +823,7 @@ function initHardwareGrid() {
   grid.replaceChildren(...cells);
 
   if (filterWrap) {
-    const tabs = Array.from(filterWrap.querySelectorAll('.tab-underline-btn'));
+    const tabs = Array.from(filterWrap.querySelectorAll('.pill-tab-btn'));
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const selected = tab.dataset.filter || 'all';
@@ -793,7 +840,7 @@ function initHardwareGrid() {
   }
 }
 
-/* ---------- 10. Precision Solar Configurator ---------- */
+/* ---------- 10. Interactive Solar Configurator ---------- */
 function initCalculator() {
   const appWrap = document.getElementById('calc-app-buttons');
   const rangeEl = document.getElementById('calc-demand-range');
@@ -831,7 +878,7 @@ function initCalculator() {
     villa: {
       label: 'Villa / Konut Hibrit Paketi',
       serviceCode: 'villa-ges',
-      sliderTitle: '02 / Aylık Elektrik Faturanız',
+      sliderTitle: 'Aylık Elektrik Faturanız',
       min: 1500, max: 45000, step: 500, defaultVal: 6500,
       unit: '₺ / Ay', marks: ['1.500 ₺', '22.500 ₺', '45.000 ₺+'],
       tariff: 4.95
@@ -839,7 +886,7 @@ function initCalculator() {
     bagevi: {
       label: 'Bağ Evi & Tiny House Off-Grid Paketi',
       serviceCode: 'bag-evi-offgrid',
-      sliderTitle: '02 / Günlük Enerji İhtiyacınız',
+      sliderTitle: 'Günlük Enerji İhtiyacınız',
       min: 3, max: 30, step: 1, defaultVal: 10,
       unit: 'kWh / Gün', marks: ['3 kWh', '15 kWh', '30 kWh'],
       tariff: 6.2
@@ -847,7 +894,7 @@ function initCalculator() {
     karavan: {
       label: 'Karavan & Marin LiFePO4 Güç Paketi',
       serviceCode: 'karavan-marin',
-      sliderTitle: '02 / Günlük Mobil Enerji Tüketimi',
+      sliderTitle: 'Günlük Mobil Enerji Tüketimi',
       min: 1.5, max: 12, step: 0.5, defaultVal: 4,
       unit: 'kWh / Gün', marks: ['1,5 kWh', '6 kWh', '12 kWh'],
       tariff: 7.5
@@ -855,7 +902,7 @@ function initCalculator() {
     sulama: {
       label: 'Tarımsal Solar Sulama Pompa Sistemi',
       serviceCode: 'tarimsal-sulama',
-      sliderTitle: '02 / Dalgıç / Santrifüj Pompa Gücü',
+      sliderTitle: 'Dalgıç / Santrifüj Pompa Gücü',
       min: 2, max: 75, step: 1, defaultVal: 15,
       unit: 'HP Pompa', marks: ['2 HP', '35 HP', '75 HP+'],
       tariff: 5.8
@@ -863,7 +910,7 @@ function initCalculator() {
     ticari: {
       label: 'Ticari İşletme & Fabrika Çatı GES',
       serviceCode: 'ticari-fabrika',
-      sliderTitle: '02 / Aylık İşletme Elektrik Faturası',
+      sliderTitle: 'Aylık İşletme Elektrik Faturası',
       min: 15000, max: 350000, step: 5000, defaultVal: 65000,
       unit: '₺ / Ay', marks: ['15.000 ₺', '180.000 ₺', '350.000 ₺+'],
       tariff: 5.3
@@ -871,7 +918,7 @@ function initCalculator() {
     ev: {
       label: 'Çatı GES + Akıllı EV Araç Şarj Paketi',
       serviceCode: 'ev-sarj',
-      sliderTitle: '02 / Aylık Ev + Araç Şarj Faturası',
+      sliderTitle: 'Aylık Ev + Araç Şarj Faturası',
       min: 3000, max: 35000, step: 500, defaultVal: 9500,
       unit: '₺ / Ay', marks: ['3.000 ₺', '18.000 ₺', '35.000 ₺+'],
       tariff: 5.1
@@ -1026,7 +1073,7 @@ function initBatteryCompare() {
   }
 
   const tabs = BATTERY_COMPARE_TABS.map((item, idx) => {
-    const btn = createEl('button', idx === 0 ? 'tab-underline-btn is-active' : 'tab-underline-btn', item.label);
+    const btn = createEl('button', idx === 0 ? 'pill-tab-btn is-active' : 'pill-tab-btn', item.label);
     btn.type = 'button';
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', String(idx === 0));
@@ -1045,7 +1092,7 @@ function initBatteryCompare() {
   render(0);
 }
 
-/* ---------- 12. Editorial Reference Projects Gallery ---------- */
+/* ---------- 12. Reference Projects Gallery ---------- */
 function openProjectModal(project, trigger) {
   const imgWrap = createEl('div', 'vt-modal-img-wrap');
   const img = createEl('img', 'vt-modal-img');
@@ -1074,8 +1121,8 @@ function openProjectModal(project, trigger) {
   project.highlights.forEach((h) => tags.appendChild(createEl('span', 'vt-brand-tag', h)));
 
   const actions = createEl('div', 'vt-modal-actions');
-  const cta = createShutterButton({
-    variant: 'vt-btn-dark',
+  const cta = createActionButton({
+    variant: 'vt-btn-primary',
     label: 'Benzer Proje İçin Teklif İste',
     arrow: '→'
   });
@@ -1112,9 +1159,11 @@ function initProjectsGallery() {
     img.height = project.imageHeight;
     img.loading = 'lazy';
     img.decoding = 'async';
-    photoBtn.appendChild(img);
+    const badge = createEl('span', 'project-photo-badge', `${project.city} • ${project.capacity}`);
+    photoBtn.append(img, badge);
     photoBtn.addEventListener('click', () => openProjectModal(project, photoBtn));
 
+    const body = createEl('div', 'project-body');
     const footerLine = createEl('div', 'project-footer-line');
     const detailBtn = createEl('button', 'vt-link-arrow');
     detailBtn.type = 'button';
@@ -1129,21 +1178,20 @@ function initProjectsGallery() {
       detailBtn
     );
 
-    card.append(
-      photoBtn,
-      createEl('div', 'project-meta-mono', `${project.city} — ${project.capacity}`),
+    body.append(
       createEl('h3', 'project-title', project.title),
       createEl('p', 'project-summary', project.summary),
       footerLine
     );
 
+    card.append(photoBtn, body);
     return card;
   });
 
   grid.replaceChildren(...items);
 
   if (filterWrap) {
-    const tabs = Array.from(filterWrap.querySelectorAll('.tab-underline-btn'));
+    const tabs = Array.from(filterWrap.querySelectorAll('.pill-tab-btn'));
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const selected = tab.dataset.projectFilter || 'all';
@@ -1160,7 +1208,7 @@ function initProjectsGallery() {
   }
 }
 
-/* ---------- 13. Minimal Hairline FAQ ---------- */
+/* ---------- 13. Minimal FAQ Accordion ---------- */
 function initFaq() {
   const list = document.getElementById('faq-list');
   if (!list) return;
@@ -1200,7 +1248,7 @@ function initFaq() {
   list.replaceChildren(...nodes);
 }
 
-/* ---------- 14. Blog Preview & Article Reader Modal ---------- */
+/* ---------- 14. Blog Preview & Reader Modal ---------- */
 function openArticleModal(article, trigger) {
   const imgWrap = createEl('div', 'vt-modal-img-wrap');
   const img = createEl('img', 'vt-modal-img');
@@ -1219,8 +1267,8 @@ function openArticleModal(article, trigger) {
   });
 
   const actions = createEl('div', 'vt-modal-actions');
-  const quoteBtn = createShutterButton({
-    variant: 'vt-btn-dark',
+  const quoteBtn = createActionButton({
+    variant: 'vt-btn-primary',
     label: 'Bu Konuda Teklif Al',
     arrow: '→'
   });
@@ -1228,7 +1276,7 @@ function openArticleModal(article, trigger) {
     modalCtrl.close();
     prefillQuoteAndScroll('villa-ges', `"${article.title}" rehberiniz hakkında bilgi ve teklif talep ediyorum.`);
   });
-  const blogBtn = createShutterButton({
+  const blogBtn = createActionButton({
     variant: 'vt-btn-ghost-light',
     label: 'Tüm Bilgi Merkezi',
     arrow: '↗',
@@ -1263,6 +1311,7 @@ function initBlogPreview() {
     img.decoding = 'async';
     media.appendChild(img);
 
+    const body = createEl('div', 'blog-body');
     const meta = createEl('div', 'blog-meta');
     meta.append(
       createEl('span', 'blog-cat', article.category),
@@ -1277,14 +1326,14 @@ function initBlogPreview() {
     );
     readBtn.addEventListener('click', () => openArticleModal(article, readBtn));
 
-    card.append(
-      media,
+    body.append(
       meta,
       createEl('h3', 'blog-card-title', article.title),
       createEl('p', 'blog-excerpt', article.excerpt),
       readBtn
     );
 
+    card.append(media, body);
     return card;
   });
 

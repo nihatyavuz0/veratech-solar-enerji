@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bilgi Merkezi &amp; Mühendislik Rehberleri | VeraTech Solar Enerji</title>
   <meta name="description" content="LiFePO4 lityum batarya rehberi, bağ evi off-grid güneş enerjisi hesabı, tarımsal solar sulama, rüzgar hibrit sistemler ve ticari çatı GES analizleri.">
-  <meta name="theme-color" content="#090b0f">
+  <meta name="theme-color" content="#0b5cad">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=9">
-  <link rel="stylesheet" href="css/main.css?v=9">
-  <link rel="stylesheet" href="css/pages.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=11">
+  <link rel="stylesheet" href="css/main.css?v=11">
+  <link rel="stylesheet" href="css/pages.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#blog-icerik">Ana içeriğe geç</a>
@@ -27,7 +27,7 @@
 
       <nav aria-label="Ana menü">
         <ul class="nav-links">
-          <li><a class="nav-link" href="index.html#kategoriler">Kategoriler</a></li>
+          <li><a class="nav-link" href="index.html#kategoriler">Ürünler</a></li>
           <li><a class="nav-link" href="index.html#cozumler">Sistemler</a></li>
           <li><a class="nav-link" href="index.html#hesaplayici">Hesaplayıcı</a></li>
           <li><a class="nav-link" href="index.html#projeler">Projeler</a></li>
@@ -44,29 +44,30 @@
         </a>
         <button id="menu-open-btn" class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="mobile-drawer" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M3 7h18M3 12h18M3 17h18"/>
+            <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobil navigasyon" aria-hidden="true">
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true" hidden></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobil navigasyon" aria-hidden="true" hidden>
     <div class="drawer-header">
-      <img class="drawer-logo" src="assets/brand/veratech-logo-dark.png" alt="VeraTech Solar Enerji" width="480" height="145" decoding="async">
+      <img class="drawer-logo" src="assets/brand/veratech-logo-horizontal.png" alt="VeraTech Solar Enerji" width="480" height="145" decoding="async">
       <button id="menu-close-btn" class="drawer-close" type="button" aria-label="Menüyü kapat">×</button>
     </div>
     <ul class="drawer-nav">
-      <li><a href="index.html"><span>Ana Sayfa</span><span class="mono">01</span></a></li>
-      <li><a href="index.html#kategoriler"><span>Ürün Kategorileri</span><span class="mono">02</span></a></li>
-      <li><a href="index.html#cozumler"><span>3D Sistem &amp; Ürünler</span><span class="mono">03</span></a></li>
-      <li><a href="index.html#hesaplayici"><span>Sistem Hesaplayıcı</span><span class="mono">04</span></a></li>
-      <li><a href="blog.html"><span>Bilgi Merkezi</span><span class="mono">05</span></a></li>
-      <li><a href="index.html#iletisim"><span>İletişim &amp; Teklif</span><span class="mono">06</span></a></li>
+      <li><a class="drawer-store-link" href="https://www.toptansolarmarket.com/" target="_blank" rel="noopener noreferrer"><span>Online Satış Mağazası</span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="index.html"><span>Ana Sayfa</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="index.html#kategoriler"><span>Ürün Kategorileri</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="index.html#cozumler"><span>Mühendislik Sistemleri</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="index.html#hesaplayici"><span>Sistem Hesaplayıcı</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="blog.html"><span>Bilgi Merkezi</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="index.html#iletisim"><span>İletişim &amp; Teklif</span><span aria-hidden="true">→</span></a></li>
     </ul>
     <div class="drawer-footer">
-      <a class="vt-btn vt-btn-brass vt-btn-full" href="index.html#iletisim">
+      <a class="vt-btn vt-btn-primary vt-btn-full" href="index.html#iletisim">
         <span class="vt-btn-label">Ücretsiz Keşif Planla</span>
         <span class="vt-btn-arrow" aria-hidden="true">→</span>
       </a>
@@ -86,10 +87,10 @@
       </div>
     </section>
 
-    <section class="section section-stone">
+    <section class="section section-mist">
       <div class="container">
         <div class="blog-toolbar">
-          <div id="blog-category-filters" class="tabs-underline" role="tablist" aria-label="Yazı kategorileri"></div>
+          <div id="blog-category-filters" class="pill-tabs" role="tablist" aria-label="Yazı kategorileri"></div>
           <div class="blog-search-wrap">
             <label class="sr-only" for="blog-search">Makalelerde ara</label>
             <input id="blog-search" class="blog-search-input" type="search" maxlength="80" placeholder="Konu veya anahtar kelime ara...">
@@ -105,7 +106,7 @@
     <div class="container">
       <div class="footer-bottom">
         <div class="footer-bottom-inner">
-          <span>© 2026 VERATECH SOLAR ENERJİ • BURSA / NİLÜFER • 0542 611 47 25</span>
+          <span>© 2026 VeraTech Solar Enerji • Bursa / Nilüfer • 0542 611 47 25</span>
           <a class="social-text-link" href="index.html">← Ana Sayfaya Dön</a>
         </div>
       </div>
@@ -126,6 +127,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/blog.js?v=4"></script>
+  <script type="module" src="js/blog.js?v=11"></script>
 </body>
 </html>
