@@ -13,7 +13,7 @@ import {
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=13';
+} from './data.js?v=14';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -187,6 +187,7 @@ const modalCtrl = (() => {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
+    if (bodyEl) bodyEl.replaceChildren();
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
@@ -1092,25 +1093,55 @@ function initBatteryCompare() {
   render(0);
 }
 
-/* ---------- 12. Reference Projects Gallery ---------- */
+/* ---------- 12. Real Field Installations & Reels Video Showcase ---------- */
 function openProjectModal(project, trigger) {
-  const imgWrap = createEl('div', 'vt-modal-img-wrap');
-  const img = createEl('img', 'vt-modal-img');
-  img.src = project.image;
-  img.alt = project.title;
-  img.width = project.imageWidth;
-  img.height = project.imageHeight;
-  img.decoding = 'async';
-  imgWrap.appendChild(img);
+  const mediaNodes = [];
+
+  if (project.youtubeId) {
+    const stage = createEl('div', 'vt-modal-video-stage');
+    const iframe = document.createElement('iframe');
+    iframe.className = 'vt-modal-iframe';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${project.youtubeId}?rel=0`;
+    iframe.title = `${project.title} — VeraTech Solar Enerji Montaj Videosu`;
+    iframe.loading = 'lazy';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    stage.appendChild(iframe);
+    mediaNodes.push(stage);
+  } else {
+    const reelLink = createEl('a', 'vt-modal-reel-stage');
+    reelLink.href = project.reelUrl;
+    reelLink.target = '_blank';
+    reelLink.rel = 'noopener noreferrer';
+    reelLink.setAttribute('aria-label', `${project.title} videosunu ${project.platform} üzerinde izle`);
+
+    const img = createEl('img', 'vt-modal-reel-img');
+    img.src = project.image;
+    img.alt = project.title;
+    img.width = project.imageWidth;
+    img.height = project.imageHeight;
+    img.decoding = 'async';
+
+    const overlay = createEl('div', 'vt-modal-reel-overlay');
+    const playPill = createEl('span', 'vt-modal-reel-pill');
+    playPill.append(
+      createEl('span', '', '▶'),
+      createEl('span', '', `${project.platform} Videosunu İzle ↗`)
+    );
+    overlay.appendChild(playPill);
+    reelLink.append(img, overlay);
+    mediaNodes.push(reelLink);
+  }
 
   const summary = createEl('p', 'hardware-summary', project.summary);
 
   const specs = createEl('div', 'vt-modal-specs');
   [
     ['Konum', project.city],
-    ['Kurulu Sistem', project.capacity],
-    ['Yıllık Üretim', project.annualProduction],
-    ['Performans', project.savings]
+    ['Kurulu Güç / Sistem', project.capacity],
+    ['Kullanılan Ekipman', project.equipment],
+    ['Video Kaynağı', project.platform]
   ].forEach(([k, v]) => {
     const row = createEl('div', 'vt-spec-row');
     row.append(createEl('span', 'vt-spec-key', k), createEl('span', 'vt-spec-val', v));
@@ -1123,19 +1154,42 @@ function openProjectModal(project, trigger) {
   const actions = createEl('div', 'vt-modal-actions');
   const cta = createActionButton({
     variant: 'vt-btn-primary',
-    label: 'Benzer Proje İçin Teklif İste',
+    label: 'Benzer Kurulum İçin Teklif Al',
     arrow: '→'
   });
   cta.addEventListener('click', () => {
     modalCtrl.close();
-    prefillQuoteAndScroll('villa-ges', `${project.title} (${project.capacity}) projesine benzer bir kurulum için keşif talep ediyorum.`);
+    prefillQuoteAndScroll(project.serviceCode || 'villa-ges', `${project.title} (${project.capacity}) projesine benzer bir kurulum için ücretsiz keşif talep ediyorum.`);
   });
-  actions.appendChild(cta);
+
+  const primarySocial = createActionButton({
+    variant: 'vt-btn-brass',
+    label: `${project.platform}’de Aç`,
+    arrow: '↗',
+    tag: 'a',
+    href: project.reelUrl,
+    external: true
+  });
+
+  actions.append(cta, primarySocial);
+
+  if (project.secondaryReelUrl && project.secondaryPlatform) {
+    actions.appendChild(
+      createActionButton({
+        variant: 'vt-btn-ghost-light',
+        label: project.secondaryPlatform,
+        arrow: '↗',
+        tag: 'a',
+        href: project.secondaryReelUrl,
+        external: true
+      })
+    );
+  }
 
   modalCtrl.open({
     category: `${project.city} • ${project.categoryLabel}`,
     title: project.title,
-    contentNodes: [imgWrap, summary, specs, tags, actions],
+    contentNodes: [...mediaNodes, summary, specs, tags, actions],
     trigger
   });
 }
@@ -1151,7 +1205,8 @@ function initProjectsGallery() {
 
     const photoBtn = createEl('button', 'project-photo-btn');
     photoBtn.type = 'button';
-    photoBtn.setAttribute('aria-label', `${project.title} proje detayını aç`);
+    photoBtn.setAttribute('aria-label', `${project.title} montaj videosunu ve detayını aç`);
+
     const img = createEl('img', 'project-photo');
     img.src = project.image;
     img.alt = project.title;
@@ -1159,24 +1214,33 @@ function initProjectsGallery() {
     img.height = project.imageHeight;
     img.loading = 'lazy';
     img.decoding = 'async';
+
+    const platformBadge = createEl('span', 'project-platform-badge', project.platform);
+    const playCircle = createEl('span', 'project-play-btn', '▶');
+    playCircle.setAttribute('aria-hidden', 'true');
     const badge = createEl('span', 'project-photo-badge', `${project.city} • ${project.capacity}`);
-    photoBtn.append(img, badge);
+
+    photoBtn.append(img, platformBadge, playCircle, badge);
     photoBtn.addEventListener('click', () => openProjectModal(project, photoBtn));
 
     const body = createEl('div', 'project-body');
     const footerLine = createEl('div', 'project-footer-line');
-    const detailBtn = createEl('button', 'vt-link-arrow');
-    detailBtn.type = 'button';
-    detailBtn.append(
-      createEl('span', '', 'İncele'),
-      createEl('span', 'vt-link-arrow-icon', '→')
-    );
-    detailBtn.addEventListener('click', () => openProjectModal(project, detailBtn));
 
-    footerLine.append(
-      createEl('span', '', `${project.annualProduction} • ${project.savings}`),
-      detailBtn
+    const watchBtn = createEl('button', 'vt-link-arrow');
+    watchBtn.type = 'button';
+    watchBtn.append(
+      createEl('span', '', project.youtubeId ? 'Videoyu İzle' : 'Detay & Reel'),
+      createEl('span', 'vt-link-arrow-icon', '▶')
     );
+    watchBtn.addEventListener('click', () => openProjectModal(project, watchBtn));
+
+    const extLink = createEl('a', 'project-reel-link');
+    extLink.href = project.reelUrl;
+    extLink.target = '_blank';
+    extLink.rel = 'noopener noreferrer';
+    extLink.textContent = `${project.platformShort} ↗`;
+
+    footerLine.append(watchBtn, extLink);
 
     body.append(
       createEl('h3', 'project-title', project.title),
