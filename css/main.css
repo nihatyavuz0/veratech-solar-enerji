@@ -652,6 +652,10 @@ a {
   transform: scale(1);
 }
 
+.hero-bg-layer[data-hero-bg="1"] .hero-bg-img {
+  object-position: 62% center;
+}
+
 .hero-vignette {
   position: absolute;
   inset: 0;
@@ -2918,6 +2922,9 @@ a.contact-row-val:hover {
   .hero {
     min-height: 580px;
     padding-bottom: 4.25rem;
+  }
+  .hero-bg-layer[data-hero-bg="1"] .hero-bg-img {
+    object-position: 66% center;
   }
   .hero-dock {
     flex-direction: column;

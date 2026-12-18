@@ -45,8 +45,8 @@ export const HERO_SCENES = [
     titleAccent: 'LiFePO4 lityum',
     titleLine2: 'depolama çağı.',
     lead: 'Klasik jel aküleri geride bırakan 3 kat hızlı şarj, %95 kullanılabilir kapasite ve 10 ms kesintisiz UPS geçişli duvar tipi lityum sistemler.',
-    bg: 'assets/images/hero-lithium-storage.jpg',
-    bgAlt: 'Modern teknik odada kurulu LiFePO4 batarya ve hibrit inverter',
+    bg: 'assets/images/hero-lithium-storage-v2.jpg',
+    bgAlt: 'Exelon ve TommaTech duvar tipi LiFePO4 lityum batarya ve hibrit inverter kurulumu',
     object3d: 'assets/3d/hero-lifepo4-3d.png',
     objectAlt: '3D Exelon ve TommaTech LiFePO4 lityum batarya üniteleri',
     specCode: '51.2V LiFePO4 · 6.000+ Döngü · Akıllı BMS'
@@ -861,9 +861,9 @@ export const BLOG_ARTICLES = [
     readTime: '5 dk okuma',
     title: 'LiFePO4 Lityum Akü mü, Jel Akü mü? 6.000 Döngü Gerçeği',
     excerpt: 'Güneş enerjisi sistemlerinde en sık yapılan hata ilk alış fiyatına odaklanmaktır. 10 yıllık toplam maliyette LiFePO4 bataryaların neden açık ara kazandığını verilerle inceledik.',
-    image: 'assets/images/hero-lithium-storage.jpg',
-    imageWidth: 1200,
-    imageHeight: 675,
+    image: 'assets/images/hero-lithium-storage-v2.jpg',
+    imageWidth: 1024,
+    imageHeight: 576,
     sections: [
       {
         heading: 'Neden Akü Seçimi Solar Sistemin Kalbidir?',
