@@ -6,54 +6,54 @@
    ========================================================================== */
 
 :root {
-  /* Luminous Daylight Grounds */
-  --bg-white: #ffffff;
-  --bg-mist: #f6f8fb;
-  --bg-subtle: #eef2f7;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --bg-glass-dark: rgba(11, 18, 32, 0.56);
+  /* Calm, Soft Daylight Grounds (Low-Glare, Easy on Eyes) */
+  --bg-white: #fcfcfd;
+  --bg-mist: #f5f7fa;
+  --bg-subtle: #ebeff5;
+  --bg-glass: rgba(252, 252, 253, 0.88);
+  --bg-glass-dark: rgba(30, 43, 60, 0.5);
 
-  /* Deep Midnight Navy (Restrained High-Contrast Accents) */
-  --navy-950: #09111f;
-  --navy-900: #0f1b2e;
-  --navy-800: #172740;
-  --navy-700: #223656;
+  /* Softened Nordic Slate-Navy (Calm Dark Accents, Zero Harsh Glare) */
+  --navy-950: #1e2b3c;
+  --navy-900: #253447;
+  --navy-800: #2f4259;
+  --navy-700: #3c536e;
 
-  /* Crisp Slate Ink Hierarchy */
-  --ink-1: #0f172a;
-  --ink-2: #475569;
-  --ink-3: #64748b;
+  /* Balanced Soft Slate Ink Hierarchy */
+  --ink-1: #1e293b;
+  --ink-2: #52627a;
+  --ink-3: #6c7b91;
   --ink-4: #94a3b8;
-  --ink-inv-1: #f8fafc;
-  --ink-inv-2: #cbd5e1;
-  --ink-inv-3: #94a3b8;
+  --ink-inv-1: #f4f7fb;
+  --ink-inv-2: #cbd6e4;
+  --ink-inv-3: #9eb0c6;
 
-  /* Brand Identity Accents (Derived Directly from Official VeraTech Logo) */
-  --blue-50: #eff6ff;
-  --blue-100: #dbeafe;
-  --blue-400: #3b82f6;
-  --blue-500: #0b5cad;
-  --blue-600: #08488a;
-  --blue-700: #06386d;
+  /* Brand Identity Accents (Muted & Eye-Friendly) */
+  --blue-50: #eff5fc;
+  --blue-100: #dceafa;
+  --blue-400: #4c88cc;
+  --blue-500: #1b63ab;
+  --blue-600: #144f8c;
+  --blue-700: #103e70;
 
-  --solar-50: #fefce8;
-  --solar-100: #fef3c7;
-  --solar-400: #f4be37;
-  --solar-500: #e5a419;
-  --solar-600: #c2850c;
+  --solar-50: #fdfaf0;
+  --solar-100: #faf0cf;
+  --solar-400: #e8b948;
+  --solar-500: #d9a630;
+  --solar-600: #b38319;
 
-  --emerald-500: #10b981;
-  --emerald-600: #059669;
+  --emerald-500: #15a576;
+  --emerald-600: #0f8a62;
   --danger-600: #dc2626;
   --danger-50: #fef2f2;
   --success-50: #ecfdf5;
 
   /* Subtle Structural Hairlines */
-  --border-light: rgba(15, 23, 42, 0.08);
-  --border-med: rgba(15, 23, 42, 0.14);
-  --border-strong: rgba(15, 23, 42, 0.22);
-  --border-dark: rgba(248, 250, 252, 0.12);
-  --border-dark-strong: rgba(248, 250, 252, 0.24);
+  --border-light: rgba(30, 41, 59, 0.075);
+  --border-med: rgba(30, 41, 59, 0.13);
+  --border-strong: rgba(30, 41, 59, 0.2);
+  --border-dark: rgba(244, 247, 251, 0.11);
+  --border-dark-strong: rgba(244, 247, 251, 0.22);
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -62,36 +62,36 @@
   /* Fluid Modern Type Scale */
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-lg: 1.125rem;
-  --fs-xl: 1.25rem;
-  --fs-2xl: clamp(1.45rem, 1.15rem + 1vw, 1.85rem);
-  --fs-3xl: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
-  --fs-hero: clamp(2.35rem, 1.65rem + 2.8vw, 4.15rem);
+  --fs-base: 0.97rem;
+  --fs-lg: 1.1rem;
+  --fs-xl: 1.22rem;
+  --fs-2xl: clamp(1.38rem, 1.1rem + 0.9vw, 1.75rem);
+  --fs-3xl: clamp(1.7rem, 1.25rem + 1.5vw, 2.45rem);
+  --fs-hero: clamp(2.25rem, 1.6rem + 2.6vw, 3.95rem);
 
-  /* Spacious Breathing Layout */
-  --container-max: 1280px;
+  /* Balanced, Uncluttered Section Rhythm */
+  --container-max: 1240px;
   --gutter: clamp(1rem, 3vw, 2rem);
-  --section-py: clamp(4.5rem, 7vw, 6.75rem);
-  --header-h: 80px;
-  --header-h-scrolled: 68px;
+  --section-py: clamp(3.25rem, 5.2vw, 4.75rem);
+  --header-h: 76px;
+  --header-h-scrolled: 64px;
 
   /* Soft Modern Radii */
   --r-xs: 8px;
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 28px;
+  --r-sm: 11px;
+  --r-md: 15px;
+  --r-lg: 20px;
+  --r-xl: 24px;
   --r-pill: 999px;
 
-  /* Velvety Layered Elevations */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 24px 56px -16px rgba(15, 23, 42, 0.18), 0 8px 20px -8px rgba(15, 23, 42, 0.08);
-  --shadow-blue: 0 12px 28px -8px rgba(11, 92, 173, 0.36);
-  --shadow-solar: 0 12px 28px -8px rgba(244, 190, 55, 0.42);
-  --shadow-modal: 0 36px 80px -20px rgba(9, 17, 31, 0.38);
+  /* Gentle Diffused Elevations */
+  --shadow-xs: 0 1px 2px rgba(30, 41, 59, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(30, 41, 59, 0.05), 0 1px 3px rgba(30, 41, 59, 0.03);
+  --shadow-md: 0 10px 26px -12px rgba(30, 41, 59, 0.1), 0 3px 10px -4px rgba(30, 41, 59, 0.04);
+  --shadow-lg: 0 18px 42px -16px rgba(30, 41, 59, 0.14), 0 6px 16px -8px rgba(30, 41, 59, 0.06);
+  --shadow-blue: 0 10px 22px -8px rgba(27, 99, 171, 0.28);
+  --shadow-solar: 0 10px 22px -8px rgba(232, 185, 72, 0.34);
+  --shadow-modal: 0 28px 64px -20px rgba(30, 43, 60, 0.3);
 
   /* Silky GPU-Only Motion Curves */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

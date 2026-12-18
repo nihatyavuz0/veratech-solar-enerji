@@ -563,7 +563,7 @@ export const SERVICES_CATALOG = [
     serviceCode: 'villa-ges',
     title: 'Villa, İşletme & Fabrika GES Kurulumu',
     summary: '5 kWp villadan 2 MWp endüstriyel çatıya kadar statik hesaplı, yüksek verimli anahtar teslim güneş enerjisi santralleri.',
-    icon3d: 'assets/3d/solar-home-3d.png',
+    icon3d: 'assets/3d/solar-villa-3d.png',
     image: 'assets/images/hero-villa-ges.jpg',
     imageWidth: 1200,
     imageHeight: 675,
@@ -1266,7 +1266,7 @@ export const BLOG_ARTICLES = [
     readTime: '5 dk okuma',
     title: 'LiFePO4 Lityum Akü mü, Jel Akü mü? 6.000 Döngü Gerçeği',
     excerpt: 'Güneş enerjisi sistemlerinde en sık yapılan hata ilk alış fiyatına odaklanmaktır. 10 yıllık toplam maliyette LiFePO4 bataryaların neden açık ara kazandığını verilerle inceledik.',
-    image: 'assets/images/hero-lithium-storage-v2.jpg',
+    image: 'assets/images/hero-lithium-storage-v3.jpg',
     imageWidth: 1024,
     imageHeight: 576,
     sections: [
