@@ -14,7 +14,7 @@ import {
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=20';
+} from './data.js?v=23';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -239,7 +239,6 @@ function initHeroChoreography() {
   const nextBtn = document.getElementById('hero-next');
   const bgLayers = Array.from(document.querySelectorAll('[data-hero-bg]'));
   const copyWrap = document.querySelector('.hero-copy');
-  const kickerEl = document.getElementById('hero-kicker');
   const t1El = document.getElementById('hero-t1');
   const taEl = document.getElementById('hero-ta');
   const t2El = document.getElementById('hero-t2');
@@ -248,6 +247,7 @@ function initHeroChoreography() {
 
   if (bgLayers.length === 0) return;
 
+  const SLIDE_INTERVAL_MS = 4000;
   let activeIndex = 0;
   let autoTimer = null;
   let paused = false;
@@ -276,7 +276,7 @@ function initHeroChoreography() {
 
   function selectScene(index, forceRestart = false) {
     const next = (index + HERO_SCENES.length) % HERO_SCENES.length;
-    if (next === activeIndex && !forceRestart && kickerEl?.textContent === HERO_SCENES[next].tag) return;
+    if (next === activeIndex && !forceRestart) return;
     activeIndex = next;
     const scene = HERO_SCENES[activeIndex];
 
@@ -291,7 +291,6 @@ function initHeroChoreography() {
       btn.setAttribute('aria-selected', String(isAct));
     });
 
-    if (kickerEl) kickerEl.textContent = scene.tag;
     if (t1El) t1El.textContent = `${scene.titleLine1} `;
     if (taEl) taEl.textContent = `${scene.titleAccent} `;
     if (t2El) t2El.textContent = scene.titleLine2;
@@ -309,7 +308,7 @@ function initHeroChoreography() {
     if (REDUCED_MOTION) return;
     autoTimer = window.setInterval(() => {
       if (!paused) selectScene(activeIndex + 1);
-    }, 6400);
+    }, SLIDE_INTERVAL_MS);
   }
 
   if (prevBtn) {
@@ -792,15 +791,29 @@ function initHardwareGrid() {
     const top = createEl('div', 'hardware-cell-top');
     top.appendChild(createEl('span', 'hardware-cat', item.categoryLabel));
 
-    const stage = createEl('div', 'hardware-3d-stage');
-    const img3d = createEl('img', 'hardware-3d-img');
+    const stage = createEl('div', item.icon3dSecondary ? 'hardware-3d-stage is-duo' : 'hardware-3d-stage');
+    const primaryClass = item.icon3dSecondary
+      ? 'hardware-3d-img hardware-3d-img-duo'
+      : (item.icon3dWide ? 'hardware-3d-img is-wide' : 'hardware-3d-img');
+    const img3d = createEl('img', primaryClass);
     img3d.src = item.icon3d;
     img3d.alt = item.title;
-    img3d.width = 146;
-    img3d.height = 146;
+    img3d.width = item.icon3dWide ? 200 : 120;
+    img3d.height = 110;
     img3d.loading = 'lazy';
     img3d.decoding = 'async';
     stage.appendChild(img3d);
+
+    if (item.icon3dSecondary) {
+      const imgSecond = createEl('img', 'hardware-3d-img hardware-3d-img-duo');
+      imgSecond.src = item.icon3dSecondary;
+      imgSecond.alt = item.icon3dSecondaryAlt || item.title;
+      imgSecond.width = 128;
+      imgSecond.height = 96;
+      imgSecond.loading = 'lazy';
+      imgSecond.decoding = 'async';
+      stage.appendChild(imgSecond);
+    }
 
     const detailBtn = createEl('button', 'vt-link-arrow');
     detailBtn.type = 'button';
