@@ -809,7 +809,7 @@ a {
 }
 
 .hero-tab-btn.is-active .hero-tab-fill {
-  animation: vt-hero-progress 4s linear forwards;
+  animation: vt-hero-progress 3s linear forwards;
 }
 
 .hero.is-paused .hero-tab-btn.is-active .hero-tab-fill {

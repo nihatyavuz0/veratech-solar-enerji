@@ -247,7 +247,7 @@ function initHeroChoreography() {
 
   if (bgLayers.length === 0) return;
 
-  const SLIDE_INTERVAL_MS = 4000;
+  const SLIDE_INTERVAL_MS = 3000;
   let activeIndex = 0;
   let autoTimer = null;
   let paused = false;
