@@ -58,13 +58,21 @@ function initDrawer() {
     if (open) {
       drawer.hidden = false;
       backdrop.hidden = false;
+      drawer.removeAttribute('hidden');
+      backdrop.removeAttribute('hidden');
       void drawer.offsetWidth;
-      drawer.classList.add('is-open');
-      backdrop.classList.add('is-open');
+      window.requestAnimationFrame(() => {
+        drawer.classList.add('is-open');
+        backdrop.classList.add('is-open');
+      });
       drawer.setAttribute('aria-hidden', 'false');
       openBtn.setAttribute('aria-expanded', 'true');
       document.body.classList.add('no-scroll');
-      closeBtn.focus();
+      try {
+        closeBtn.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors
+      }
     } else {
       drawer.classList.remove('is-open');
       backdrop.classList.remove('is-open');
@@ -72,24 +80,44 @@ function initDrawer() {
       openBtn.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('no-scroll');
       closeTimer = window.setTimeout(() => {
-        drawer.hidden = true;
-        backdrop.hidden = true;
-      }, 350);
+        if (!drawer.classList.contains('is-open')) {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 340);
     }
   }
 
-  openBtn.addEventListener('click', () => setOpen(true));
-  closeBtn.addEventListener('click', () => {
-    setOpen(false);
-    openBtn.focus();
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest('#menu-open-btn')) {
+      e.preventDefault();
+      setOpen(!drawer.classList.contains('is-open'));
+    } else if (target.closest('#menu-close-btn') || target.closest('#drawer-backdrop')) {
+      e.preventDefault();
+      setOpen(false);
+    } else if (target.closest('#mobile-drawer a')) {
+      setOpen(false);
+    }
   });
-  backdrop.addEventListener('click', () => setOpen(false));
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
       setOpen(false);
-      openBtn.focus();
+      try {
+        openBtn.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors
+      }
     }
   });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1040 && drawer.classList.contains('is-open')) {
+      setOpen(false);
+    }
+  }, { passive: true });
 }
 
 function initBlogPage() {
@@ -114,7 +142,23 @@ function initBlogPage() {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    document.documentElement.classList.remove('no-scroll');
+    if (modalBody) {
+      try {
+        modalBody.replaceChildren();
+      } catch {
+        modalBody.textContent = '';
+      }
+    }
+    const triggerToRestore = lastTrigger;
+    lastTrigger = null;
+    if (triggerToRestore && typeof triggerToRestore.focus === 'function') {
+      try {
+        triggerToRestore.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors
+      }
+    }
   }
 
   function openArticle(article, trigger) {
@@ -153,10 +197,25 @@ function initBlogPage() {
     if (modalClose) modalClose.focus();
   }
 
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-  if (modalClose) modalClose.addEventListener('click', closeModal);
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element) || !modal?.classList.contains('is-open')) return;
+    if (
+      target.closest('#vt-modal-close') ||
+      target.closest('[data-modal-close]') ||
+      target.closest('#vt-modal-backdrop') ||
+      target === modal
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeModal();
+    }
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
+    if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
+      e.preventDefault();
+      closeModal();
+    }
   });
 
   const categories = ['Tümü', ...new Set(BLOG_ARTICLES.map((a) => a.category))];
@@ -249,8 +308,22 @@ function initBlogPage() {
   renderArticles();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initScrollProgress();
-  initDrawer();
-  initBlogPage();
-});
+let blogBootstrapped = false;
+
+function bootstrapBlog() {
+  if (blogBootstrapped) return;
+  blogBootstrapped = true;
+  [initScrollProgress, initDrawer, initBlogPage].forEach((fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error('[VeraTech Blog] Init warning:', err);
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapBlog, { once: true });
+} else {
+  bootstrapBlog();
+}

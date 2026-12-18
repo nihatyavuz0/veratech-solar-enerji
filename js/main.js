@@ -117,7 +117,7 @@ function initScrollChrome() {
   }
 }
 
-/* ---------- 3. Mobile Drawer ---------- */
+/* ---------- 3. Mobile Drawer (Cross-Device Bulletproof) ---------- */
 function initMobileDrawer() {
   const openBtn = document.getElementById('menu-open-btn');
   const closeBtn = document.getElementById('menu-close-btn');
@@ -136,13 +136,19 @@ function initMobileDrawer() {
     if (open) {
       drawer.hidden = false;
       backdrop.hidden = false;
+      drawer.removeAttribute('hidden');
+      backdrop.removeAttribute('hidden');
       void drawer.offsetWidth;
       drawer.classList.add('is-open');
       backdrop.classList.add('is-open');
       drawer.setAttribute('aria-hidden', 'false');
       openBtn.setAttribute('aria-expanded', 'true');
       document.body.classList.add('no-scroll');
-      closeBtn.focus();
+      try {
+        closeBtn.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors on touch devices
+      }
     } else {
       drawer.classList.remove('is-open');
       backdrop.classList.remove('is-open');
@@ -150,67 +156,165 @@ function initMobileDrawer() {
       openBtn.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('no-scroll');
       closeTimer = window.setTimeout(() => {
-        drawer.hidden = true;
-        backdrop.hidden = true;
-      }, REDUCED_MOTION ? 0 : 350);
+        if (!drawer.classList.contains('is-open')) {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, REDUCED_MOTION ? 0 : 340);
     }
   }
 
-  openBtn.addEventListener('click', () => setOpen(true));
-  closeBtn.addEventListener('click', () => {
-    setOpen(false);
-    openBtn.focus();
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+
+    if (target.closest('#menu-open-btn')) {
+      e.preventDefault();
+      const willOpen = !drawer.classList.contains('is-open');
+      setOpen(willOpen);
+      return;
+    }
+
+    if (target.closest('#menu-close-btn') || target.closest('#drawer-backdrop')) {
+      e.preventDefault();
+      setOpen(false);
+      try {
+        openBtn.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors
+      }
+      return;
+    }
+
+    const drawerLink = target.closest('#mobile-drawer a');
+    if (drawerLink) {
+      const href = drawerLink.getAttribute('href') || '';
+      setOpen(false);
+      if (href.startsWith('#') && href.length > 1) {
+        const dest = document.getElementById(href.slice(1));
+        if (dest) {
+          e.preventDefault();
+          window.setTimeout(() => {
+            dest.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+          }, 60);
+        }
+      }
+    }
   });
-  backdrop.addEventListener('click', () => setOpen(false));
-  drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
-  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
       setOpen(false);
-      openBtn.focus();
+      try {
+        openBtn.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors
+      }
     }
   });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1040 && drawer.classList.contains('is-open')) {
+      setOpen(false);
+    }
+  }, { passive: true });
 }
 
-/* ---------- 4. Accessible Rounded Modal ---------- */
+/* ---------- 4. Accessible Rounded Modal (Cross-Device Bulletproof) ---------- */
 const modalCtrl = (() => {
-  const modal = document.getElementById('vt-modal');
-  const backdrop = document.getElementById('vt-modal-backdrop');
-  const closeBtn = document.getElementById('vt-modal-close');
-  const catEl = document.getElementById('vt-modal-category');
-  const titleEl = document.getElementById('vt-modal-title');
-  const bodyEl = document.getElementById('vt-modal-body');
   let lastTrigger = null;
+  let bound = false;
+
+  function getEls() {
+    return {
+      modal: document.getElementById('vt-modal'),
+      closeBtn: document.getElementById('vt-modal-close'),
+      catEl: document.getElementById('vt-modal-category'),
+      titleEl: document.getElementById('vt-modal-title'),
+      bodyEl: document.getElementById('vt-modal-body')
+    };
+  }
 
   function close() {
-    if (!modal || !modal.classList.contains('is-open')) return;
+    const { modal, bodyEl } = getEls();
+    if (!modal) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
-    if (bodyEl) bodyEl.replaceChildren();
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    document.documentElement.classList.remove('no-scroll');
+    if (bodyEl) {
+      try {
+        bodyEl.replaceChildren();
+      } catch {
+        bodyEl.textContent = '';
+      }
+    }
+    const triggerToRestore = lastTrigger;
+    lastTrigger = null;
+    if (triggerToRestore && typeof triggerToRestore.focus === 'function') {
+      try {
+        triggerToRestore.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors
+      }
+    }
   }
 
   function open({ category, title, contentNodes, trigger }) {
+    const { modal, closeBtn, catEl, titleEl, bodyEl } = getEls();
     if (!modal || !catEl || !titleEl || !bodyEl) return;
+    init();
     lastTrigger = trigger || document.activeElement;
     catEl.textContent = category;
     titleEl.textContent = title;
     bodyEl.replaceChildren(...contentNodes);
+    bodyEl.scrollTop = 0;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) {
+      try {
+        closeBtn.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors
+      }
+    }
   }
 
-  if (backdrop) backdrop.addEventListener('click', close);
-  if (closeBtn) closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
+  function init() {
+    if (bound) return;
+    bound = true;
 
-  return { open, close };
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const { modal } = getEls();
+      if (!modal || !modal.classList.contains('is-open')) return;
+
+      if (
+        target.closest('#vt-modal-close') ||
+        target.closest('[data-modal-close]') ||
+        target.closest('#vt-modal-backdrop') ||
+        target === modal
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const { modal } = getEls();
+        if (modal && modal.classList.contains('is-open')) {
+          e.preventDefault();
+          close();
+        }
+      }
+    });
+  }
+
+  return { init, open, close };
 })();
 
 function prefillQuoteAndScroll(serviceCode, noteText) {
@@ -258,6 +362,7 @@ function initHeroChoreography() {
     btn.type = 'button';
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', String(idx === 0));
+    btn.setAttribute('aria-label', `${scene.shortLabel} slaytına geç`);
 
     const label = createEl('span', 'hero-tab-label', scene.shortLabel);
     const track = createEl('span', 'hero-tab-track');
@@ -1737,20 +1842,42 @@ function initQuoteForm() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initCurtain();
-  initScrollChrome();
-  initMobileDrawer();
-  initHeroChoreography();
-  initCategoryShowcase();
-  initObservers();
-  initPartnerMarquee();
-  initHardwareGrid();
-  initCalculator();
-  initBatteryCompare();
-  initProjectsGallery();
-  initPromoReelsShowcase();
-  initFaq();
-  initBlogPreview();
-  initQuoteForm();
-});
+let hasBootstrapped = false;
+
+function bootstrapSite() {
+  if (hasBootstrapped) return;
+  hasBootstrapped = true;
+
+  const initializers = [
+    initCurtain,
+    initScrollChrome,
+    () => modalCtrl.init(),
+    initMobileDrawer,
+    initHeroChoreography,
+    initCategoryShowcase,
+    initObservers,
+    initPartnerMarquee,
+    initHardwareGrid,
+    initCalculator,
+    initBatteryCompare,
+    initProjectsGallery,
+    initPromoReelsShowcase,
+    initFaq,
+    initBlogPreview,
+    initQuoteForm
+  ];
+
+  initializers.forEach((fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error('[VeraTech Solar] Init warning:', err);
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapSite, { once: true });
+} else {
+  bootstrapSite();
+}
