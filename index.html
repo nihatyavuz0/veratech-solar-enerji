@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=14">
-  <link rel="stylesheet" href="css/main.css?v=14">
+  <link rel="stylesheet" href="css/tokens.css?v=18">
+  <link rel="stylesheet" href="css/main.css?v=18">
 </head>
 <body>
   <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
@@ -100,7 +100,7 @@
           <img class="hero-bg-img" src="assets/images/hero-villa-ges.jpg" alt="Modern villa çatısında kurulu güneş enerjisi santrali" width="1600" height="900" fetchpriority="high" decoding="async">
         </div>
         <div class="hero-bg-layer" data-hero-bg="1">
-          <img class="hero-bg-img" src="assets/images/hero-lithium-storage-v2.jpg" alt="Exelon ve TommaTech duvar tipi LiFePO4 lityum batarya ve hibrit inverter kurulumu" width="1024" height="576" loading="lazy" decoding="async">
+          <img class="hero-bg-img" src="assets/images/hero-lithium-storage-v3.jpg" alt="Exelon ve TommaTech LiFePO4 lityum enerji depolama sistemleri" width="1024" height="576" loading="lazy" decoding="async">
         </div>
         <div class="hero-bg-layer" data-hero-bg="2">
           <img class="hero-bg-img" src="assets/images/hero-offgrid-lifestyle.jpg" alt="Doğada güneş enerjili bağ evi ve karavan sistemi" width="1600" height="900" loading="lazy" decoding="async">
@@ -436,16 +436,41 @@
 
         <div class="filter-bar">
           <div id="project-filters" class="pill-tabs" role="tablist" aria-label="Proje kategorileri">
-            <button class="pill-tab-btn is-active" type="button" role="tab" aria-selected="true" data-project-filter="all">Tümü (09)</button>
+            <button class="pill-tab-btn is-active" type="button" role="tab" aria-selected="true" data-project-filter="all">Tümü (16)</button>
             <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="villa">Villa &amp; Konut</button>
-            <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="ticari">Ticari &amp; Kurumsal</button>
             <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="offgrid">Bağ Evi &amp; Off-Grid</button>
+            <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="ticari">Ticari &amp; Kurumsal</button>
+            <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="hibrit">Rüzgar &amp; Sulama</button>
             <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="marin">Karavan &amp; Marin</button>
-            <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="tarimsal">Tarımsal Sulama</button>
           </div>
+          <span class="filter-hint">Öne çıkan gerçek saha montajları</span>
         </div>
 
         <div id="projects-grid" class="projects-grid stagger-grid" aria-live="polite"></div>
+
+        <div id="projects-more-wrap" class="projects-more-wrap">
+          <button id="projects-toggle-more" class="vt-btn vt-btn-ghost-light" type="button" aria-expanded="false">
+            <span id="projects-toggle-label" class="vt-btn-label">Tüm 16 Projeyi Göster (+8)</span>
+            <span id="projects-toggle-arrow" class="vt-btn-arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <!-- Dedicated Promotional & Solution Reels Showcase -->
+        <div id="tanitim-videolari" class="promo-reels-block reveal">
+          <div class="promo-reels-head">
+            <div class="promo-reels-copy">
+              <span class="section-eyebrow">Tanıtım &amp; Çözüm Videoları</span>
+              <h3 class="promo-reels-title">Güneş enerjisi çözümlerimizi kısa Reels videolarıyla keşfedin</h3>
+              <p class="promo-reels-lead">LiFePO4 lityum batarya teknolojisi, EV araç şarj istasyonları, TommaTech ısı pompaları, tarımsal sulama ve anahtar teslim solar rehberleri.</p>
+            </div>
+            <div class="promo-reels-nav" aria-label="Tanıtım videoları gezinme">
+              <button id="promo-prev" class="promo-nav-btn" type="button" aria-label="Önceki tanıtım videoları">‹</button>
+              <button id="promo-next" class="promo-nav-btn" type="button" aria-label="Sonraki tanıtım videoları">›</button>
+            </div>
+          </div>
+
+          <div id="promo-reels-track" class="promo-reels-track" role="region" aria-label="Tanıtım Reels videoları"></div>
+        </div>
 
         <div class="projects-social-strip reveal">
           <div class="projects-social-copy">
@@ -729,6 +754,6 @@
     </a>
   </div>
 
-  <script type="module" src="js/main.js?v=15"></script>
+  <script type="module" src="js/main.js?v=18"></script>
 </body>
 </html>

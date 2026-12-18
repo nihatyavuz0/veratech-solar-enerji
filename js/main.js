@@ -10,10 +10,11 @@ import {
   MARKET_CATEGORIES,
   SERVICES_CATALOG,
   PROJECTS_GALLERY,
+  PROMO_REELS,
   BATTERY_COMPARE_TABS,
   FAQ_ITEMS,
   BLOG_ARTICLES
-} from './data.js?v=15';
+} from './data.js?v=18';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1116,7 +1117,7 @@ function openProjectModal(project, trigger) {
     reelLink.rel = 'noopener noreferrer';
     reelLink.setAttribute('aria-label', `${project.title} videosunu ${project.platform} üzerinde izle`);
 
-    const img = createEl('img', 'vt-modal-reel-img');
+    const img = createEl('img', project.coverPos ? `vt-modal-reel-img ${project.coverPos}` : 'vt-modal-reel-img');
     img.src = project.image;
     img.alt = project.title;
     img.width = project.imageWidth;
@@ -1194,20 +1195,104 @@ function openProjectModal(project, trigger) {
   });
 }
 
+function openPromoReelModal(reel, trigger) {
+  const mediaNodes = [];
+
+  if (reel.youtubeId) {
+    const stage = createEl('div', 'vt-modal-video-stage');
+    const iframe = document.createElement('iframe');
+    iframe.className = 'vt-modal-iframe';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${reel.youtubeId}?rel=0`;
+    iframe.title = `${reel.title} — VeraTech Solar Enerji Tanıtım Videosu`;
+    iframe.loading = 'lazy';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    stage.appendChild(iframe);
+    mediaNodes.push(stage);
+  } else {
+    const reelLink = createEl('a', 'vt-modal-reel-stage');
+    reelLink.href = reel.reelUrl;
+    reelLink.target = '_blank';
+    reelLink.rel = 'noopener noreferrer';
+    reelLink.setAttribute('aria-label', `${reel.title} videosunu Instagram Reel üzerinde izle`);
+
+    const img = createEl('img', reel.coverPos ? `vt-modal-reel-img ${reel.coverPos}` : 'vt-modal-reel-img');
+    img.src = reel.image;
+    img.alt = reel.title;
+    img.width = reel.imageWidth;
+    img.height = reel.imageHeight;
+    img.decoding = 'async';
+
+    const overlay = createEl('div', 'vt-modal-reel-overlay');
+    const playPill = createEl('span', 'vt-modal-reel-pill');
+    playPill.append(
+      createEl('span', '', '▶'),
+      createEl('span', '', 'Instagram Reel Videosunu İzle ↗')
+    );
+    overlay.appendChild(playPill);
+    reelLink.append(img, overlay);
+    mediaNodes.push(reelLink);
+  }
+
+  const summary = createEl('p', 'hardware-summary', reel.summary);
+
+  const tags = createEl('div', 'vt-modal-brands');
+  reel.highlights.forEach((h) => tags.appendChild(createEl('span', 'vt-brand-tag', h)));
+
+  const actions = createEl('div', 'vt-modal-actions');
+  const cta = createActionButton({
+    variant: 'vt-btn-primary',
+    label: 'Ücretsiz Keşif & Teklif Al',
+    arrow: '→'
+  });
+  cta.addEventListener('click', () => {
+    modalCtrl.close();
+    prefillQuoteAndScroll(reel.serviceCode || 'villa-ges', `${reel.title} hakkında ücretsiz keşif ve sistem teklifi talep ediyorum.`);
+  });
+
+  const igLink = createActionButton({
+    variant: 'vt-btn-brass',
+    label: 'Instagram Reel’de İzle',
+    arrow: '↗',
+    tag: 'a',
+    href: reel.reelUrl,
+    external: true
+  });
+
+  actions.append(cta, igLink);
+
+  modalCtrl.open({
+    category: `Tanıtım Videosu • ${reel.tag}`,
+    title: reel.title,
+    contentNodes: [...mediaNodes, summary, tags, actions],
+    trigger
+  });
+}
+
 function initProjectsGallery() {
   const grid = document.getElementById('projects-grid');
   const filterWrap = document.getElementById('project-filters');
+  const moreWrap = document.getElementById('projects-more-wrap');
+  const toggleBtn = document.getElementById('projects-toggle-more');
+  const toggleLabel = document.getElementById('projects-toggle-label');
+  const toggleArrow = document.getElementById('projects-toggle-arrow');
   if (!grid) return;
 
-  const items = PROJECTS_GALLERY.map((project) => {
+  const INITIAL_VISIBLE = 8;
+  let activeFilter = 'all';
+  let showAll = false;
+
+  const items = PROJECTS_GALLERY.map((project, idx) => {
     const card = createEl('article', 'project-item');
     card.dataset.category = project.category;
+    card.dataset.index = String(idx);
 
     const photoBtn = createEl('button', 'project-photo-btn');
     photoBtn.type = 'button';
     photoBtn.setAttribute('aria-label', `${project.title} montaj videosunu ve detayını aç`);
 
-    const img = createEl('img', 'project-photo');
+    const img = createEl('img', project.coverPos ? `project-photo ${project.coverPos}` : 'project-photo');
     img.src = project.image;
     img.alt = project.title;
     img.width = project.imageWidth;
@@ -1215,12 +1300,11 @@ function initProjectsGallery() {
     img.loading = 'lazy';
     img.decoding = 'async';
 
-    const platformBadge = createEl('span', 'project-platform-badge', project.platform);
     const playCircle = createEl('span', 'project-play-btn', '▶');
     playCircle.setAttribute('aria-hidden', 'true');
     const badge = createEl('span', 'project-photo-badge', `${project.city} • ${project.capacity}`);
 
-    photoBtn.append(img, platformBadge, playCircle, badge);
+    photoBtn.append(img, playCircle, badge);
     photoBtn.addEventListener('click', () => openProjectModal(project, photoBtn));
 
     const body = createEl('div', 'project-body');
@@ -1254,22 +1338,108 @@ function initProjectsGallery() {
 
   grid.replaceChildren(...items);
 
+  function syncVisibility() {
+    const remaining = Math.max(0, items.length - INITIAL_VISIBLE);
+    items.forEach((item, idx) => {
+      const matchesFilter = activeFilter === 'all' || item.dataset.category === activeFilter;
+      const collapsed = activeFilter === 'all' && !showAll && idx >= INITIAL_VISIBLE;
+      item.classList.toggle('is-filtered-out', !matchesFilter);
+      item.classList.toggle('is-collapsed-extra', matchesFilter && collapsed);
+    });
+
+    if (moreWrap && toggleBtn && toggleLabel && toggleArrow) {
+      const shouldShowToggle = activeFilter === 'all' && remaining > 0;
+      moreWrap.hidden = !shouldShowToggle;
+      toggleBtn.setAttribute('aria-expanded', String(showAll));
+      toggleLabel.textContent = showAll ? 'Daha Az Proje Göster' : `Tüm ${items.length} Projeyi Göster (+${remaining})`;
+      toggleArrow.textContent = showAll ? '↑' : '↓';
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      showAll = !showAll;
+      syncVisibility();
+    });
+  }
+
   if (filterWrap) {
     const tabs = Array.from(filterWrap.querySelectorAll('.pill-tab-btn'));
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const selected = tab.dataset.projectFilter || 'all';
+        activeFilter = tab.dataset.projectFilter || 'all';
         tabs.forEach((t) => {
           const act = t === tab;
           t.classList.toggle('is-active', act);
           t.setAttribute('aria-selected', String(act));
         });
-        items.forEach((item) => {
-          item.classList.toggle('is-filtered-out', selected !== 'all' && item.dataset.category !== selected);
-        });
+        syncVisibility();
       });
     });
   }
+
+  syncVisibility();
+}
+
+function initPromoReelsShowcase() {
+  const track = document.getElementById('promo-reels-track');
+  const prevBtn = document.getElementById('promo-prev');
+  const nextBtn = document.getElementById('promo-next');
+  if (!track || !PROMO_REELS.length) return;
+
+  const cards = PROMO_REELS.map((reel) => {
+    const card = createEl('article', 'promo-reel-card');
+
+    const triggerBtn = createEl('button', 'promo-reel-btn');
+    triggerBtn.type = 'button';
+    triggerBtn.setAttribute('aria-label', `${reel.title} tanıtım videosunu aç`);
+
+    const img = createEl('img', reel.coverPos ? `promo-reel-img ${reel.coverPos}` : 'promo-reel-img');
+    img.src = reel.image;
+    img.alt = reel.title;
+    img.width = reel.imageWidth;
+    img.height = reel.imageHeight;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    const cue = createEl('span', 'promo-reel-cue', '↗');
+    cue.setAttribute('aria-hidden', 'true');
+
+    const caption = createEl('div', 'promo-reel-caption');
+    caption.append(
+      createEl('span', 'promo-reel-kicker', `${reel.tag} • ${reel.youtubeId ? 'Video' : 'Reels'}`),
+      createEl('h4', 'promo-reel-title', reel.title)
+    );
+
+    triggerBtn.append(img, cue, caption);
+    triggerBtn.addEventListener('click', () => openPromoReelModal(reel, triggerBtn));
+
+    card.appendChild(triggerBtn);
+    return card;
+  });
+
+  track.replaceChildren(...cards);
+
+  function scrollTrack(dir) {
+    const step = Math.max(248, Math.round(track.clientWidth * 0.72));
+    track.scrollBy({
+      left: dir * step,
+      behavior: REDUCED_MOTION ? 'auto' : 'smooth'
+    });
+  }
+
+  function syncArrows() {
+    if (!prevBtn || !nextBtn) return;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 4);
+    prevBtn.disabled = track.scrollLeft <= 4;
+    nextBtn.disabled = track.scrollLeft >= maxScroll;
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollTrack(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollTrack(1));
+  track.addEventListener('scroll', syncArrows, { passive: true });
+  window.addEventListener('resize', syncArrows, { passive: true });
+  syncArrows();
 }
 
 /* ---------- 13. Minimal FAQ Accordion ---------- */
@@ -1541,6 +1711,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCalculator();
   initBatteryCompare();
   initProjectsGallery();
+  initPromoReelsShowcase();
   initFaq();
   initBlogPreview();
   initQuoteForm();
