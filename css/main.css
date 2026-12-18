@@ -3597,40 +3597,43 @@ a.contact-row-val:hover {
     padding: 0.5rem 0.85rem;
     font-size: 0.75rem;
   }
-  /* Clean, Calm, Uncluttered Mobile Hero & Crisp Portrait Framing */
+  /* Clean, Calm, Spacious Mobile Hero (Subject Clear in Upper Half, Text Crisp Below) */
   .hero {
-    min-height: 525px;
-    padding-top: calc(var(--header-h) + 1rem);
+    min-height: 615px;
+    background: #192536;
+    padding-top: calc(var(--header-h) + 1.15rem);
     padding-bottom: 3.1rem;
   }
   .hero-bg-img {
-    object-position: center center;
-    transform: scale(1.03);
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.015);
   }
   .hero-bg-layer[data-hero-bg="1"] .hero-bg-img {
-    object-position: center 36%;
+    object-position: center top;
   }
   .hero-vignette {
     background: linear-gradient(
       180deg,
-      rgba(24, 36, 54, 0.36) 0%,
-      rgba(24, 36, 54, 0.14) 34%,
-      rgba(24, 36, 54, 0.78) 72%,
-      rgba(24, 36, 54, 0.94) 100%
+      rgba(25, 37, 54, 0.44) 0%,
+      rgba(25, 37, 54, 0.04) 22%,
+      rgba(25, 37, 54, 0) 48%,
+      rgba(25, 37, 54, 0.78) 68%,
+      rgba(25, 37, 54, 0.96) 100%
     );
   }
   .hero-main {
-    gap: 1.35rem;
+    gap: 1.15rem;
   }
   .hero-title {
-    font-size: clamp(1.7rem, 7.2vw, 2.2rem);
-    line-height: 1.1;
-    margin-bottom: 0.65rem;
+    font-size: clamp(1.58rem, 6.6vw, 2.02rem);
+    line-height: 1.12;
+    margin-bottom: 0.55rem;
   }
   .hero-lead {
-    font-size: 0.88rem;
-    line-height: 1.52;
-    margin-bottom: 1.15rem;
+    font-size: 0.85rem;
+    line-height: 1.48;
+    margin-bottom: 1rem;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
