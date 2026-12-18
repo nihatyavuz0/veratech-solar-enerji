@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=25">
-  <link rel="stylesheet" href="css/main.css?v=25">
+  <link rel="stylesheet" href="css/tokens.css?v=26">
+  <link rel="stylesheet" href="css/main.css?v=26">
 </head>
 <body>
   <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
@@ -268,7 +268,13 @@
             <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="hibrit">Rüzgar &amp; Sulama</button>
             <button class="pill-tab-btn" type="button" role="tab" aria-selected="false" data-project-filter="marin">Karavan &amp; Marin</button>
           </div>
-          <span class="filter-hint">Öne çıkan gerçek saha montajları</span>
+          <div class="projects-filter-meta">
+            <span class="filter-hint">Öne çıkan gerçek saha montajları</span>
+            <div class="projects-mobile-nav" aria-label="Proje videoları gezinme">
+              <button id="projects-prev" class="promo-nav-btn" type="button" aria-label="Önceki proje videoları">‹</button>
+              <button id="projects-next" class="promo-nav-btn" type="button" aria-label="Sonraki proje videoları">›</button>
+            </div>
+          </div>
         </div>
 
         <div id="projects-grid" class="projects-grid stagger-grid" aria-live="polite"></div>
@@ -755,6 +761,6 @@
     </a>
   </div>
 
-  <script type="module" src="js/main.js?v=25"></script>
+  <script type="module" src="js/main.js?v=26"></script>
 </body>
 </html>

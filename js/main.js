@@ -1290,6 +1290,8 @@ function initProjectsGallery() {
   const toggleBtn = document.getElementById('projects-toggle-more');
   const toggleLabel = document.getElementById('projects-toggle-label');
   const toggleArrow = document.getElementById('projects-toggle-arrow');
+  const prevBtn = document.getElementById('projects-prev');
+  const nextBtn = document.getElementById('projects-next');
   if (!grid) return;
 
   const INITIAL_VISIBLE = 8;
@@ -1376,6 +1378,26 @@ function initProjectsGallery() {
     });
   }
 
+  function syncMobileArrows() {
+    if (!prevBtn || !nextBtn) return;
+    const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - 4);
+    prevBtn.disabled = grid.scrollLeft <= 4;
+    nextBtn.disabled = grid.scrollLeft >= maxScroll;
+  }
+
+  function scrollProjectsTrack(dir) {
+    const step = Math.max(258, Math.round(grid.clientWidth * 0.78));
+    grid.scrollBy({
+      left: dir * step,
+      behavior: REDUCED_MOTION ? 'auto' : 'smooth'
+    });
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollProjectsTrack(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollProjectsTrack(1));
+  grid.addEventListener('scroll', syncMobileArrows, { passive: true });
+  window.addEventListener('resize', syncMobileArrows, { passive: true });
+
   if (filterWrap) {
     const tabs = Array.from(filterWrap.querySelectorAll('.pill-tab-btn'));
     tabs.forEach((tab) => {
@@ -1387,11 +1409,14 @@ function initProjectsGallery() {
           t.setAttribute('aria-selected', String(act));
         });
         syncVisibility();
+        grid.scrollLeft = 0;
+        syncMobileArrows();
       });
     });
   }
 
   syncVisibility();
+  syncMobileArrows();
 }
 
 function initPromoReelsShowcase() {

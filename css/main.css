@@ -2021,6 +2021,18 @@ a {
 }
 
 /* ---------- 11. REFERENCE PROJECTS & PROMO REELS SHOWCASE ---------- */
+.projects-filter-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.projects-mobile-nav {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3497,12 +3509,68 @@ a.contact-row-val:hover {
     grid-template-columns: minmax(0, 1fr);
   }
   .hardware-grid,
-  .projects-grid,
   .blog-grid,
   .form-grid,
   .vt-modal-specs,
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .projects-filter-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .projects-mobile-nav {
+    display: inline-flex;
+  }
+  .projects-mobile-nav .promo-nav-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+  .projects-grid {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    padding: 0.25rem 0.15rem 0.85rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(27, 99, 171, 0.28) transparent;
+  }
+  .projects-grid::-webkit-scrollbar {
+    height: 6px;
+  }
+  .projects-grid::-webkit-scrollbar-thumb {
+    background: rgba(27, 99, 171, 0.26);
+    border-radius: var(--r-pill);
+  }
+  .project-item {
+    flex: 0 0 248px;
+    scroll-snap-align: start;
+  }
+  .project-item.is-collapsed-extra {
+    display: flex;
+  }
+  .project-item.is-filtered-out {
+    display: none;
+  }
+  .project-photo-btn {
+    aspect-ratio: 9 / 11;
+  }
+  .project-body {
+    padding: 0.85rem 0.9rem 0.95rem;
+  }
+  .project-title {
+    font-size: 0.9rem;
+  }
+  .project-summary {
+    font-size: 0.78rem;
+    -webkit-line-clamp: 2;
+    margin-bottom: 0.7rem;
+  }
+  .projects-more-wrap {
+    display: none;
   }
   .workbench-controls,
   .workbench-output {
