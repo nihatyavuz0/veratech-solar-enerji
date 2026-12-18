@@ -910,7 +910,7 @@ export const BATTERY_COMPARE_TABS = [
 export const FAQ_ITEMS = [
   {
     q: 'VeraTech Solar Enerji yalnızca Bursa’da mı hizmet veriyor?',
-    a: 'Merkez ofisimiz ve teknik lojistik üssümüz Bursa Nilüfer’dedir; uzman montaj ekiplerimiz ve sigortalı sevkiyat ağımızla İstanbul, Muğla, Antalya, Edirne, Yalova, Balıkesir, Mersin ve Kars başta olmak üzere Türkiye’nin 81 ilinde anahtar teslim kurulum, ürün tedariği ve teknik servis hizmeti sunuyoruz.'
+    a: 'Merkez ofisimiz ve teknik lojistik üssümüz Bursa Nilüfer’dedir. Bursa ve çevre iller başta olmak üzere uzman montaj ekiplerimiz ve sigortalı sevkiyat ağımızla Türkiye’nin 81 ilinde anahtar teslim kurulum, ürün tedariği ve teknik servis hizmeti sunuyoruz.'
   },
   {
     q: 'Bağ evi veya villa için kurulum ne kadar sürer?',
